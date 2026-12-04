@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>裴 元嘉｜夜の紹介ページ</title>
+<meta name="description" content="裴 元嘉の自己紹介。経歴、使ってきた技術、研究と制作物。">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="night.css">
+</head>
+<body>
+<header><a class="name" href="#top">裴 元嘉</a><nav aria-label="メニュー"><a href="#about">自己紹介</a><a href="#path">経歴</a><a href="#skills">技術</a><a href="#works">制作物</a><a href="../index.html?view=page">通常の紹介ページ</a></nav></header>
+<main>
+<section id="top" class="hero">
+  <canvas aria-hidden="true"></canvas>
+  <h1 data-type="裴 元嘉">裴 元嘉</h1>
+  <p class="roles">ソフトウェアの安全性を研究する大学院生。現場で使われるWebシステムも作っています。</p>
+  <p class="go"><a class="main" href="#works">制作物を見る</a><a href="#path">経歴を見る</a></p>
+</section>
+<section id="about" class="about">
+  <img src="../assets/profile-photo.jpeg" alt="裴 元嘉" width="450" height="600">
+  <div>
+    <h2>自己紹介</h2>
+    <p>東京都市大学大学院の修士1年です。2028年3月に修了する見込みで、ソフトウェア開発エンジニアを志望しています。</p>
+    <p>自分の手で仕組みを作り、使う人の不便を減らせることにやりがいを感じます。日本語を学んだ教室には、今はボランティアとして関わり、担当表を作るシステムを届けました。</p>
+    <p>日本語（日本語能力試験N1）、中国語（母語）、英語（実用英語技能検定2級）を使います。</p>
+    <p class="go"><a href="mailto:q2448309821@gmail.com">メールを送る</a><a href="https://github.com/2448309821">GitHubを見る</a></p>
+  </div>
+</section>
+<section id="path">
+  <h2>経歴</h2>
+  <ol class="path"><li><div><time>2017年</time><h3>日本へ</h3><p>中国・黒竜江省から来日し、日本語をゼロから学び始めました。</p></div></li><li><div><time>2019年〜2022年</time><h3>相模原弥栄高等学校</h3><p>日本の高校で3年間学びました。</p></div></li><li><div><time>2022年〜2026年</time><h3>東京都市大学 情報工学部</h3><p>情報科学科でソフトウェアの安全性を学び、卒業研究でSBOM生成ツールの精度を比べました。</p></div></li><li><div><time>2024年</time><h3>日本語能力試験N1に合格</h3><p>来日から7年で、最も上の級に届きました。</p></div></li><li><div><time>2026年3月</time><h3>学会で口頭発表</h3><p>電子情報通信学会総合大会で、SBOMの誤差と脆弱性評価への影響を発表しました。</p></div></li><li><div><time>2026年〜</time><h3>東京都市大学大学院</h3><p>総合理工学研究科 情報専攻。脆弱性情報から修正と検証までをつなぐ研究をしています。</p></div></li></ol>
+</section>
+<section id="skills">
+  <h2>使ってきた技術</h2>
+  <p class="sub">1マスが、その技術を使った制作物ひとつです。押すと中身を見られます。</p>
+  <dl class="skills"><div><dt>JavaScript</dt><dd><a href="../projects/wawon.html">教室シフト</a><a href="../projects/lab-survey.html">LabSchedule</a><a href="../projects/custom-tab.html">CharaTab</a><a href="../projects/desktop-companion.html">CharaDesk</a><a href="../projects/portfolio.html">このサイト</a></dd></div><div><dt>Python</dt><dd><a href="../projects/sbom.html">SBOM研究</a><a href="../projects/visionauto.html">VisionAuto2</a><a href="../projects/avilen.html">図面レビュー</a><a href="../projects/desktop-companion.html">CharaDesk</a><i></i></dd></div><div><dt>React / Vite</dt><dd><a href="../projects/wawon.html">教室シフト</a><a href="../projects/custom-tab.html">CharaTab</a><i></i><i></i><i></i></dd></div><div><dt>Supabase / Cloudflare</dt><dd><a href="../projects/wawon.html">教室シフト</a><a href="../projects/lab-survey.html">LabSchedule</a><i></i><i></i><i></i></dd></div><div><dt>SBOM・脆弱性</dt><dd><a href="../projects/sbom.html">SBOM研究</a><a href="../projects/vex.html">修復支援</a><i></i><i></i><i></i></dd></div><div><dt>画像認識・情報抽出</dt><dd><a href="../projects/visionauto.html">VisionAuto2</a><a href="../projects/avilen.html">図面レビュー</a><i></i><i></i><i></i></dd></div><div><dt>デスクトップアプリ</dt><dd><a href="../projects/visionauto.html">VisionAuto2</a><a href="../projects/desktop-companion.html">CharaDesk</a><i></i><i></i><i></i></dd></div></dl>
+</section>
+<section id="works">
+  <h2>研究と制作物</h2>
+  <div class="tools" hidden><div role="group" aria-label="種類で絞り込む"><button aria-pressed="true" data-filter="">すべて</button><button aria-pressed="false" data-filter="research">研究</button><button aria-pressed="false" data-filter="use">運用中</button><button aria-pressed="false" data-filter="team">チーム</button><button aria-pressed="false" data-filter="personal">個人開発</button></div><label>さがす<input type="search" placeholder="例：Python"></label></div>
+  <ul class="works"><li class="work" data-kind="use"><a href="../projects/wawon.html"><span class="pic"><img src="../assets/screenshots/thumbs/wawon.webp" alt="" loading="lazy"></span><span class="body"><strong>教室シフト</strong><span>先生方の予定を集め、条件に合わせて担当表を作るまでの手間を減らしたい。入力・調整・共有をつなぐWebシステムを制作しました。</span><em>Web UI、条件整理、モバイル対応</em></span></a></li><li class="work" data-kind="use"><a href="../projects/lab-survey.html"><span class="pic"><img src="../assets/screenshots/thumbs/lab-survey-list.webp" alt="" loading="lazy"></span><span class="body"><strong>LabSchedule</strong><span>回答を集めた後の確認や日程調整も楽にしたい。アンケート作成、回答管理、空き時間の分析をまとめたWebシステムを制作しました。</span><em>アンケート、管理画面、Cloudflare</em></span></a></li><li class="work" data-kind="research"><a href="../projects/sbom.html"><span class="pic figure"><b>188件 → 1,487件</b><small>SBOMの誤差で変わった脆弱性の検出件数</small></span><span class="body"><strong>SBOM生成精度の比較研究</strong><span>同じソフトウェアを調べても、ツールによって部品情報は異なる。その違いを比較し、精度に影響する要因を分析しました。</span><em>Python、SBOM / SCA、適合率・再現率</em></span></a></li><li class="work" data-kind="research"><a href="../projects/vex.html"><span class="pic figure"><b>再現 → 修正 → 検証</b><small>修正前後を同じ条件で確かめる</small></span><span class="body"><strong>脆弱性情報に基づく修復支援の研究</strong><span>脆弱性の情報から修復に必要な文脈を整理し、生成した修正を検証する。修正案だけでなく、その有効性を確かめる方法を研究しています。</span><em>VEX / CVE、LLM、PoC / 検証</em></span></a></li><li class="work" data-kind="team"><a href="../projects/avilen.html"><span class="pic figure"><b>図面 → JSON</b><small>画像から品番と仕様を読み取る</small></span><span class="body"><strong>照明図面レビュー支援</strong><span>AVILENのインターン実習で、3人チームで制作した照明図面の品番特定・候補確認PoCです。図面から情報を読み取り、製品候補を比べ、人が確認して次の工程へ渡す流れを試作しました。</span><em>Python / JSON、画像情報抽出、チーム開発</em></span></a></li><li class="work" data-kind="team"><a href="../projects/sdpbl.html"><span class="pic figure"><b>学食の混雑</b><small>専門の違うメンバーと解いた課題</small></span><span class="body"><strong>学食混雑シミュレーション</strong><span>学科の異なるメンバーと混雑の課題に取り組み、意見と優先課題を整理し、提案共有のためのシミュレーションを制作しました。</span><em>チーム活動、シミュレーション、課題整理</em></span></a></li><li class="work" data-kind="personal"><a href="../projects/visionauto.html"><span class="pic"><img src="../assets/screenshots/thumbs/visionauto-ja.webp" alt="" loading="lazy"></span><span class="body"><strong>VisionAuto2</strong><span>繰り返す画面操作を、条件に合わせて自動化したい。文字・画像の認識と操作列の編集をまとめたツールを制作しました。</span><em>Python / PySide6、OpenCV / OCR、条件付き操作</em></span></a></li><li class="work" data-kind="personal"><a href="../projects/custom-tab.html"><span class="pic"><img src="../assets/screenshots/thumbs/custom-tab-ja.webp" alt="" loading="lazy"></span><span class="body"><strong>CharaTab</strong><span>好きなキャラクターのいる画面を、毎日使える場所にしたい。キャラクターと情報パネルを一体としてデザインし、リンクや時計、予定をまとめた新規タブ拡張を制作しました。</span><em>React / Vite、Manifest V3、OAuth / API</em><small>キャラクター画像は生成AIによる非公式の二次創作です</small></span></a></li><li class="work" data-kind="personal"><a href="../projects/desktop-companion.html"><span class="pic"><img src="../assets/screenshots/thumbs/desktop-companion-ja.webp" alt="" loading="lazy"></span><span class="body"><strong>CharaDesk</strong><span>好きなキャラクターと、PCの上で話してみたい。文字・声・表情・クリックへの反応をつなぎ、作業の合間にも使えるデスクトップアプリを個人開発しています。</span><em>Electron、Python / FastAPI、WebSocket</em><small>キャラクター画像は生成AIによる非公式の二次創作です</small></span></a></li></ul>
+  <p class="none" role="status" hidden>見つかりませんでした。別の言葉か「すべて」で試してください。</p>
+</section>
+</main>
+<footer><p>インターン・採用、研究についてのご連絡は、メールでお願いします。</p><a class="main" href="mailto:q2448309821@gmail.com">メールを送る</a></footer>
+<script src="night.js"></script>
+</body>
+</html>
