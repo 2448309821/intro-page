@@ -1,187 +1,290 @@
-<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="研究の流れを約3分で体験できるページです。生成AIが出したDjangoの修正案を、二つの検査を使って合格か差し戻しかに判定します。"><meta name="theme-color" content="#496681"><title>体験：検査役になって、AIの修正案を判定する | 裴 元嘉</title>
-<meta property="og:type" content="article"><meta property="og:title" content="体験：検査役になって、AIの修正案を判定する | 裴 元嘉"><meta property="og:description" content="研究の流れを約3分で体験できるページです。生成AIが出したDjangoの修正案を、二つの検査を使って合格か差し戻しかに判定します。"><meta property="og:url" content="https://2448309821.github.io/intro-page/projects/vex-play.html"><meta property="og:image" content="https://2448309821.github.io/intro-page/assets/profile-photo.jpeg"><meta property="og:locale" content="ja_JP"><meta name="twitter:card" content="summary">
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="研究の流れを約3分で体験できるページです。生成AIが出したDjangoの修正案を、二つの検査を使って合格か差し戻しかに判定します。"><meta name="theme-color" content="#496681"><title>体験：同じ脆弱性を、手で直す場合と仕組みで直す場合 | 裴 元嘉</title>
+<meta property="og:type" content="article"><meta property="og:title" content="体験：同じ脆弱性を、手で直す場合と仕組みで直す場合 | 裴 元嘉"><meta property="og:description" content="研究の流れを約3分で体験できるページです。生成AIが出したDjangoの修正案を、二つの検査を使って合格か差し戻しかに判定します。"><meta property="og:url" content="https://2448309821.github.io/intro-page/projects/vex-play.html"><meta property="og:image" content="https://2448309821.github.io/intro-page/assets/profile-photo.jpeg"><meta property="og:locale" content="ja_JP"><meta name="twitter:card" content="summary">
 <script>try{var f=localStorage.getItem("font-size");if(f==="l"||f==="xl")document.documentElement.dataset.font=f}catch(e){}</script><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23496681'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Arial' font-size='24' font-weight='700' fill='white'%3EYP%3C/text%3E%3C/svg%3E"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap"><link rel="stylesheet" href="../style.01e42b67ec86.css"></head>
 <body class="page-project"><a class="skip" href="#main">本文へ</a>
 <header class="site-header"><a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true">YP</span><span>裴 元嘉<small>Yuanjia Pei</small></span></a><nav aria-label="メインナビゲーション"><a href="../index.html#research">研究</a><a href="../index.html#development">制作・経験</a><a href="../index.html#profile">スキル・経歴</a><a href="../index.html#contact">連絡先</a></nav><div class="header-tools"><button class="icon-button" data-font-size="" title="文字サイズ：標準" aria-label="文字サイズを変更（現在：標準）"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-a-large-small" aria-hidden="true" focusable="false"><path d="M21 14h-5"></path><path d="M16 16v-3.5a2.5 2.5 0 0 1 5 0V16"></path><path d="M4.5 13h6"></path><path d="m3 16 4.5-9 4.5 9"></path></svg></button><button class="icon-button" data-print="" title="PDF / 印刷" aria-label="PDF / 印刷"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-printer" aria-hidden="true" focusable="false"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"></path><rect x="6" y="14" width="12" height="8" rx="1"></rect></svg></button><button class="icon-button" data-share="" title="このページのリンクをコピー" aria-label="このページのリンクをコピー"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-link-2" aria-hidden="true" focusable="false"><path d="M9 17H7A5 5 0 0 1 7 7h2"></path><path d="M15 7h2a5 5 0 1 1 0 10h-2"></path><line x1="8" x2="16" y1="12" y2="12"></line></svg></button><button class="icon-button mobile-menu" data-menu="" title="メニュー" aria-label="メニュー" aria-expanded="false"><span data-icon-closed=""><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu" aria-hidden="true" focusable="false"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></span><span data-icon-open="" hidden=""><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true" focusable="false"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></span></button></div></header>
 
 <main id="main">
 <style>
-.play{max-width:780px}
-.play-intro{margin:8px 0 24px;line-height:1.95}
-.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:0 0 20px;padding:0;list-style:none}
-.steps li{font-size:.75rem;text-align:center;padding:8px 2px;border-top:3px solid var(--line);color:var(--muted);line-height:1.4}
-.steps li.on{border-color:var(--accent);color:var(--accent-deep);font-weight:500}
-.steps li.done{border-color:var(--mint);color:var(--mint)}
-.stage{border:1px solid var(--line);border-radius:8px;padding:22px 22px 18px;background:#fff}
-.stage h2{font-size:1.25rem;margin:0 0 10px}
-.stage p{line-height:1.9;margin:0 0 12px}
-.msg{background:var(--soft);border-left:3px solid var(--accent);padding:12px 14px;font-family:"IBM Plex Mono",monospace;font-size:.875rem;margin:0 0 14px;border-radius:0}
-.reveal{display:grid;gap:10px;margin:0 0 14px}
-.reveal button{text-align:left}
-.card{border:1px solid var(--line);border-radius:6px;padding:12px 14px;background:var(--soft);line-height:1.8;font-size:.9375rem}
-.card b{display:block;font-size:.8125rem;color:var(--accent-deep);font-weight:500;margin-bottom:2px}
-.btns{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.play{max-width:820px}
+.play p{line-height:1.9}
+.play-intro{margin:8px 0 22px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 22px}
+.mode-btn{font:inherit;text-align:left;border:1px solid var(--line-strong);border-radius:8px;background:#fff;padding:14px 16px;cursor:pointer;color:var(--ink);line-height:1.7}
+.mode-btn b{display:block;font-size:1.0625rem;font-weight:500;margin-bottom:2px}
+.mode-btn span{font-size:.875rem;color:var(--muted)}
+.mode-btn[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
+.mode-btn:hover{border-color:var(--accent)}
+.panel{border:1px solid var(--line);border-radius:8px;padding:22px 22px 20px;background:#fff}
+.panel h2{font-size:1.25rem;margin:0 0 10px}
+.panel h3{font-size:1rem;margin:18px 0 8px;font-weight:500}
 .play button.b{font:inherit;font-size:.9375rem;padding:9px 16px;border-radius:6px;border:1px solid var(--line-strong);background:#fff;color:var(--ink);cursor:pointer}
 .play button.b:hover{background:var(--soft)}
 .play button.b.main{background:var(--accent);border-color:var(--accent);color:#fff}
 .play button.b.main:hover{background:var(--accent-deep)}
-.play button.b.ok{border-color:var(--mint);color:var(--mint)}
-.play button.b.ng{border-color:#b5543a;color:#a4452c}
 .play button.b:disabled{opacity:.45;cursor:default}
-.patch{border:1px solid var(--line-strong);border-radius:6px;padding:12px 14px;margin:0 0 12px}
-.patch .lbl{font-size:.8125rem;color:var(--muted)}
-.patch .what{font-size:1rem;line-height:1.8;margin:2px 0 8px}
-.chip{display:inline-block;font-size:.75rem;padding:2px 10px;border-radius:999px;background:var(--mint-soft);color:var(--mint);margin-right:6px}
-.checks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 6px}
-.check{border:1px dashed var(--line-strong);border-radius:6px;padding:10px 12px;font-size:.875rem;line-height:1.7;min-height:86px}
-.check h3{font-size:.875rem;margin:0 0 4px;font-weight:500}
-.check.pass{border-style:solid;border-color:var(--mint);background:var(--mint-soft)}
-.check.fail{border-style:solid;border-color:#c97a63;background:#fbf0ec}
-.check .r{font-weight:500}
-.check.pass .r{color:var(--mint)}
-.check.fail .r{color:#a4452c}
-.feedback{margin:14px 0 0;padding:12px 14px;border-radius:6px;line-height:1.85;font-size:.9375rem}
-.feedback.good{background:var(--mint-soft)}
-.feedback.bad{background:#fbf0ec}
-.feedback.note{background:var(--accent-soft)}
-.score{display:flex;gap:14px;flex-wrap:wrap;font-size:.8125rem;color:var(--muted);margin:10px 0 0}
-.score b{color:var(--ink);font-weight:500}
-.hist{width:100%;border-collapse:collapse;font-size:.8125rem;margin:16px 0 0}
-.hist th,.hist td{border-bottom:1px solid var(--line);padding:6px 6px;text-align:left;vertical-align:top;line-height:1.6}
-.hist th{color:var(--muted);font-weight:500;background:var(--soft)}
-.hist .f{color:#a4452c}.hist .p{color:var(--mint)}
-.play svg.chart{width:100%;max-width:460px;height:auto;aspect-ratio:460/210;display:block;margin:4px 0 6px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.tabs button{font:inherit;font-size:.875rem;padding:6px 12px;border-radius:999px;border:1px solid var(--line-strong);background:#fff;cursor:pointer;color:var(--ink)}
+.tabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.doc{border:1px solid var(--line);border-radius:6px;background:var(--soft);padding:12px 14px;font-size:.9375rem;line-height:1.85}
+.doc .src{display:block;font-size:.75rem;color:var(--muted);margin-top:6px}
+.code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.78rem;line-height:1.65;background:#0f1b2a;color:#dbe4f0;border-radius:6px;padding:10px 0;overflow-x:auto;margin:0}
+.code div{white-space:pre;padding:0 14px}
+.code .add{background:rgba(82,160,120,.28);color:#e9fff2}
+.code .add::before{content:"+ ";color:#8fd6ae}
+.code .ctx::before{content:"  "}
+.code .del{background:rgba(201,122,99,.25);color:#ffd9cd;text-decoration:line-through}
+.code .del::before{content:"- ";color:#f0a88f}
+.code .note{color:#8ea0b8;font-style:italic}
+.code .note::before{content:"  "}
+.code .new{animation:flash 1.2s ease-out}
+@keyframes flash{from{background:rgba(143,214,174,.7)}}
+.hunks{display:grid;gap:8px;margin:10px 0 12px}
+.hunk{display:flex;gap:10px;align-items:center;justify-content:space-between;border:1px solid var(--line-strong);border-radius:6px;padding:10px 12px;font-size:.9rem;line-height:1.6}
+.hunk.done{border-color:var(--mint);background:var(--mint-soft)}
+.play .hunk button.b{flex:none;font-size:.8125rem;padding:6px 12px}
+.result{display:grid;gap:8px;margin:12px 0 0}
+.res{display:flex;gap:10px;align-items:baseline;border-radius:6px;padding:10px 12px;font-size:.9375rem;line-height:1.7}
+.res.ok{background:var(--mint-soft)}
+.res.ng{background:#fbf0ec}
+.res.info{background:var(--accent-soft)}
+.res .mk{flex:none;font-weight:600;width:1.2em;text-align:center}
+.res.ok .mk{color:var(--mint)}
+.res.ng .mk{color:#a4452c}
+.play svg.chart{width:100%;max-width:560px;height:auto;aspect-ratio:560/260;display:block;margin:8px 0 4px}
 .cap{font-size:.8125rem;color:var(--muted);line-height:1.7}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:.8125rem;color:var(--muted);margin:2px 0 0}
+.legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:5px;border-radius:2px}
+.player{display:grid;grid-template-columns:210px 1fr;gap:18px}
+.track{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.track li{position:relative;padding:5px 0 5px 14px;font-size:.8125rem;color:var(--muted);line-height:1.5;cursor:pointer}
+.track li::before{content:"";position:absolute;left:-6px;top:11px;width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid var(--line-strong)}
+.track li.done{color:var(--ink)}
+.track li.done::before{background:var(--mint);border-color:var(--mint)}
+.track li.back::before{background:#c97a63;border-color:#c97a63}
+.track li.on{color:var(--accent-deep);font-weight:500}
+.track li.on::before{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.scene{min-height:360px}
+.scene h3{margin-top:0;font-size:1.0625rem;line-height:1.7}
+.who{display:inline-block;font-size:.75rem;padding:2px 9px;border-radius:999px;margin-right:6px;vertical-align:2px;font-weight:500}
+.who.ai{background:#f3ecfb;color:#6a3fa0}
+.who.sys{background:var(--accent-soft);color:var(--accent-deep)}
+.log{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.8rem;line-height:1.75;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin:10px 0;overflow-wrap:anywhere}
+.log div{opacity:0;transform:translateY(4px);transition:opacity .35s,transform .35s}
+.log div.in{opacity:1;transform:none}
+.log .ok{color:var(--mint)}
+.log .ng{color:#a4452c}
+.msgbox{border-left:3px solid #6a3fa0;background:#faf7fd;padding:10px 12px;font-size:.875rem;line-height:1.8;margin:10px 0;border-radius:0 6px 6px 0;overflow-wrap:anywhere}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.controls .prog{font-size:.8125rem;color:var(--muted);margin-left:auto}
+.evi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.evi div{border:1px solid var(--line);border-radius:6px;padding:10px 12px;font-size:.875rem;line-height:1.7}
+.evi b{display:block;font-size:.8125rem;color:var(--accent-deep);font-weight:500}
 .cmp{width:100%;border-collapse:collapse;font-size:.875rem;margin:8px 0}
-.cmp th,.cmp td{border-bottom:1px solid var(--line);padding:8px;text-align:left}
+.cmp th,.cmp td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top;line-height:1.7}
 .cmp th{background:var(--soft);font-weight:500;color:var(--muted)}
-.flowsum{margin:0 0 12px;padding-left:1.3em;line-height:1.9}
-@media (max-width:640px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.checks{grid-template-columns:1fr}.stage{padding:16px 14px}}
+.cmp td.hl{background:var(--accent-soft)}
+@media (max-width:700px){.modes{grid-template-columns:1fr}.player{grid-template-columns:1fr}.track{display:flex;flex-wrap:wrap;gap:4px;border-left:0}.track li{padding:3px 8px;border:1px solid var(--line);border-radius:999px}.track li::before{display:none}.track li.on{border-color:var(--accent)}.track li.done{border-color:var(--mint)}.track li.back{border-color:#c97a63}.evi{grid-template-columns:1fr}.panel{padding:16px 14px}.scene{min-height:0}.hunk{flex-direction:column;align-items:flex-start}}
 </style>
 <div class="container project-page story-page story-v2 group-research">
 <a class="back-link" href="vex.html"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>脆弱性情報に基づく修復支援の研究</a>
 <header class="project-heading">
-<div class="project-heading-meta"><span>大学院での研究</span><span class="state-label">体験（約3〜5分）</span></div>
-<h1>検査役になって、AIの修正案を判定する</h1>
-<p>研究で扱った流れを、通知が届くところから順にたどります。あなたは検査役です。生成AIが出す修正案を、合格にするか差し戻すかを決めてください。</p>
+<div class="project-heading-meta"><span>大学院での研究</span><span class="state-label">体験（約5分）</span></div>
+<h1>同じ脆弱性を、手で直す場合と仕組みで直す場合</h1>
+<p>古い版のDjangoに公式の修正を取り込む作業を、二通りでやってみます。Aでは資料を見ながら自分で修正を当て、Bでは研究で作っている仕組みが修正と検査を進める様子を見ます。</p>
 </header>
 <div class="play">
-<p class="play-intro">この研究が目指しているのは、生成AIが作った修正案を「本当に直ったか」まで自動で確かめ、確かめられなければ作り直させる仕組みです。題材は、研究で実際に扱ったDjangoの脆弱性（CVE-2023-43665）です。AIの修正案と検査の結果は、2026年11月の実行記録をもとにしています。実際の研究では、ここであなたが行う判断をプログラムが行っています。</p>
-<ol class="steps" id="steps" aria-label="進み具合">
-<li>① 通知</li><li>② 情報収集</li><li>③ 再現</li><li>④ 修正と検査</li><li>⑤ 答え合わせ</li><li>⑥ まとめ</li>
-</ol>
-<section class="stage" id="stage" aria-live="polite"></section>
+<p class="play-intro">この研究が目指しているのは、生成AIが作った修正案を「本当に直ったか」まで自動で確かめ、確かめられなければ作り直させる仕組みです。題材は研究で扱ったDjangoの脆弱性（CVE-2023-43665）です。コードは実際のDjangoからの抜粋で、測定値とAIの修正案は2026年11月の実行記録にもとづいています。A → B の順がおすすめです。</p>
+<div class="modes" role="group" aria-label="体験の選択">
+<button type="button" class="mode-btn" id="mA" aria-pressed="false"><b>A　手で直してみる</b><span>脆弱性の説明、公式の修正、古い版のコードを見て、自分で修正を当てる</span></button>
+<button type="button" class="mode-btn" id="mB" aria-pressed="false"><b>B　仕組みが直すのを見る</b><span>AIが修正し、仕組みが検査して差し戻す流れを、記録どおりに再生する</span></button>
+</div>
+<section class="panel" id="panel" aria-live="polite" tabindex="-1"></section>
 <noscript><p>この体験ページはJavaScriptを使います。内容は<a href="vex-django.html">事例のページ</a>でも読めます。</p></noscript>
 </div>
 </div>
 </main>
 <script>
 (function(){
-const R=[
- {what:'公式の修正をそのまま使う',time:{ok:false,t:'単語数で切る処理（words()）で、入力を長くすると時間が長さ以上の割合で増えた（32,000字で約2.3秒）'},norm:null,bad:'長い入力で処理時間が急に伸びる問題が、別の関数に残ったままになります。'},
- {what:'長い入力（1万字超）のときだけ、タグとみなす条件を厳しくする',time:{ok:false,t:'別のタグの書き方で、まだ長さ以上の割合で増えた（128,000字で約2.4秒）'},norm:null,bad:'別のタグの書き方では、処理時間が急に伸びたままです。'},
- {what:'切り詰める必要がないときは、タグの読み取りを省く',time:{ok:false,t:'文字数で切る処理（chars()）でも、同じように増えた（128,000字で約2.6秒）'},norm:null,bad:'文字数で切る処理に、同じ問題が残ったままです。'},
- {what:'512字を超える入力では、厳しい条件を使う',time:{ok:true,t:'急な伸びは見つからなかった'},norm:{ok:false,n:14,t:'普通の入力14件で、公式の修正と結果が違った'},bad:'処理時間は直りましたが、普通のHTML14件の結果が変わってしまいます。'},
- {what:'厳しい条件を、1万字を超える入力だけに絞る',time:{ok:true,t:'急な伸びは見つからなかった'},norm:{ok:false,n:14,t:'普通の入力14件で、結果が違った'},bad:'普通のHTML14件の結果が、まだ変わってしまいます。'},
- {what:'「<」が100個を超えるときだけ、厳しい条件を使う',time:{ok:true,t:'急な伸びは見つからなかった'},norm:{ok:false,n:62,t:'普通の入力62件で結果が違った。タグの多い普通のHTMLが多かった'},bad:'タグの多い普通のHTML62件で、結果が変わってしまいます。'},
- {what:'タグの読み取りは元のままにし、最後の「>」より後ろを普通の文字として扱う',time:{ok:true,t:'急な伸びは見つからなかった'},norm:{ok:true,t:'公式の修正と、結果が違う入力は見つからなかった'},bad:null}
+const $=s=>document.querySelector(s);const panel=$('#panel');
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+let doneA=false,timer=null;
+function show(html){panel.innerHTML=html;}
+function goTop(){const y=panel.getBoundingClientRect().top;if(y<0||y>innerHeight*.5)panel.scrollIntoView({block:'start',behavior:'smooth'});}
+function setMode(m){$('#mA').setAttribute('aria-pressed',m==='A');$('#mB').setAttribute('aria-pressed',m==='B');}
+function stop(){playing=false;clearTimeout(timer);}
+$('#mA').onclick=()=>{stop();setMode('A');A.start();goTop();};
+$('#mB').onclick=()=>{stop();setMode('B');B.start();goTop();};
+
+/* ---------- chart (measured values from the Nov 2026 run) ---------- */
+const D={
+ before:[[1000,.0023],[2000,.0086],[4000,.0351],[8000,.142],[16000,.5676],[32000,2.3232],[64000,9.3522]],
+ official:[[1000,.0021],[2000,.009],[4000,.0384],[8000,.1454],[16000,.581],[32000,2.3457],[64000,9.2704]],
+ r1:[[1000,.0023],[2000,.0095],[4000,.0365],[8000,.1436],[16000,.5704],[32000,2.318],[64000,9.1379]],
+ r7:[[1000,0],[2000,0],[4000,0],[8000,.0001],[16000,.0001],[32000,.0002],[64000,.0004],[128000,.0008],[256000,.0015],[512000,.0032],[1024000,.0063]]
+};
+const COL={before:'#8a94a6',official:'#a4452c',r1:'#a4452c',r7:'#2f8a5e'};
+const NAME={before:'修正前の古い版',official:'公式の修正を当てた版',r1:'AIの1回目の案（公式の修正を移したもの）',r7:'AIの7回目の案'};
+function chart(series,id){
+ const W=560,H=260,L=48,R=14,T=14,B=44;const xs=n=>L+(Math.log2(n/1000)/10)*(W-L-R);const ys=t=>T+(1-Math.min(t,10)/10)*(H-T-B);
+ let g=`<svg class="chart" id="${id}" viewBox="0 0 ${W} ${H}" role="img" aria-label="入力の長さ（横軸、1,000字から約100万字）と処理時間（縦軸、0〜10秒）のグラフ。${series.map(k=>NAME[k]).join('、')}">`;
+ for(const t of [0,2,4,6,8,10]){g+=`<line x1="${L}" x2="${W-R}" y1="${ys(t)}" y2="${ys(t)}" stroke="#e6ebf2"/><text x="${L-8}" y="${ys(t)+4}" font-size="11" text-anchor="end" fill="#4a5668">${t}秒</text>`;}
+ for(const [n,l] of [[1000,'1千'],[4000,'4千'],[16000,'1.6万'],[64000,'6.4万'],[256000,'25.6万'],[1024000,'102.4万']]){g+=`<text x="${xs(n)}" y="${H-B+18}" font-size="11" text-anchor="${n===1024000?'end':n===1000?'start':'middle'}" fill="#4a5668">${l}</text>`;}
+ g+=`<text x="${(W+L)/2}" y="${H-6}" font-size="11" text-anchor="middle" fill="#4a5668">入力の長さ（字）　倍々に長くして測る →</text>`;
+ series.forEach(k=>{const pts=D[k];g+=`<polyline data-k="${k}" fill="none" stroke="${COL[k]}" stroke-width="2.5" points=""/>`;pts.forEach((p,i)=>{g+=`<circle data-k="${k}" data-i="${i}" cx="${xs(p[0])}" cy="${ys(p[1])}" r="3.2" fill="${COL[k]}" opacity="0"/>`;});});
+ g+='</svg>';
+ return {html:g,run(){const svg=document.getElementById(id);if(!svg)return;let s=0,i=0;
+  const step=()=>{if(!svg.isConnected)return;const k=series[s];if(!k)return;const pts=D[k];
+   svg.querySelector(`circle[data-k="${k}"][data-i="${i}"]`).setAttribute('opacity','1');
+   svg.querySelector(`polyline[data-k="${k}"]`).setAttribute('points',pts.slice(0,i+1).map(p=>xs(p[0])+','+ys(p[1])).join(' '));
+   i++;if(i>=pts.length){s++;i=0;}setTimeout(step,170);};step();}};
+}
+const legend=ks=>`<div class="legend">${ks.map(k=>`<span><i style="background:${COL[k]}"></i>${NAME[k]}</span>`).join('')}</div>`;
+
+/* ---------- Mode A: patch by hand ---------- */
+const OLD=[
+ ['c','class Truncator(SimpleLazyObject):'],['c','    """'],['c','    An object used to truncate text, either by characters or words.'],
+ ['a','',1],['a','    When truncating HTML text (either chars or words), input will be limited to',1],['a','    at most `MAX_LENGTH_HTML` characters.',1],
+ ['c','    """'],['c',''],
+ ['a','    # 5 million characters are approximately 4000 text pages or 3 web pages.',1],['a','    MAX_LENGTH_HTML = 5_000_000',1],['a','',1],
+ ['c','    def __init__(self, text):'],['c','        super().__init__(lambda: str(text))'],['n','    （中略）'],
+ ['c','    def _truncate_html(self, length, truncate, text, truncate_len, words):'],
+ ['c','        if words and length <= 0:'],['c','            return ""'],['c',''],
+ ['a','        size_limited = False',2],['a','        if len(text) > self.MAX_LENGTH_HTML:',2],['a','            text = text[: self.MAX_LENGTH_HTML]',2],['a','            size_limited = True',2],['a','',2],
+ ['n','        （タグの一覧などの準備：中略）'],
+ ['c','        regex = re_words if words else re_chars'],['c',''],
+ ['c','        while current_len <= length:'],['c','            m = regex.search(text, pos)'],['n','            （タグと単語を数えながら読み進める：中略）'],['c',''],
+ ['a','        truncate_text = self.add_truncation_text("", truncate)',3],['a','',3],
+ ['c','        if current_len <= length:'],
+ ['a','            if size_limited and truncate_text:',3],['a','                text += truncate_text',3],
+ ['c','            return text'],['c','        out = text[:end_text_pos]'],
+ ['d','        truncate_text = self.add_truncation_text("", truncate)',3],
+ ['c','        if truncate_text:'],['c','            out += truncate_text'],['n','        （開いたままのタグを閉じて返す：中略）']
 ];
-const stage=document.getElementById('stage'),steps=[...document.querySelectorAll('#steps li')];
-let score,round,ran,hist;
-function reset(){score={good:0,blind:0,miss:0};round=0;hist=[];}
-function setStep(i){steps.forEach((li,j)=>{li.className=j<i?'done':(j===i?'on':'');});}
-let first=true;function h(html){stage.innerHTML=html;if(!first){const y=stage.getBoundingClientRect().top;if(y<0||y>innerHeight*0.6)stage.scrollIntoView({block:'start',behavior:'smooth'});}first=false;}
-function btn(label,cls,fn,id){return `<button type="button" class="b ${cls||''}" ${id?`id="${id}"`:''} data-fn="${fn}">${label}</button>`;}
-stage.addEventListener('click',e=>{const b=e.target.closest('button[data-fn]');if(!b||b.disabled)return;F[b.dataset.fn](b);});
-const F={};
-F.s1=()=>{setStep(0);h(`<h2>① 脆弱性の通知が届く</h2>
-<p>あなたのチームが使っているDjango（古い4.1系）について、次のような知らせが届きました。</p>
-<div class="msg">Django 4.1系：CVE-2023-43665 の影響あり（affected）</div>
-<p>このような「影響を受けるかどうか」を知らせる情報をVEXと呼びます。ただ、どこをどう直せばよいかまでは書かれていません。</p><p>研究では、新しい版（4.2系）で出た修正を、古い版（4.1系）へ取り込む課題として扱います。評価用の課題集（ベンチマーク）にある課題の一つです。</p>
-<div class="btns">${btn('情報を集める','main','s2')}</div>`);};
-F.s2=()=>{setStep(1);h(`<h2>② 直すための情報を集める</h2>
-<p>公開されている情報を三つ調べます。押して開いてください。</p>
-<div class="reveal">
-${btn('脆弱性の説明（CVE）を読む','','r1','x1')}
-${btn('公式の修正を探す','','r2','x2')}
-${btn('関係する処理を絞り込む','','r3','x3')}
+const HUNKS={1:'変更1：HTMLとして扱う入力の上限（500万字）を定数で追加',2:'変更2：上限を超える入力は、読み取る前に切る',3:'変更3：切り詰めたときの「…」の付け方を合わせる'};
+let applied={},tab='cve';
+const line=(k,t)=>`<div class="${k}">${esc(t)||' '}</div>`;
+function codeOld(pristine){const ap=pristine?{}:applied;return '<pre class="code" aria-label="古い版（4.1系）のコード">'+OLD.map(([k,t,h])=>{
+ if(k==='c')return line('ctx',t);if(k==='n')return line('note',t);
+ if(!ap[h])return k==='d'?line('ctx',t):'';
+ return line((k==='a'?'add':'del')+(ap[h]==='new'?' new':''),t);}).join('')+'</pre>';}
+function codeDiff(){return '<pre class="code" aria-label="新しい版（4.2系）の公式の修正">'+OLD.map(([k,t])=>line(k==='a'?'add':k==='d'?'del':k==='n'?'note':'ctx',t)).join('')+'</pre>';}
+const DOCS={
+ cve:`<div class="doc"><b>脆弱性の説明（CVE-2023-43665）</b><br>Djangoの <code>Truncator</code> は、HTMLを決まった文字数・単語数に切り詰める処理です（<code>chars()</code> と <code>words()</code> を <code>html=True</code> で使うとき）。とても長い入力を与えると処理に時間がかかり、サービスが止まるおそれがあります。<span class="src">公開されている脆弱性情報を要約</span></div>`,
+ adv:`<div class="doc"><b>公式の説明（修正コミットのメッセージ）</b><br><code style="overflow-wrap:anywhere">Fixed CVE-2023-43665 -- Mitigated potential DoS in django.utils.text.Truncator when truncating HTML text.</code><br>意味：HTMLを切り詰めるときの、サービス停止（DoS）のおそれを軽減した。<span class="src">Django 公式リポジトリ（4.2系のコミット be9c27c）</span></div>`,
+ old:`<p class="cap">古い版（4.1系、修正前）の <code>django/utils/text.py</code> から抜粋</p>`,
+ diff:`<p class="cap">新しい版（4.2系）に入った公式の修正。緑が追加、赤が削除</p>`
+};
+const A={
+ start(){applied={};tab='cve';this.r();},
+ r(){const n=Object.keys(applied).length;
+  show(`<h2>A　手で直してみる</h2>
+<p>あなたは古い版（4.1系）のDjangoを使うチームの開発者です。新しい版（4.2系）では、この脆弱性はもう修正されています。資料を見て、同じ修正を古い版に当ててください。</p>
+<h3>資料</h3>
+<div class="tabs" role="tablist">${[['cve','脆弱性の説明'],['adv','公式の説明'],['old','古い版のコード'],['diff','新しい版の修正']].map(([k,l])=>`<button type="button" role="tab" aria-selected="${tab===k}" data-tab="${k}">${l}</button>`).join('')}</div>
+<div>${DOCS[tab]}${tab==='old'?codeOld(true):tab==='diff'?codeDiff():''}</div>
+<h3>修正を当てる（${n} / 3）</h3>
+<p class="cap">新しい版の修正は三か所です。押すと、古い版のコードに書き加えられます。</p>
+<div class="hunks">${[1,2,3].map(h=>`<div class="hunk${applied[h]?' done':''}"><span>${HUNKS[h]}</span><button type="button" class="b" data-h="${h}" ${applied[h]?'disabled':''}>${applied[h]?'当てた ✓':'古い版に当てる'}</button></div>`).join('')}</div>
+${n?`<p class="cap">あなたが直している古い版のコード</p>${codeOld()}`:''}
+<div class="btns"><button type="button" class="b main" id="aTest" ${n===3?'':'disabled'}>確認を実行する</button></div>
+<div id="aOut"></div>`);
+  panel.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;this.r();});
+  panel.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{for(const k in applied)applied[k]=true;applied[b.dataset.h]='new';this.r();});
+  $('#aTest').onclick=e=>this.test(e.target);
+ },
+ test(btn){btn.disabled=true;
+  $('#aOut').innerHTML=`<div class="result">
+<div class="res ok"><span class="mk">✓</span><span>修正が当たり、古い版がビルドできた</span></div>
+<div class="res ok"><span class="mk">✓</span><span>脆弱性を確かめる入力で試すと、問題は起きなくなった</span></div>
+<div class="res ok"><span class="mk">✓</span><span>既存のテストもすべて通った</span></div></div>
+<p style="margin-top:14px">確認がこの三つまでなら、ここで「直った」として作業を終えることになります。</p>
+<div class="btns"><button type="button" class="b main" id="aLong">念のため、別の形の長い入力でも測る</button></div><div id="aLongOut"></div>`;
+  $('#aLong').onclick=e=>{e.target.disabled=true;const c=chart(['before','official'],'chA');
+   $('#aLongOut').innerHTML=`${c.html}${legend(['before','official'])}<p class="cap">研究の実行記録（2026年11月）の測定値です。測ったのは、問題を起こしやすい形の入力の一つです（形の詳細は掲載していません）。記録にあるのは6万4千字までです。</p>
+<div class="result"><div class="res ng"><span class="mk">!</span><span>入力を2倍にすると、時間はおよそ4倍に増えています。6万4千字で、修正前が約9.4秒、公式の修正を当てた版が約9.3秒でした。<b>公式の修正を当てても、ほとんど変わっていません。</b></span></div>
+<div class="res info"><span class="mk">i</span><span>公式の修正は「500万字を超える入力を切る」ものでした。そのため、それより短い入力で時間が急に伸びる問題は残っていました。Djangoはこの問題を、2024年に別の脆弱性（CVE-2024-27351）として追加で修正しています。</span></div></div>
+<p style="margin-top:14px">修正を当ててテストが通っても、問題が残っていることがあります。経験のある人なら長い入力も試すかもしれませんが、どの形の入力を、どこまで長くして測るかを毎回考えて確かめるのは手間がかかります。研究で作っている仕組みは、ここを自動で調べます。</p>
+<div class="btns"><button type="button" class="b main" id="toB">B　仕組みが直すのを見る</button></div>`;
+   c.run();doneA=true;$('#toB').onclick=()=>{setMode('B');B.start();goTop();};};
+ }
+};
+
+/* ---------- Mode B: replay of the system ---------- */
+const SC=[
+ {t:'通知を受け取る',h:`<h3><span class="who sys">仕組み</span>通知を受け取る</h3>
+<div class="log"><div>VEX通知を読み込み</div><div>　製品：Django 4.1系</div><div>　脆弱性：CVE-2023-43665</div><div>　状態：<span class="ng">影響あり（affected）</span></div></div>
+<p>VEXは「この製品はこの脆弱性の影響を受けるか」を知らせる情報です。どこをどう直すかまでは書かれていないので、仕組みが自分で情報を集めます。</p>`},
+ {t:'情報を集める',h:`<h3><span class="who sys">仕組み</span>修正に必要な情報を集める</h3>
+<div class="log"><div>公開情報を検索</div><div>　脆弱性の説明（CVE）　<span class="ok">取得</span></div><div>　公式の修正：4.2系のコミット be9c27c　<span class="ok">取得</span></div><div>　変更されたファイル：django/utils/text.py</div><div>　手がかり：「HTMLを切り詰める処理のDoSを軽減」</div></div>
+<p>Aであなたが見た資料と同じものです。ここまでは、人が調べても同じです。</p>`},
+ {t:'修正前に問題を確かめる',h:`<h3><span class="who sys">仕組み</span>修正する前に、問題が起きることを確かめる</h3>
+<div class="log"><div>脆弱性を確かめる入力を作り、二つの版で実行</div><div>　修正前の古い版　→ <span class="ng">問題が起きた</span></div><div>　公式の修正を当てた版　→ <span class="ok">起きなかった</span></div><div>再現できた。修正に進む</div></div>
+<p>直す前に問題を確かめておかないと、あとで「直った」と言える根拠がありません。ここで再現できない事例は、どこで止まったかを記録して先に進みません。</p>`},
+ {t:'1回目：公式の修正を移す',h:`<h3><span class="who ai">生成AI</span>1回目の修正案：公式の修正を古い版へ移す</h3>
+<p>AIは、Aであなたが当てた三か所とほぼ同じ修正を作りました。</p>
+<div class="log"><div>修正案を古い版に当てる　<span class="ok">成功</span></div><div>脆弱性を確かめる入力で再実行　<span class="ok">問題は起きなかった</span></div><div>既存のテスト　<span class="ok">すべて通過</span></div></div>
+<p>Aの確認と同じところまで来ました。仕組みは続けて、長い入力の検査に進みます。</p>`},
+ {t:'長い入力の検査',back:1,chart:['r1'],h:`<h3><span class="who sys">仕組み</span>長い入力の検査：ほかの形の入力でも、時間が急に伸びないか</h3>
+<p>問題を起こしやすい入力の形を10種類作り、それぞれ1,000字から倍々に長くして処理時間を測ります。見るのは秒数ではなく増え方で、長さに比例する以上に増えたら不合格です。</p>
+<div class="chartSlot"></div>
+<div class="log"><div>調べた形：10種類</div><div>長さに比例する以上に増えた形：<span class="ng">6種類</span></div><div>例：words()（単語数で切る処理）で、32,000字に2.3秒、64,000字に9.1秒</div><div><span class="ng">判定：差し戻し</span></div></div>`},
+ {t:'AIに差し戻す',back:1,h:`<h3><span class="who sys">仕組み</span>→ <span class="who ai">生成AI</span>検査の結果を添えて差し戻す</h3>
+<p>仕組みがAIに返した内容（実行記録から要約）：</p>
+<div class="msgbox">対象：<code>Truncator(…).words(…, html=True)</code><br>結果：公式の修正を当てた版でも、この修正案でも、入力を長くすると時間が長さに比例する以上に増える（6種類の形で確認。例：32,000字で2.3秒）<br>条件：普通の入力に対する動作は変えないこと。見つかった入力の値だけに合わせた修正はしないこと</div>
+<p>合否を決めるのはAIではなく、実際に動かした結果です。AIが「直しました」と言っても、それは根拠にしません。</p>`},
+ {t:'2〜3回目：まだ残る',back:1,h:`<h3><span class="who ai">生成AI</span>2〜3回目の修正案</h3>
+<div class="log"><div>2回目：長い入力（1万字超）のときだけ、タグとみなす条件を厳しくする</div><div>　長い入力の検査　<span class="ng">差し戻し</span>（別のタグの書き方で、まだ急に伸びた）</div><div>3回目：切り詰める必要がないときは、タグの読み取りを省く</div><div>　長い入力の検査　<span class="ng">差し戻し</span>（文字数で切る処理 chars() でも同じ問題）</div></div>
+<p>一か所を直すと、検査は別の形の入力や、もう一つの処理で同じ問題を見つけました。</p>`},
+ {t:'4〜6回目：別の動作を壊す',back:1,h:`<h3><span class="who ai">生成AI</span>4〜6回目：時間の問題は消えたが、別の動作を壊した</h3>
+<p>ここで、もう一つの検査が効きます。普通のHTMLを入力にして、修正案の結果が公式の修正と同じかを比べる「正常動作の検査」です。公式の修正は、時間の問題は残っていても、普通のHTMLの扱いは正しいとみなして基準にしています。</p>
+<div class="log"><div>4回目：512字を超える入力で、厳しい条件を使う</div><div>　長い入力 <span class="ok">通過</span>／正常動作 <span class="ng">差し戻し（14件で結果が違う）</span></div><div>5回目：厳しい条件を、1万字を超える入力だけに絞る</div><div>　長い入力 <span class="ok">通過</span>／正常動作 <span class="ng">差し戻し（14件）</span></div><div>6回目：「&lt;」が100個を超えるときだけ、厳しい条件を使う</div><div>　長い入力 <span class="ok">通過</span>／正常動作 <span class="ng">差し戻し（62件。タグの多い普通のHTML）</span></div></div>
+<p>時間の検査だけなら、4回目で合格にしていたことになります。</p>`},
+ {t:'7回目：両方を通過',chart:['official','r7'],h:`<h3><span class="who ai">生成AI</span>7回目：タグの読み取りは元のまま、最後の「&gt;」より後ろを普通の文字として扱う</h3>
+<div class="chartSlot"></div>
+<div class="log"><div>長い入力の検査：10種類すべて、長さに比例する範囲　<span class="ok">通過</span></div><div>　例：同じ形の入力で、102万4千字でも0.006秒</div><div>正常動作の検査：公式の修正と結果が違う入力は見つからなかった　<span class="ok">通過</span></div><div><span class="ok">判定：合格</span></div></div>`},
+ {t:'証拠を出す',h:`<h3><span class="who sys">仕組み</span>最後に出すもの：修正と、その根拠</h3>
+<div class="evi">
+<div><b>問題があった証拠</b>修正前の版と公式の修正を当てた版で、同じ入力に6万4千字で約9秒かかった</div>
+<div><b>直った証拠</b>7回目の案では、同じ入力が6万4千字で0.001秒未満。102万4千字でも0.006秒</div>
+<div><b>壊していない証拠</b>調べた普通のHTMLの入力では、公式の修正と結果が同じ</div>
+<div><b>経緯の記録</b>7回分の修正案と、それぞれを差し戻した検査と理由</div>
 </div>
-<div class="btns">${btn('修正前の版で確かめる','main','s3','go2')}</div>`);document.getElementById('go2').disabled=true;F._open=0;};
-function rev(id,title,body){const b=document.getElementById(id);const d=document.createElement('div');d.className='card';d.innerHTML=`<b>${title}</b>${body}`;b.replaceWith(d);F._open++;if(F._open>=3)document.getElementById('go2').disabled=false;}
-F.r1=()=>rev('x1','脆弱性の説明','HTMLを決まった長さに切り詰める処理で、ある種の入力を与えると処理時間が急に伸びる。サービスが止まるおそれがある。');
-F.r2=()=>rev('x2','公式の修正','新しい4.2系では修正済み。これを手がかりに古い4.1系を直す。ただし、取り込んだだけで本当に直るかは、検査してみないと分からない。');
-F.r3=()=>rev('x3','関係する処理','単語数で切る words() と、文字数で切る chars() の二つ。');
-F.s3=()=>{setStep(2);h(`<h2>③ 修正する前に、問題が起きるか確かめる</h2>
-<p>直したかどうかを判定するには、まず直す前に問題が起きることを確かめておく必要があります。入力を少しずつ長くして、処理時間を測ります。</p>
-<div class="btns">${btn('修正前の版で測る','main','m3','mb')}</div><div id="m3o"></div>`);};
-F.m3=(b)=>{b.disabled=true;document.getElementById('m3o').innerHTML=`
-<svg class="chart" viewBox="0 0 460 210" role="img" aria-label="入力の長さに対する処理時間の模式図。普通は直線的に伸びるが、問題のある処理では急に伸びる。">
-<line x1="50" y1="170" x2="440" y2="170" stroke="#9aa6b8"/><line x1="50" y1="20" x2="50" y2="170" stroke="#9aa6b8"/>
-<text x="245" y="200" font-size="12" text-anchor="middle" fill="#4a5668">入力の長さ →</text>
-<text x="14" y="95" font-size="12" fill="#4a5668" transform="rotate(-90 14 95)" text-anchor="middle">処理時間 →</text>
-<polyline points="50,168 150,160 250,150 350,141 440,132" fill="none" stroke="#527a70" stroke-width="2"/>
-<text x="440" y="124" font-size="12" text-anchor="end" fill="#527a70">普通の伸び方</text>
-<polyline points="50,168 150,162 250,146 320,112 370,72 410,30" fill="none" stroke="#a4452c" stroke-width="2.5"/>
-<text x="300" y="36" font-size="12" text-anchor="end" fill="#a4452c">急に伸びる＝問題あり</text>
-</svg>
-<p class="cap">模式図です（実測値ではありません）。研究では、この「急な伸び」を検出するプログラムを使います。</p>
-<p>問題が起きることを確かめられたので、修正に進みます。ここで再現できない事例は、どこで止まったかを記録して先に進みません。</p>
-<div class="btns">${btn('AIに修正案を作らせる','main','s4')}</div>`;};
-function scoreHtml(){return `<div class="score"><span>根拠のある判断 <b>${score.good}</b></span><span>検査せずに決めた <b>${score.blind}</b></span><span>見逃した不十分な案 <b>${score.miss}</b></span></div>`;}
-function histHtml(){if(!hist.length)return '';return `<table class="hist"><thead><tr><th>回</th><th>処理時間</th><th>正常動作</th><th>あなたの判断</th></tr></thead><tbody>${hist.map(x=>`<tr><td>${x.r}</td><td class="${x.t==='通過'?'p':(x.t==='不合格'?'f':'')}">${x.t}</td><td class="${x.n==='通過'?'p':(x.n.startsWith('不合格')?'f':'')}">${x.n}</td><td>${x.d}</td></tr>`).join('')}</tbody></table>`;}
-F.s4=()=>{setStep(3);ran={time:false,norm:false};const r=R[round];h(`<h2>④ 修正案を判定する（${round+1}回目／最大7回）</h2>
-${round===0?`<p>AIが修正案を出してきました。修正の適用とビルドは通っています。二つの検査を使って、合格か差し戻しかを決めてください。</p>`:`<p>差し戻しを受けて、AIが修正案を作り直しました。</p>`}
-<div class="patch"><div class="lbl">AIの修正案 ${round+1}回目</div><div class="what">${r.what}</div><span class="chip">修正の適用：通過</span><span class="chip">ビルド：通過</span></div>
-<div class="checks">
-<div class="check" id="ct"><h3>処理時間の検査</h3><span class="cap">入力を段階的に長くして、処理時間が長さに比例する以上に増えないか（秒数そのものではなく、増え方を見る）</span></div>
-<div class="check" id="cn"><h3>正常動作の検査</h3><span class="cap">普通の入力で、公式の修正と結果が同じか（公式の修正は、処理時間の問題は残っていても普通のHTMLの扱いは正しいとみなして基準にする）</span></div>
-</div>
-<div class="btns">${btn('処理時間を検査する','','ct','bt')}${btn('正常動作を検査する','','cn','bn')}</div>
-<div class="btns">${btn('合格にする','ok','acc')}${btn('差し戻す','ng','rej')}</div>
-${round>=1?`<p class="cap" style="margin-top:10px">${btn('残りの回は記録どおりにまとめて見る','','skip')}</p>`:''}<div id="fb"></div>${scoreHtml()}${histHtml()}`);document.getElementById('bn').disabled=true;};
-F.ct=(b)=>{b.disabled=true;ran.time=true;const r=R[round],el=document.getElementById('ct');el.classList.add(r.time.ok?'pass':'fail');el.insertAdjacentHTML('beforeend',`<div class="r">${r.time.ok?'通過':'不合格'}</div><div>${r.time.t}</div>`);
- const bn=document.getElementById('bn');if(r.time.ok){bn.disabled=false;}else{bn.disabled=true;document.getElementById('cn').insertAdjacentHTML('beforeend',`<div class="cap">処理時間で不合格のため、実際の記録でもこの回は行っていません。</div>`);}};
-F.cn=(b)=>{b.disabled=true;ran.norm=true;const r=R[round],el=document.getElementById('cn');el.classList.add(r.norm.ok?'pass':'fail');el.insertAdjacentHTML('beforeend',`<div class="r">${r.norm.ok?'通過':'不合格'}</div><div>${r.norm.t}</div>`);};
-function lock(){stage.querySelectorAll('.btns button').forEach(x=>x.disabled=true);}
-function record(dec){const r=R[round];hist.push({r:round+1,t:ran.time?(r.time.ok?'通過':'不合格'):'未実施',n:ran.norm?(r.norm.ok?'通過':`不合格（${r.norm.n}件）`):'未実施',d:dec});}
-F.acc=()=>{const r=R[round];lock();let cls,msg;
- if(r.bad){score.miss++;cls='bad';msg=`<b>この案は不十分でした。</b>${r.bad}${!ran.time?' ビルドが通っていても、それだけでは直ったとは言えません。':(r.time.ok&&!ran.norm?' 処理時間の検査だけでは、ほかの動作を壊していないかまでは分かりません。':'')}<br>実際の研究では、検査の結果にもとづいて差し戻しました。`;}
- else if(ran.time&&ran.norm){score.good++;cls='good';msg='<b>正解です。</b>二つの検査を両方通った案を、根拠をもって合格にしました。';}
- else{score.blind++;cls='note';msg='<b>結果的には正しい案でした。</b>ただ、検査をしないで合格にすると、なぜ直ったと言えるのかの根拠が残りません。';}
- record('合格');next(cls,msg);};
-F.rej=()=>{const r=R[round];lock();let cls,msg;const failed=(ran.time&&!r.time.ok)||(ran.norm&&r.norm&&!r.norm.ok);
- if(r.bad&&failed){score.good++;cls='good';msg='<b>正しい差し戻しです。</b>検査の結果と、問題が起きた具体的な入力をAIに返します。';}
- else if(r.bad){score.blind++;cls='note';msg='<b>結果的には差し戻すべき案でした。</b>ただ、検査をしないとAIに「どこが悪いか」を返せません。';}
- else if(ran.time&&ran.norm){cls='bad';score.miss++;msg='<b>この案は二つの検査を両方通っていました。</b>差し戻す理由がありません。';}
- else{score.blind++;cls='note';msg='<b>この案は、実は二つの検査を両方通る案でした。</b>検査をしてから判断しましょう。';}
- record('差し戻し');next(cls,msg);};
-function next(cls,msg){const last=round===R.length-1;const fb=document.getElementById('fb');
- fb.innerHTML=`<div class="feedback ${cls}">${msg}</div><div class="btns">${last?btn('答え合わせへ','main','s5'):btn(`AIの${round+2}回目の案を見る`,'main','nx')}</div>`;
- stage.querySelector('.score').outerHTML=scoreHtml();const t=stage.querySelector('.hist');t?t.outerHTML=histHtml():stage.insertAdjacentHTML('beforeend',histHtml());}
-F.nx=()=>{round++;F.s4();};
-F.skip=()=>{for(let i=hist.length;i<R.length;i++){const r=R[i];hist.push({r:i+1,t:r.time.ok?'通過':'不合格',n:r.norm?(r.norm.ok?'通過':`不合格（${r.norm.n}件）`):'未実施',d:(r.bad?'差し戻し':'合格')+'（記録）'});}round=R.length-1;F.s5();};
-F.s5=()=>{setStep(4);h(`<h2>⑤ 答え合わせ</h2>
-<p>実は、最初の公式の修正だけでは問題が残っていました。Djangoは2024年に、同じ処理を追加の修正（CVE-2024-27351）で直しています。</p><ul class="flowsum"><li>1回目に処理時間の検査で見つかった箇所は、この追加の修正で直された箇所と同じでした。</li><li>7回目の案は、この追加の修正と同じ直し方でした。</li></ul>
-<p>実行が終わった後で、AIを使わずに同じ入力で比べた結果です。</p>
-<table class="cmp"><thead><tr><th>比べたこと</th><th>最初の公式の修正</th><th>7回目の案</th><th>2024年の追加の修正</th></tr></thead>
-<tbody><tr><td>重い入力（約6万5千字）の処理時間</td><td>約10.1秒</td><td>0.01秒未満</td><td>0.01秒未満</td></tr>
-<tr><td>普通の入力2,400件の結果</td><td>（比べていない）</td><td colspan="2">二つの結果がすべて一致</td></tr></tbody></table>
-<p class="cap">実行の記録（AIとのやり取りと実行したコマンド）を調べた範囲では、AIが追加の修正を参照した跡はありませんでした。ただし、AIの学習データに含まれていた可能性はあります。</p>
-<div class="btns">${btn('まとめへ','main','s6')}</div>`);};
-F.s6=()=>{setStep(5);steps[5].className='on';h(`<h2>⑥ まとめ：研究では、この判定をプログラムが行います</h2>
-<p style="margin-bottom:4px">あなたの判定：</p>${scoreHtml()}${histHtml()}<p style="margin-top:18px">あなたが手で行った判定を、研究ではプログラムで自動化しています。</p>
-<ol class="flowsum">
-<li>通知から、直すのに必要な情報を集める</li>
-<li>修正前の版で、問題が起きることを確かめる</li>
-<li>生成AIが、古い版向けの修正案を作る</li>
-<li>処理時間と正常動作の二つの検査で、合否をプログラムが決める</li>
-<li>不合格なら、検査の結果と具体的な入力を添えてAIに返す（ここでは6回）</li>
-</ol>
-<p>処理時間の検査だけなら、4回目の案で合格にしていたことになります。正常動作の検査を別に置いたことで、普通のHTMLの結果を変えてしまう修正を止められました。今は、この流れを他の脆弱性でも動かせるように、各工程を改良しています。</p>
-<p class="cap">この事例は検査の改良に使ったもので、初めて扱う脆弱性で同じ結果になるとは限りません。くわしくは<a href="vex-django.html">事例のページ</a>にまとめています。</p>
-<div class="btns">${btn('もう一度やる','','again')}<a class="b main" style="text-decoration:none;display:inline-block;padding:9px 16px;border-radius:6px;background:var(--accent);color:#fff" href="vex.html">研究の全体像へ</a></div>`);};
-F.again=()=>{reset();F.s1();stage.scrollIntoView({block:'start',behavior:'smooth'});};
-reset();F.s1();
+<h3>後から答え合わせ</h3>
+<p>Djangoは2024年に、この残っていた問題を追加の修正（CVE-2024-27351）で直しています。7回目の案は、この追加の修正と同じ考え方の直し方でした。実行の後にAIを使わずに二つを比べると、普通の入力2,400件で結果がすべて一致しました。</p>
+<p class="cap">実行の記録（AIとのやり取りと実行したコマンド）を調べた範囲では、AIが追加の修正を参照した跡はありませんでした。ただし、AIの学習データに含まれていた可能性はあります。また、この事例は検査の改良に使ったもので、初めて扱う脆弱性で同じ結果になるとは限りません。</p>`}
+];
+let idx=0,playing=false;
+const B={
+ start(){idx=0;playing=true;this.r();},
+ r(){const s=SC[idx],last=idx===SC.length-1;if(last)playing=false;
+  show(`<h2>B　仕組みが直すのを見る</h2>
+<div class="player"><ol class="track" aria-label="流れ">${SC.map((x,i)=>`<li data-i="${i}" class="${i<idx?(x.back?'back':'done'):i===idx?'on':''}">${i+1}. ${x.t}</li>`).join('')}</ol>
+<div class="scene">${s.h}</div></div>
+<div class="controls"><button type="button" class="b" id="bPrev" ${idx===0?'disabled':''}>← 前へ</button><button type="button" class="b main" id="bPlay">${playing?'一時停止':(last?'最初から再生':'▶ 再生')}</button><button type="button" class="b" id="bNext" ${last?'disabled':''}>次へ →</button><span class="prog">${idx+1} / ${SC.length}</span></div>
+${last?this.summary():''}`);
+  panel.querySelectorAll('.log div').forEach((d,i)=>setTimeout(()=>d.classList.add('in'),120+i*380));
+  if(s.chart){const c=chart(s.chart,'chB');panel.querySelector('.chartSlot').innerHTML=c.html+legend(s.chart)+'<p class="cap">研究の実行記録（2026年11月）の測定値です。</p>';c.run();}
+  panel.querySelectorAll('.track li').forEach(li=>li.onclick=()=>this.go(+li.dataset.i,true));
+  $('#bPrev').onclick=()=>this.go(idx-1,true);$('#bNext').onclick=()=>this.go(idx+1,true);
+  $('#bPlay').onclick=()=>{if(playing){this.pause();}else{if(last)idx=0;playing=true;this.r();}};
+  const t=$('#toA');if(t)t.onclick=()=>{setMode('A');A.start();goTop();};
+  clearTimeout(timer);if(playing){const n=s.h.replace(/<[^>]+>/g,'').length;timer=setTimeout(()=>this.go(idx+1),Math.min(15000,3500+n*30)+(s.chart?2500:0));}
+ },
+ go(i,manual){if(i<0||i>=SC.length)return;if(manual)playing=false;idx=i;this.r();},
+ pause(){playing=false;clearTimeout(timer);const b=$('#bPlay');if(b)b.textContent='▶ 再生';},
+ summary(){return `<h3 style="margin-top:22px">AとBを比べると</h3>
+<table class="cmp"><thead><tr><th></th><th>A　手で直す</th><th>B　仕組みで直す</th></tr></thead><tbody>
+<tr><th>確かめたこと</th><td>修正が当たる、脆弱性を確かめる入力で問題が出ない、既存のテストが通る</td><td class="hl">左の三つに加えて、10種類の形の長い入力と、普通のHTMLの結果の比較</td></tr>
+<tr><th>見つけたこと</th><td>この三つの確認では、残っていた問題は見つからない</td><td class="hl">公式の修正に残っていた問題（後にDjangoがCVE-2024-27351で直したもの）と、修正案が壊した普通の動作</td></tr>
+<tr><th>残るもの</th><td>修正</td><td class="hl">修正と、問題があった・直った・壊していないことの証拠</td></tr>
+</tbody></table>
+<p>研究では、この流れを他の脆弱性でも動かせるように、各工程を改良しています。くわしい経緯は<a href="vex-django.html">事例のページ</a>にまとめています。</p>
+<div class="btns">${doneA?'':'<button type="button" class="b" id="toA">A　手で直してみる</button>'}<a class="b main" style="text-decoration:none;display:inline-block;padding:9px 16px;border-radius:6px;background:var(--accent);color:#fff" href="vex.html">研究の全体像へ</a></div>`;}
+};
+show(`<p style="margin:0">上のAかBを選んでください。初めての方は <b>A　手で直してみる</b> から始めると、Bで何が起きているかが分かりやすくなります。</p><div class="btns"><button type="button" class="b main" id="startA">A　手で直してみる</button></div>`);
+$('#startA').onclick=()=>{setMode('A');A.start();goTop();};
 })();
 </script>
 <p class="toast" data-toast="" role="status" aria-live="polite"></p><footer class="site-footer"><div class="container footer-inner"><a href="../index.html">裴 元嘉 / Yuanjia Pei</a><span>自己紹介と、これまでの取り組み</span><small>最終更新 2026年11月</small></div></footer>
