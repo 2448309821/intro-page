@@ -1,0 +1,108 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Djangoの脆弱性の修正を古い版へ取り込む課題で、生成AIの修正案を処理時間と正常な動作の二つの検査にかけ、7回目に通るまでの記録です。"><meta name="theme-color" content="#496681"><title>AIの修正案を、二つの検査で6回差し戻した事例（Django） | 裴 元嘉</title>
+<meta property="og:type" content="article"><meta property="og:title" content="AIの修正案を、二つの検査で6回差し戻した事例（Django） | 裴 元嘉"><meta property="og:description" content="Djangoの脆弱性の修正を古い版へ取り込む課題で、生成AIの修正案を処理時間と正常な動作の二つの検査にかけ、7回目に通るまでの記録です。"><meta property="og:url" content="https://2448309821.github.io/intro-page/projects/vex-django.html"><meta property="og:image" content="https://2448309821.github.io/intro-page/assets/profile-photo.jpeg"><meta property="og:locale" content="ja_JP"><meta name="twitter:card" content="summary">
+<script>try{var f=localStorage.getItem("font-size");if(f==="l"||f==="xl")document.documentElement.dataset.font=f}catch(e){}</script><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23496681'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Arial' font-size='24' font-weight='700' fill='white'%3EYP%3C/text%3E%3C/svg%3E"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap"><link rel="stylesheet" href="../style.01e42b67ec86.css"></head>
+<body class="page-project"><a class="skip" href="#main">本文へ</a>
+<header class="site-header"><a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true">YP</span><span>裴 元嘉<small>Yuanjia Pei</small></span></a><nav aria-label="メインナビゲーション"><a href="../index.html#research">研究</a><a href="../index.html#development">制作・経験</a><a href="../index.html#profile">スキル・経歴</a><a href="../index.html#contact">連絡先</a></nav><div class="header-tools"><button class="icon-button" data-font-size="" title="文字サイズ：標準" aria-label="文字サイズを変更（現在：標準）"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-a-large-small" aria-hidden="true" focusable="false"><path d="M21 14h-5"></path><path d="M16 16v-3.5a2.5 2.5 0 0 1 5 0V16"></path><path d="M4.5 13h6"></path><path d="m3 16 4.5-9 4.5 9"></path></svg></button><button class="icon-button" data-print="" title="PDF / 印刷" aria-label="PDF / 印刷"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-printer" aria-hidden="true" focusable="false"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"></path><rect x="6" y="14" width="12" height="8" rx="1"></rect></svg></button><button class="icon-button" data-share="" title="このページのリンクをコピー" aria-label="このページのリンクをコピー"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-link-2" aria-hidden="true" focusable="false"><path d="M9 17H7A5 5 0 0 1 7 7h2"></path><path d="M15 7h2a5 5 0 1 1 0 10h-2"></path><line x1="8" x2="16" y1="12" y2="12"></line></svg></button><button class="icon-button mobile-menu" data-menu="" title="メニュー" aria-label="メニュー" aria-expanded="false"><span data-icon-closed=""><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu" aria-hidden="true" focusable="false"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></span><span data-icon-open="" hidden=""><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true" focusable="false"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></span></button></div></header>
+
+<main id="main">
+<style>
+.round-table td,.round-table th{white-space:normal;vertical-align:top;line-height:1.7}
+.round-table td.pass{color:var(--accent-deep);font-weight:500}
+.round-table td.back{color:#a4452c;font-weight:500}
+.round-table td.none{color:var(--muted)}
+.round-table td small{display:block;font-weight:400;color:var(--ink)}
+.case-only{max-width:760px}
+.case-only section{margin-top:48px}
+.case-only h2{margin-bottom:16px}
+.case-only p{line-height:1.95}
+.limit-list{margin:0;padding-left:1.2em}
+.limit-list li{margin:8px 0;line-height:1.9}
+@media (max-width:640px){.round-table{font-size:.8125rem}.round-table th,.round-table td{padding:8px 6px}}
+</style>
+<div class="container project-page story-page story-v2 group-research">
+<a class="back-link" href="vex.html"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>脆弱性情報に基づく修復支援の研究</a>
+<header class="project-heading">
+<div class="project-heading-meta"><span>大学院での研究・事例</span><span class="state-label">研究の事例</span></div>
+<h1>AIの修正案を、二つの検査で6回差し戻した事例（Django）</h1>
+<p>Djangoの脆弱性（CVE-2023-43665）の修正を古い版へ取り込む課題で、生成AIが作った修正案を、処理時間と正常な動作の二つの検査にかけました。ビルドが通った案でも6回差し戻し、7回目の案は、Djangoが2024年に出した追加の修正と同じ直し方になりました。</p>
+<div class="tag-list"><span>Python / Django</span><span>DoS対策の検証</span><span>生成AI</span></div>
+</header>
+<div class="case-only">
+
+<section id="overview">
+<h2>どんな事例か</h2>
+<dl class="project-brief">
+<div><dt>対象</dt><dd>Django 4.1系（古い版）に、4.2系で出た公式の修正を取り込む（バックポート）。研究で使っている公開ベンチマークの課題の一つ</dd></div>
+<div><dt>脆弱性</dt><dd>HTMLを決まった長さに切り詰める処理で、ある種の入力に対して処理時間が急に伸びる問題。サービスの停止につながる</dd></div>
+<div><dt>修正する役</dt><dd>生成AI。差し戻されると、検査の結果と具体的な入力を受け取って作り直す</dd></div>
+<div><dt>合否を決める役</dt><dd>プログラム。実際に動かした結果で決め、AIの説明は合否に使わない</dd></div>
+</dl>
+<p>修正案は、ビルドや既存のテストが通っても、直ったとは限りません。この研究では修正案ごとに二つの検査をしています。一つは、入力を段階的に長くしながら処理時間を測り、長さに比例する以上に伸びていないかを調べる「処理時間の検査」。もう一つは、普通の入力に対する結果が、公式の修正（4.2系）と同じかを調べる「正常動作の検査」です。公式の修正は、処理時間の問題は残っていても、普通のHTMLの扱いは正しいとみなして基準にしています。</p>
+</section>
+
+<section id="rounds">
+<h2>7回の修正と検査の結果</h2>
+<p>修正の適用やビルドなどの前半の確認は、7回とも通っています。差し戻したのは、すべて後半の二つの検査です。</p>
+<div class="result-table-wrap">
+<table class="result-table round-table">
+<caption>2026年11月の実行記録から作成。「正常動作の検査」の件数は、公式の修正と結果が違った普通の入力の数です。1〜3回目は処理時間の検査で止まったため、正常動作の検査は行っていません。</caption>
+<thead><tr><th scope="col">回</th><th scope="col">AIの修正内容</th><th scope="col">処理時間の検査</th><th scope="col">正常動作の検査</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td>公式の修正をそのまま使う</td><td class="back">差し戻し<small>別の関数で、入力が長くなると処理時間が急に伸びた</small></td><td class="none">—</td></tr>
+<tr><th scope="row">2</th><td>長い入力のときだけ、タグとみなす条件を厳しくする</td><td class="back">差し戻し<small>別のタグの書き方で、まだ急に伸びた</small></td><td class="none">—</td></tr>
+<tr><th scope="row">3</th><td>切り詰める必要がないときは、読み取りを省く</td><td class="back">差し戻し<small>文字数で切る処理でも同じ問題が残った</small></td><td class="none">—</td></tr>
+<tr><th scope="row">4</th><td>512字を超える入力で、厳しい条件を使う</td><td class="pass">通過</td><td class="back">差し戻し<small>14件で結果が変わった</small></td></tr>
+<tr><th scope="row">5</th><td>厳しい条件を、1万字を超える入力だけに絞る</td><td class="pass">通過</td><td class="back">差し戻し<small>14件</small></td></tr>
+<tr><th scope="row">6</th><td>「&lt;」が100個を超えるときだけ、厳しい条件を使う</td><td class="pass">通過</td><td class="back">差し戻し<small>62件（タグの多い普通のHTML）</small></td></tr>
+<tr><th scope="row">7</th><td>タグの読み取りは元のままにし、最後の「&gt;」より後ろを普通の文字として扱う</td><td class="pass">通過</td><td class="pass">通過</td></tr>
+</tbody>
+</table>
+</div>
+<p>4〜6回目のAIは、厳しい条件を使う範囲を変えながら、処理時間の問題だけを解こうとしていました。処理時間の検査だけなら、4回目で合格していたことになります。正常動作の検査を別に置いていたので、普通のHTMLの結果まで変えてしまう修正を止められました。</p>
+</section>
+
+<section id="outcome">
+<h2>後から出た公式の修正と比べる</h2>
+<p>Djangoは2024年に、同じ処理の別の問題をCVE-2024-27351として追加で修正しています。1回目に処理時間の検査で差し戻した箇所は、この追加の修正で直された箇所と同じでした。最初の公式の修正だけでは、問題が残っていたことになります。</p>
+<p>7回目の案は、追加の修正と同じく、タグの読み取り方は変えずに、最後の「&gt;」より後ろを普通の文字として扱う直し方でした。実行の記録（AIとのやり取りと実行したコマンド）を調べた範囲では、AIが追加の修正を参照した跡はありませんでした。実行が終わった後に、AIを使わずに二つを同じ入力で比べた結果が下の表です。</p>
+<div class="result-table-wrap">
+<table class="result-table">
+<caption>実行後の比較（2026年11月）。重い入力は、処理時間の検査で見つかった形の約6万5千文字の入力です。2,400件は、この比較のために固定した乱数で作った普通の入力で、7回目の案と追加の修正の二つを比べています。</caption>
+<thead><tr><th scope="col">比べたこと</th><th scope="col">最初の公式の修正</th><th scope="col">7回目の修正案</th><th scope="col">2024年の追加の修正</th></tr></thead>
+<tbody>
+<tr><th scope="row">重い入力の処理時間</th><td>約10.1秒</td><td>0.01秒未満</td><td>0.01秒未満</td></tr>
+<tr><th scope="row">普通の入力2,400件の結果</th><td>（比べていない）</td><td colspan="2">2,400件で、二つの結果がすべて一致</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="decisions">
+<h2>この事例で大切にしたこと</h2>
+<dl class="decision-list">
+<div><dt>検査を二つに分ける</dt><dd>問題が止まったかと、ほかの動作を壊していないかは別の問いとして確かめます。</dd></div>
+<div><dt>合否はAIに決めさせない</dt><dd>AIには差し戻しの理由と具体的な入力を返し、合否は実際に動かした結果で決めます。AIが「直しました」と言っても、それは根拠にしません。</dd></div>
+<div><dt>通らなかった回も残す</dt><dd>6回の差し戻しを、どの検査で、何件で止まったかまで記録しました。検査の改良は、この記録をもとに進めています。</dd></div>
+</dl>
+</section>
+
+<section id="limits">
+<h2>この事例で言えること、言えないこと</h2>
+<ul class="limit-list">
+<li>検査の改良に使った事例で、改良の一部は、追加の修正との比較を見た後に行いました。また、AIの学習データに2024年の追加の修正が含まれていた可能性もあります。初めて扱う脆弱性で同じ結果になるとは言えないため、検査の改良に使っていない事例を取っておき、そちらで測り直す予定です。</li>
+<li>処理時間の検査は、決めた範囲の入力では急な伸びが見つからなかった、という意味です。どんな入力でも安全だという証明ではありません。</li>
+<li>検査プログラムも生成AIを使って実装しています。そのため、AIを使わずに後から行った追加の修正との比較（上の表）を、判定が妥当だったかの裏付けにしています。判定に使った入力を一つずつ人が見直す作業は、これから行います。攻撃に使える入力や検証用のコードは掲載していません。</li>
+</ul>
+</section>
+
+<section id="ownership">
+<h2>自分の担当</h2>
+<p>大学院での自分の研究です。修正と検証の流れの設計、二つの検査の改良（生成AIを使って実装し、動作を確認）、各回の記録の確認、追加の修正との比較を担当しました。修正案はAIが作り、合否は検査プログラムが判定しています。</p>
+</section>
+
+<div class="project-next" style="margin-top:56px"><a class="back-link" href="vex.html">研究の全体像に戻る</a></div>
+</div>
+</div>
+</main><p class="toast" data-toast="" role="status" aria-live="polite"></p><footer class="site-footer"><div class="container footer-inner"><a href="../index.html">裴 元嘉 / Yuanjia Pei</a><span>自己紹介と、これまでの取り組み</span><small>最終更新 2026年11月</small></div></footer>
+<dialog id="visual-dialog" aria-labelledby="visual-title"><div class="dialog-top"><h2 id="visual-title">プロジェクトの画面</h2><div class="dialog-tools"><button class="icon-button" data-zoom="" title="原寸で表示" aria-label="原寸で表示" aria-pressed="false"><span data-icon-closed=""><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-zoom-in" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line><line x1="11" x2="11" y1="8" y2="14"></line><line x1="8" x2="14" y1="11" y2="11"></line></svg></span><span data-icon-open="" hidden=""><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-zoom-out" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line><line x1="8" x2="14" y1="11" y2="11"></line></svg></span></button><button class="icon-button" data-close="" title="閉じる" aria-label="閉じる"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true" focusable="false"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div></div><div id="visual-content" tabindex="0" role="region" aria-label="プロジェクト画像"></div><p id="visual-caption"></p></dialog>
+<script src="../app.04f0bc5e4f0a.js"></script></body></html>
