@@ -55,7 +55,7 @@
 .play svg.chart{width:100%;max-width:560px;height:auto;aspect-ratio:560/260;display:block;margin:8px 0 4px}
 .cap{font-size:.8125rem;color:var(--muted);line-height:1.7}
 .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:.8125rem;color:var(--muted);margin:2px 0 0}
-.legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:5px;border-radius:2px}
+.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:5px;border-radius:2px}
 .player{display:grid;grid-template-columns:210px 1fr;gap:18px}
 .track{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
 .track li{position:relative;padding:5px 0 5px 14px;font-size:.8125rem;color:var(--muted);line-height:1.5;cursor:pointer}
@@ -121,18 +121,19 @@ $('#mB').onclick=()=>{stop();setMode('B');B.start();goTop();};
 const D={
  before:[[1000,.0023],[2000,.0086],[4000,.0351],[8000,.142],[16000,.5676],[32000,2.3232],[64000,9.3522]],
  official:[[1000,.0021],[2000,.009],[4000,.0384],[8000,.1454],[16000,.581],[32000,2.3457],[64000,9.2704]],
+ before0:[[1000,.0021],[2000,.0091],[4000,.0381],[8000,.1489],[16000,.6123],[32000,2.3415],[64000,9.247]],
  r1:[[1000,.0023],[2000,.0095],[4000,.0365],[8000,.1436],[16000,.5704],[32000,2.318],[64000,9.1379]],
  r7:[[1000,0],[2000,0],[4000,0],[8000,.0001],[16000,.0001],[32000,.0002],[64000,.0004],[128000,.0008],[256000,.0015],[512000,.0032],[1024000,.0063]]
 };
-const COL={before:'#8a94a6',official:'#a4452c',r1:'#a4452c',r7:'#2f8a5e'};
-const NAME={before:'修正前の古い版',official:'公式の修正を当てた版',r1:'AIの1回目の案（公式の修正を移したもの）',r7:'AIの7回目の案'};
+const COL={before0:'#8a94a6',before:'#8a94a6',official:'#a4452c',r1:'#a4452c',r7:'#2f8a5e'};
+const NAME={before0:'修正前の古い版',before:'修正前の古い版',official:'公式の修正を当てた版',r1:'AIの1回目の案（公式の修正を移したもの）',r7:'AIの7回目の案'};
 function chart(series,id){
  const W=560,H=260,L=48,R=14,T=14,B=44;const xs=n=>L+(Math.log2(n/1000)/10)*(W-L-R);const ys=t=>T+(1-Math.min(t,10)/10)*(H-T-B);
  let g=`<svg class="chart" id="${id}" viewBox="0 0 ${W} ${H}" role="img" aria-label="入力の長さ（横軸、1,000字から約100万字）と処理時間（縦軸、0〜10秒）のグラフ。${series.map(k=>NAME[k]).join('、')}">`;
  for(const t of [0,2,4,6,8,10]){g+=`<line x1="${L}" x2="${W-R}" y1="${ys(t)}" y2="${ys(t)}" stroke="#e6ebf2"/><text x="${L-8}" y="${ys(t)+4}" font-size="11" text-anchor="end" fill="#4a5668">${t}秒</text>`;}
  for(const [n,l] of [[1000,'1千'],[4000,'4千'],[16000,'1.6万'],[64000,'6.4万'],[256000,'25.6万'],[1024000,'102.4万']]){g+=`<text x="${xs(n)}" y="${H-B+18}" font-size="11" text-anchor="${n===1024000?'end':n===1000?'start':'middle'}" fill="#4a5668">${l}</text>`;}
  g+=`<text x="${(W+L)/2}" y="${H-6}" font-size="11" text-anchor="middle" fill="#4a5668">入力の長さ（字）　倍々に長くして測る →</text>`;
- series.forEach(k=>{const pts=D[k];g+=`<polyline data-k="${k}" fill="none" stroke="${COL[k]}" stroke-width="2.5" points=""/>`;pts.forEach((p,i)=>{g+=`<circle data-k="${k}" data-i="${i}" cx="${xs(p[0])}" cy="${ys(p[1])}" r="3.2" fill="${COL[k]}" opacity="0"/>`;});});
+ series.forEach(k=>{const pts=D[k];g+=`<polyline data-k="${k}" fill="none" stroke="${COL[k]}" stroke-width="2.5" ${k.startsWith('before')?'stroke-dasharray="6 4"':''} points=""/>`;pts.forEach((p,i)=>{g+=`<circle data-k="${k}" data-i="${i}" cx="${xs(p[0])}" cy="${ys(p[1])}" r="3.2" fill="${COL[k]}" opacity="0"/>`;});});
  g+='</svg>';
  return {html:g,run(){const svg=document.getElementById(id);if(!svg)return;let s=0,i=0;
   const step=()=>{if(!svg.isConnected)return;const k=series[s];if(!k)return;const pts=D[k];
@@ -140,7 +141,7 @@ function chart(series,id){
    svg.querySelector(`polyline[data-k="${k}"]`).setAttribute('points',pts.slice(0,i+1).map(p=>xs(p[0])+','+ys(p[1])).join(' '));
    i++;if(i>=pts.length){s++;i=0;}setTimeout(step,170);};step();}};
 }
-const legend=ks=>`<div class="legend">${ks.map(k=>`<span><i style="background:${COL[k]}"></i>${NAME[k]}</span>`).join('')}</div>`;
+const legend=ks=>`<div class="legend">${ks.map(k=>`<span><i style="background:${k.startsWith('before')?`repeating-linear-gradient(90deg,${COL[k]} 0 6px,transparent 6px 10px)`:COL[k]}"></i>${NAME[k]}</span>`).join('')}</div>`;
 
 /* ---------- Mode A: patch by hand ---------- */
 const OLD=[
@@ -199,15 +200,10 @@ ${n?`<p class="cap">あなたが直している古い版のコード</p>${codeOl
 <div class="res ok"><span class="mk">✓</span><span>修正が当たり、古い版がビルドできた</span></div>
 <div class="res ok"><span class="mk">✓</span><span>脆弱性を確かめる入力で試すと、問題は起きなくなった</span></div>
 <div class="res ok"><span class="mk">✓</span><span>既存のテストもすべて通った</span></div></div>
-<p style="margin-top:14px">確認がこの三つまでなら、ここで「直った」として作業を終えることになります。</p>
-<div class="btns"><button type="button" class="b main" id="aLong">念のため、別の形の長い入力でも測る</button></div><div id="aLongOut"></div>`;
-  $('#aLong').onclick=e=>{e.target.disabled=true;const c=chart(['before','official'],'chA');
-   $('#aLongOut').innerHTML=`${c.html}${legend(['before','official'])}<p class="cap">研究の実行記録（2026年11月）の測定値です。測ったのは、問題を起こしやすい形の入力の一つです（形の詳細は掲載していません）。記録にあるのは6万4千字までです。</p>
-<div class="result"><div class="res ng"><span class="mk">!</span><span>入力を2倍にすると、時間はおよそ4倍に増えています。6万4千字で、修正前が約9.4秒、公式の修正を当てた版が約9.3秒でした。<b>公式の修正を当てても、ほとんど変わっていません。</b></span></div>
-<div class="res info"><span class="mk">i</span><span>公式の修正は「500万字を超える入力を切る」ものでした。そのため、それより短い入力で時間が急に伸びる問題は残っていました。Djangoはこの問題を、2024年に別の脆弱性（CVE-2024-27351）として追加で修正しています。</span></div></div>
-<p style="margin-top:14px">修正を当ててテストが通っても、問題が残っていることがあります。経験のある人なら長い入力も試すかもしれませんが、どの形の入力を、どこまで長くして測るかを毎回考えて確かめるのは手間がかかります。研究で作っている仕組みは、ここを自動で調べます。</p>
+<p style="margin-top:14px">公式の修正と同じものを当て、報告された問題も止まり、テストもすべて通りました。手で確かめられるのは、ここまでです。</p>
+<div class="res info" style="margin-top:6px"><span class="mk">?</span><span><b>でも、本当にこれで全部直ったのでしょうか。</b>答えは、仕組みが同じ修正を確かめる様子（B）の中にあります。</span></div>
 <div class="btns"><button type="button" class="b main" id="toB">B　仕組みが直すのを見る</button></div>`;
-   c.run();doneA=true;$('#toB').onclick=()=>{setMode('B');B.start();goTop();};};
+  doneA=true;$('#toB').onclick=()=>{setMode('B');B.start();goTop();};
  }
 };
 
@@ -226,10 +222,11 @@ const SC=[
 <p>AIは、Aであなたが当てた三か所とほぼ同じ修正を作りました。</p>
 <div class="log"><div>修正案を古い版に当てる　<span class="ok">成功</span></div><div>脆弱性を確かめる入力で再実行　<span class="ok">問題は起きなかった</span></div><div>既存のテスト　<span class="ok">すべて通過</span></div></div>
 <p>Aの確認と同じところまで来ました。仕組みは続けて、長い入力の検査に進みます。</p>`},
- {t:'長い入力の検査',back:1,chart:['r1'],h:`<h3><span class="who sys">仕組み</span>長い入力の検査：ほかの形の入力でも、時間が急に伸びないか</h3>
+ {t:'長い入力の検査',back:1,chart:['r1','before0'],h:`<h3><span class="who sys">仕組み</span>長い入力の検査：ほかの形の入力でも、時間が急に伸びないか</h3>
 <p>問題を起こしやすい入力の形を10種類作り、それぞれ1,000字から倍々に長くして処理時間を測ります。見るのは秒数ではなく増え方で、長さに比例する以上に増えたら不合格です。</p>
 <div class="chartSlot"></div>
-<div class="log"><div>調べた形：10種類</div><div>長さに比例する以上に増えた形：<span class="ng">6種類</span></div><div>例：words()（単語数で切る処理）で、32,000字に2.3秒、64,000字に9.1秒</div><div><span class="ng">判定：差し戻し</span></div></div>`},
+<div class="log"><div>調べた形：10種類</div><div>長さに比例する以上に増えた形：<span class="ng">6種類</span></div><div>例：words()（単語数で切る処理）で、入力を2倍にすると時間が約4倍。64,000字で、修正前が9.2秒、1回目の案が9.1秒</div><div><span class="ng">判定：差し戻し</span></div></div>
+<p><b>Aで「直った」と見えた修正は、実は直っていませんでした。</b>公式の修正は「500万字を超える入力を切る」ものだったので、それより短い入力で時間が急に伸びる問題が残っていたのです。グラフの2本の線は、ほとんど重なっています。</p>`},
  {t:'AIに差し戻す',back:1,h:`<h3><span class="who sys">仕組み</span>→ <span class="who ai">生成AI</span>検査の結果を添えて差し戻す</h3>
 <p>仕組みがAIに返した内容（実行記録から要約）：</p>
 <div class="msgbox">対象：<code>Truncator(…).words(…, html=True)</code><br>結果：公式の修正を当てた版でも、この修正案でも、入力を長くすると時間が長さに比例する以上に増える（6種類の形で確認。例：32,000字で2.3秒）<br>条件：普通の入力に対する動作は変えないこと。見つかった入力の値だけに合わせた修正はしないこと</div>
@@ -252,7 +249,7 @@ const SC=[
 <div><b>経緯の記録</b>7回分の修正案と、それぞれを差し戻した検査と理由</div>
 </div>
 <h3>後から答え合わせ</h3>
-<p>Djangoは2024年に、この残っていた問題を追加の修正（CVE-2024-27351）で直しています。7回目の案は、この追加の修正と同じ考え方の直し方でした。実行の後にAIを使わずに二つを比べると、普通の入力2,400件で結果がすべて一致しました。</p>
+<p>この残っていた問題は、現実には公式の修正（2023年9月）から約5か月後の2024年2月に、Djangoが別の脆弱性（CVE-2024-27351）として追加で直しました。7回目の案は、この追加の修正と同じ考え方の直し方でした。実行の後にAIを使わずに二つを比べると、普通の入力2,400件で結果がすべて一致しました。</p>
 <p class="cap">実行の記録（AIとのやり取りと実行したコマンド）を調べた範囲では、AIが追加の修正を参照した跡はありませんでした。ただし、AIの学習データに含まれていた可能性はあります。また、この事例は検査の改良に使ったもので、初めて扱う脆弱性で同じ結果になるとは限りません。</p>`}
 ];
 let idx=0,playing=false;
@@ -277,7 +274,7 @@ ${last?this.summary():''}`);
  summary(){return `<h3 style="margin-top:22px">AとBを比べると</h3>
 <table class="cmp"><thead><tr><th></th><th>A　手で直す</th><th>B　仕組みで直す</th></tr></thead><tbody>
 <tr><th>確かめたこと</th><td>修正が当たる、脆弱性を確かめる入力で問題が出ない、既存のテストが通る</td><td class="hl">左の三つに加えて、10種類の形の長い入力と、普通のHTMLの結果の比較</td></tr>
-<tr><th>見つけたこと</th><td>この三つの確認では、残っていた問題は見つからない</td><td class="hl">公式の修正に残っていた問題（後にDjangoがCVE-2024-27351で直したもの）と、修正案が壊した普通の動作</td></tr>
+<tr><th>見つけたこと</th><td>なし（手で確かめた範囲では、直ったように見える）</td><td class="hl">公式の修正に残っていた問題（後にDjangoがCVE-2024-27351で直したもの）と、修正案が壊した普通の動作</td></tr>
 <tr><th>残るもの</th><td>修正</td><td class="hl">修正と、問題があった・直った・壊していないことの証拠</td></tr>
 </tbody></table>
 <p>研究では、この流れを他の脆弱性でも動かせるように、各工程を改良しています。くわしい経緯は<a href="vex-django.html">事例のページ</a>にまとめています。</p>
