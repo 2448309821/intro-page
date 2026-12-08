@@ -3,111 +3,51 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>裴 元嘉 ― 2017年からの道のり</title>
-<meta name="description" content="2017年に黒竜江省から日本へ。日本語、学校、研究、教室のシステム、チームでの制作までを、3Dの場面でたどるページ。">
+<title>裴 元嘉のスーツケース</title>
+<meta name="description" content="2017年に日本へ来てからのことを、スーツケースのステッカーでたどる3Dページ。">
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500;700&amp;family=Klee+One:wght@600&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;700&amp;display=swap">
 <link rel="stylesheet" href="style.css">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 </head>
 <body>
 <a class="switch" href="../index.html?view=page">通常の紹介ページ</a>
 <canvas id="scene" aria-hidden="true"></canvas>
-<div class="progress" aria-hidden="true"><i></i></div>
-<p class="cue" aria-hidden="true">スクロール</p>
 <main>
-  <section class="stop">
-    <div class="copy v-tag" data-at="right" data-at-narrow="above">
+  <section class="stop" data-side="left">
+    <div class="copy">
       <h1>裴 元嘉</h1>
-      <p>東京都市大学大学院 情報専攻 修士1年<br>2028年3月修了見込み</p>
-      <p class="hint">スクロールで、2017年からの道のりをたどります。</p>
+      <p class="lead">2017年に日本へ来てからのことを、<br>スーツケースに貼りました。</p>
+      <p class="hint">下へスクロールすると、ステッカーを一枚ずつ見られます。</p>
     </div>
   </section>
-  <section class="stop">
-    <div class="copy v-sky" data-at="above">
-      <p class="big">2017</p>
-      <h2>黒竜江省から、日本へ</h2>
-      <p>日本語は、ゼロからのスタートでした。</p>
+  <section class="stop" data-side="left">
+    <div class="copy">
+      <h2>2017年、黒竜江省から日本へ</h2>
+      <p>日本語はゼロから学び始めました。2024年に日本語能力試験N1に合格しています。</p>
     </div>
   </section>
-  <section class="stop">
-    <div class="copy v-chalk" data-at="center">
-      <p class="kicker">地域の日本語教室で、あいうえおから</p>
-      <p class="big">N1</p>
-      <h2>2024年、日本語能力試験に合格</h2>
-    </div>
-  </section>
-  <section class="stop">
-    <div class="copy v-sign" data-at="above">
-      <h2 class="kicker">日本の高校・大学へ</h2>
-      <ol class="years">
-        <li><b>2019</b>相模原弥栄高等学校</li>
-        <li><b>2022</b>東京都市大学 情報工学部 情報科学科</li>
-        <li><b>2026</b>同大学院 総合理工学研究科 情報専攻</li>
-      </ol>
-    </div>
-  </section>
-  <section class="stop">
-    <div class="copy v-note" data-at="right" data-at-narrow="above">
-      <p class="kicker">学部の研究</p>
-      <h2>ソフトウェアの部品表（SBOM）</h2>
-      <p>Pythonの703プロジェクトで、生成ツール4種の精度を比べました。2026年の電子情報通信学会総合大会で発表。</p>
+  <section class="stop" data-side="right">
+    <div class="copy">
+      <h2>188件のはずが、<br>1,487件</h2>
+      <p>ソフトウェアの部品表（SBOM）に誤りがあると、脆弱性の件数はここまで変わります。学部の研究でPythonの703プロジェクトを調べ、2026年の電子情報通信学会総合大会で発表しました。</p>
       <p class="links"><a href="../projects/sbom.html">研究の詳しい内容</a></p>
     </div>
   </section>
-  <section class="stop">
-    <div class="copy v-note" data-at="above">
-      <p class="kicker">同じ教室に、今度は講師として</p>
-      <h2>担当表を作る「教室シフト」</h2>
-      <p class="nums"><span><b>9</b>名の講師が利用</span><span><b>7</b>か月分の担当表</span></p>
-      <p>2026年5月分から毎月の担当表をこれで作成。授業報告77件もここで共有しています。</p>
+  <section class="stop" data-side="left">
+    <div class="copy">
+      <h2>日本語を学んだ教室のために</h2>
+      <p>先生方の予定を集めて担当表を作る「教室シフト」を作りました。毎月手作業で決めていた担当が自動で決まり、今も教室で使われています。</p>
       <p class="links"><a href="../projects/wawon.html">教室シフトの紹介</a><a href="https://2448309821.github.io/classroom-rotation-scheduler/">デモを動かす</a></p>
     </div>
   </section>
-  <section class="stop">
-    <div class="copy v-screen" data-at="right" data-at-narrow="above">
-      <p class="kicker">大学院の研究</p>
-      <h2>そのパッチで、本当に直った？</h2>
-      <p>生成AIが作った脆弱性のパッチを、仕組みが入力・既存のテスト・処理時間まで確かめ、直った根拠を残す方法を研究しています。</p>
-      <p class="links"><a class="button" href="../projects/vex-play.html">体験してみる（約5分）</a><a href="../projects/vex.html">研究の詳しい内容</a></p>
-    </div>
-  </section>
-  <section class="stop">
-    <div class="copy v-note" data-at="above">
-      <h2 class="kicker">チームで</h2>
-      <dl class="rows">
-        <dt>AVILEN インターン（3人）</dt>
-        <dd>図面読み取りのPoC。自分の試作で約20件を測り、読み取りは95%以上が一致、作業時間は手作業の約半分（小規模な自己評価）</dd>
-        <dt>SDPBL（授業）</dt>
-        <dd>学科の異なるメンバーの意見と優先課題を整理するまとめ役</dd>
-      </dl>
-      <p class="links"><a href="../index.html?view=page#teamwork">チームでの経験を読む</a></p>
-    </div>
-  </section>
-  <section class="stop">
-    <div class="copy v-screen" data-at="right" data-at-narrow="above">
-      <h2 class="kicker">研究室と自分のための道具</h2>
-      <dl class="rows">
-        <dt>LabSchedule</dt>
-        <dd>研究室のアンケート・日程調整。アンケート9件・回答161件</dd>
-        <dt>VisionAuto2</dt>
-        <dd>画面認識と条件付き操作の自動化</dd>
-        <dt>CharaTab / CharaDesk</dt>
-        <dd>新規タブ拡張と、声で話せるデスクトップアプリ</dd>
-      </dl>
-      <p class="links"><a href="../index.html?view=page#development">制作物を見る</a></p>
-    </div>
-  </section>
-  <section class="stop">
-    <div class="copy v-pass" data-at="above">
-      <p class="pass-head"><span>BOARDING PASS</span><span>搭乗券</span></p>
-      <div class="pass-body">
-        <p class="pass-meta"><span><small>搭乗者</small>裴 元嘉</span><span><small>出発</small>2028年4月</span></p>
-        <h2><small>次の行き先</small>あなたのチーム</h2>
-        <p class="links"><a class="button" href="../index.html?view=page">紹介ページを開く</a><a href="../index.html?view=page#contact">連絡先</a></p>
-      </div>
+  <section class="stop" data-side="left">
+    <div class="copy">
+      <h2>続きは紹介ページで</h2>
+      <p>研究と制作物を、まとめて読めます。</p>
+      <p class="links"><a class="button" href="../index.html?view=page">紹介ページを開く</a></p>
     </div>
   </section>
 </main>
