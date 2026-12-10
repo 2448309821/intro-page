@@ -22,11 +22,11 @@
 <div class="container project-page story-page story-v2 group-research">
 <a class="back-link" href="vex.html"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>脆弱性情報に基づく修復支援の研究</a>
 <header class="project-heading">
-<div class="project-heading-meta"><span>大学院での研究・事例</span><span class="state-label">研究の事例</span></div>
+<div class="project-heading-meta"><span>大学院での研究</span><span class="state-label">事例</span></div>
 <h1>AIの修正案を、二つの検査で6回差し戻した事例（Django）</h1>
 <p>Djangoの脆弱性（CVE-2023-43665）の修正を古い版へ取り込む課題で、生成AIが作った修正案を、処理時間と正常な動作の二つの検査にかけました。ビルドが通った案でも6回差し戻し、7回目の案は、Djangoが2024年に出した追加の修正と同じ直し方になりました。</p>
 <div class="tag-list"><span>Python / Django</span><span>DoS対策の検証</span><span>生成AI</span></div>
-<p class="play-callout" style="margin:20px 0 0;padding:14px 16px;background:var(--accent-soft);border-radius:6px;line-height:1.8">この事例を、手で直す場合と仕組みで直す場合で比べられます：<a href="vex-play.html" style="font-weight:500">体験ページへ（約5分） →</a></p>
+<p class="play-callout" style="margin:20px 0 0;padding:14px 16px;background:var(--accent-soft);border-radius:6px;line-height:1.8">この事例を、手で直す場合と仕組みで直す場合で比べられます。<a href="vex-play.html" style="font-weight:500">体験ページへ（約5分） →</a></p>
 </header>
 <div class="case-only">
 
@@ -34,11 +34,11 @@
 <h2>どんな事例か</h2>
 <dl class="project-brief">
 <div><dt>対象</dt><dd>Django 4.1系（古い版）に、4.2系で出た公式の修正を取り込む（バックポート）。研究で使っている公開ベンチマークの課題の一つ</dd></div>
-<div><dt>脆弱性</dt><dd>HTMLを決まった長さに切り詰める処理で、ある種の入力に対して処理時間が急に伸びる問題。サービスの停止につながる</dd></div>
+<div><dt>脆弱性</dt><dd>HTMLを決まった長さに切り詰める処理で、特定の形の入力で処理時間が急に伸びる問題。サービス停止（DoS）につながるおそれがある</dd></div>
 <div><dt>修正する役</dt><dd>生成AI。差し戻されると、検査の結果と具体的な入力を受け取って作り直す</dd></div>
 <div><dt>合否を決める役</dt><dd>プログラム。実際に動かした結果で決め、AIの説明は合否に使わない</dd></div>
 </dl>
-<p>修正案は、ビルドや既存のテストが通っても、直ったとは限りません。この研究では修正案ごとに二つの検査をしています。一つは、入力を段階的に長くしながら処理時間を測り、長さに比例する以上に伸びていないかを調べる「処理時間の検査」。もう一つは、普通の入力に対する結果が、公式の修正（4.2系）と同じかを調べる「正常動作の検査」です。公式の修正は、処理時間の問題は残っていても、普通のHTMLの扱いは正しいとみなして基準にしています。</p>
+<p>修正案は、ビルドや既存のテストが通っても、直ったとは限りません。この研究では修正案ごとに二つの検査をしています。一つは、入力を段階的に長くしながら処理時間を測り、長さに比例する以上に伸びていないかを調べる「処理時間の検査」。もう一つは、普通の入力に対する結果が、公式の修正（4.2系）と同じかを調べる「正常動作の検査」です。公式の修正には処理時間の問題が残っていましたが、普通のHTMLの扱いは正しいとみなし、正常動作の基準にしています。</p>
 </section>
 
 <section id="rounds">
@@ -53,8 +53,8 @@
 <tr><th scope="row">2</th><td>長い入力のときだけ、タグとみなす条件を厳しくする</td><td class="back">差し戻し<small>別のタグの書き方で、まだ急に伸びた</small></td><td class="none">—</td></tr>
 <tr><th scope="row">3</th><td>切り詰める必要がないときは、読み取りを省く</td><td class="back">差し戻し<small>文字数で切る処理でも同じ問題が残った</small></td><td class="none">—</td></tr>
 <tr><th scope="row">4</th><td>512字を超える入力で、厳しい条件を使う</td><td class="pass">通過</td><td class="back">差し戻し<small>14件で結果が変わった</small></td></tr>
-<tr><th scope="row">5</th><td>厳しい条件を、1万字を超える入力だけに絞る</td><td class="pass">通過</td><td class="back">差し戻し<small>14件</small></td></tr>
-<tr><th scope="row">6</th><td>「&lt;」が100個を超えるときだけ、厳しい条件を使う</td><td class="pass">通過</td><td class="back">差し戻し<small>62件（タグの多い普通のHTML）</small></td></tr>
+<tr><th scope="row">5</th><td>厳しい条件を、1万字を超える入力だけに絞る</td><td class="pass">通過</td><td class="back">差し戻し<small>14件で結果が変わった</small></td></tr>
+<tr><th scope="row">6</th><td>「&lt;」が100個を超えるときだけ、厳しい条件を使う</td><td class="pass">通過</td><td class="back">差し戻し<small>62件で結果が変わった（タグの多い普通のHTML）</small></td></tr>
 <tr><th scope="row">7</th><td>タグの読み取りは元のままにし、最後の「&gt;」より後ろを普通の文字として扱う</td><td class="pass">通過</td><td class="pass">通過</td></tr>
 </tbody>
 </table>
@@ -68,7 +68,7 @@
 <p>7回目の案は、追加の修正と同じく、タグの読み取り方は変えずに、最後の「&gt;」より後ろを普通の文字として扱う直し方でした。実行の記録（AIとのやり取りと実行したコマンド）を調べた範囲では、AIが追加の修正を参照した跡はありませんでした。実行が終わった後に、AIを使わずに二つを同じ入力で比べた結果が下の表です。</p>
 <div class="result-table-wrap">
 <table class="result-table">
-<caption>実行後の比較（2026年11月）。重い入力は、処理時間の検査で見つかった形の約6万5千文字の入力です。2,400件は、この比較のために固定した乱数で作った普通の入力で、7回目の案と追加の修正の二つを比べています。</caption>
+<caption>実行後の比較（2026年11月）。重い入力は、処理時間の検査で見つかった形の約6万5千文字の入力です。2,400件は、この比較のために乱数のシードを固定して作った普通の入力で、7回目の案と追加の修正の二つを比べています。</caption>
 <thead><tr><th scope="col">比べたこと</th><th scope="col">最初の公式の修正</th><th scope="col">7回目の修正案</th><th scope="col">2024年の追加の修正</th></tr></thead>
 <tbody>
 <tr><th scope="row">重い入力の処理時間</th><td>約10.1秒</td><td>0.01秒未満</td><td>0.01秒未満</td></tr>
@@ -90,9 +90,9 @@
 <section id="limits">
 <h2>この事例で言えること、言えないこと</h2>
 <ul class="limit-list">
-<li>検査の改良に使った事例で、改良の一部は、追加の修正との比較を見た後に行いました。また、AIの学習データに2024年の追加の修正が含まれていた可能性もあります。初めて扱う脆弱性で同じ結果になるとは言えないため、検査の改良に使っていない事例を取っておき、そちらで測り直す予定です。</li>
-<li>処理時間の検査は、決めた範囲の入力では急な伸びが見つからなかった、という意味です。どんな入力でも安全だという証明ではありません。</li>
-<li>判定が妥当だったかは、AIを使わずに後から行った追加の修正との比較（上の表）で裏付けています。攻撃に使える入力や検証用のコードは掲載していません。</li>
+<li>この事例は検査の改良に使ったもので、改良の一部は、追加の修正との比較を見た後に行いました。また、AIの学習データに2024年の追加の修正が含まれていた可能性もあります。初めて扱う脆弱性で同じ結果になるとは言えないため、検査の改良に使っていない事例を取っておき、そちらで測り直す予定です。</li>
+<li>処理時間の検査に通ったのは、決めた範囲の入力で急な伸びが見つからなかったという意味で、どんな入力でも安全だという証明ではありません。</li>
+<li>判定の妥当性は、実行後にAIを使わず行った比較（上の表）で、追加の修正と照らし合わせて確かめています。攻撃に使える入力や検証用のコードは掲載していません。</li>
 </ul>
 </section>
 
@@ -104,6 +104,6 @@
 <div class="project-next" style="margin-top:56px"><a class="back-link" href="vex.html">研究の全体像に戻る</a></div>
 </div>
 </div>
-</main><p class="toast" data-toast="" role="status" aria-live="polite"></p><footer class="site-footer"><div class="container footer-inner"><a href="../index.html">裴 元嘉 / Yuanjia Pei</a><span>自己紹介と、これまでの取り組み</span><small>最終更新 2026年11月</small></div></footer>
+</main><p class="toast" data-toast="" role="status" aria-live="polite"></p><footer class="site-footer"><div class="container footer-inner"><a href="../index.html">裴 元嘉 / Yuanjia Pei</a><span>自己紹介と、これまでの取り組み</span><small>最終更新 2026年12月</small></div></footer>
 <dialog id="visual-dialog" aria-labelledby="visual-title"><div class="dialog-top"><h2 id="visual-title">プロジェクトの画面</h2><div class="dialog-tools"><button class="icon-button" data-zoom="" title="原寸で表示" aria-label="原寸で表示" aria-pressed="false"><span data-icon-closed=""><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-zoom-in" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line><line x1="11" x2="11" y1="8" y2="14"></line><line x1="8" x2="14" y1="11" y2="11"></line></svg></span><span data-icon-open="" hidden=""><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-zoom-out" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line><line x1="8" x2="14" y1="11" y2="11"></line></svg></span></button><button class="icon-button" data-close="" title="閉じる" aria-label="閉じる"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true" focusable="false"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div></div><div id="visual-content" tabindex="0" role="region" aria-label="プロジェクト画像"></div><p id="visual-caption"></p></dialog>
 <script src="../app.04f0bc5e4f0a.js"></script></body></html>

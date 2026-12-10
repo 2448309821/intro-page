@@ -1,0 +1,97 @@
+/* Home layout refresh (2026-12-10): hero balance, 3D entry, result chart, folded details, teamwork rows */
+
+/* Header: 3D entry with a visible label */
+.site-header .header-3d{width:auto;gap:6px;padding:0 12px;border:1px solid #2b3a50;font-family:var(--mono);font-size:.8125rem;white-space:nowrap}
+.site-header .header-3d svg{width:16px;height:16px}
+.site-header .header-3d:hover{border-color:#3d5170}
+
+/* Hero: left copy and right profile now carry one task each */
+.intro-copy{display:flex;flex-direction:column;justify-content:center}
+.intro-profile{justify-content:center;gap:28px}
+.intro-3d{margin-top:20px;font-size:.875rem;line-height:1.6}
+.intro-3d a{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;color:var(--accent)}
+.intro-3d-label{font-weight:500}
+.intro-3d-note{color:var(--muted)}
+.intro-3d a:hover .intro-3d-label{text-decoration:underline;text-underline-offset:3px}
+.intro-stats dt{margin-bottom:2px}
+
+/* Section headings without the English kicker */
+.section-heading h2{margin-top:0}
+
+/* Research: result chart (the one data moment on the page) */
+.result-chart{margin:20px 0 4px;padding:18px 20px 16px;background:var(--soft);border:1px solid var(--line)}
+.result-chart figcaption{font-size:.875rem;font-weight:500;color:var(--ink);line-height:1.6;margin-bottom:12px}
+.result-chart figcaption small{display:block;font-size:.75rem;font-weight:400;color:var(--faint);font-family:var(--mono)}
+.result-chart dl{margin:0;display:grid;gap:8px}
+.result-chart dl>div{display:grid;grid-template-columns:9.5em minmax(0,1fr);align-items:center;gap:12px}
+.result-chart dt{font-size:.8125rem;color:var(--text)}
+.result-chart dd{margin:0;display:grid;grid-template-columns:minmax(0,1fr) 4.6em;align-items:center;gap:10px}
+.rc-track{display:block;height:10px;background:#fff;border:1px solid var(--line)}
+.rc-bar{display:block;height:100%;width:var(--w);background:#9aa8bc}
+.result-chart .base .rc-bar{background:var(--ink)}
+.result-chart .peak .rc-bar{background:var(--accent)}
+.rc-val{font-family:var(--mono);font-size:.8125rem;text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* Folded details: key facts stay visible, the rest is one click away */
+.more-facts{margin-top:8px}
+.more-facts summary{display:inline-flex;align-items:center;gap:6px;cursor:pointer;list-style:none;font-size:.8125rem;color:var(--accent);padding:4px 0}
+.more-facts summary::-webkit-details-marker{display:none}
+.more-facts summary::before{content:"詳しく：";color:var(--faint)}
+.more-facts summary::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+.more-facts[open] summary::after{transform:translateY(1px) rotate(-135deg)}
+.more-facts summary:hover{text-decoration:underline;text-underline-offset:3px}
+.more-facts .card-facts{margin-top:4px;padding-top:8px;border-top:0}
+
+/* Try-it band sits after the title and summary */
+.project-item>p+.play-band{margin:16px 0 4px}
+
+/* Team projects: wide card + narrow card, no stretched empty box */
+.team-split{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}
+
+/* Teamwork: rows on a hairline instead of another card grid */
+.teamwork-rows .team-grid{display:block;border-top:1px solid var(--line-strong)}
+.teamwork-rows .project-item{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);column-gap:48px;padding:32px 0;border:0;border-bottom:1px solid var(--line);background:none}
+.teamwork-rows .project-item:hover{border-color:var(--line);box-shadow:none}
+.teamwork-rows .project-item>.item-meta,.teamwork-rows .project-item>h3,.teamwork-rows .project-item>p{grid-column:1}
+.teamwork-rows .project-item>.item-meta{margin-top:0}
+.teamwork-rows .project-item>.card-facts{grid-column:2;grid-row:1 / span 3;margin:0;padding:0;border-top:0;align-self:start}
+.teamwork-rows .project-item h3 a::after{display:none}
+.teamwork-rows .project-item h3 a:hover{color:var(--accent)}
+.teamwork-rows .item-meta .status{margin-left:12px}
+
+@media(max-width:1000px){
+  .team-split{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+  .site-header .header-3d span{display:none}
+  .site-header .header-3d{width:38px;padding:0;border:0}
+  .teamwork-rows .project-item{display:block;padding:24px 0}
+  .teamwork-rows .project-item>.card-facts{margin-top:16px}
+  .result-chart{padding:14px 14px 12px}
+  .result-chart dl>div{grid-template-columns:1fr;gap:2px}
+}
+@media print{
+  .more-facts summary{display:none}
+  .result-chart{break-inside:avoid}
+}
+
+/* pass 2 */
+.teamwork-rows .project-item{grid-template-rows:auto auto 1fr;align-items:start}
+#research .text-project>.item-meta:first-child{margin-top:0}
+#research .text-project{padding-top:28px}
+.intro-profile .profile-photo{width:120px;height:160px}
+.intro-profile .intro-identity{gap:24px}
+.intro-profile h1{font-size:2rem}
+.profile-spec{gap:12px;font-size:.875rem}
+.practice-grid .with-image .project-visual-link{align-self:stretch}
+.practice-grid .with-image .thumbnail,.practice-grid .with-image .thumbnail .screenshot-frame{height:100%}
+.practice-grid .with-image .thumbnail .screenshot-frame{min-height:300px;padding:28px}
+.play-band .pb-head{word-break:auto-phrase;text-wrap:balance}
+@media(max-width:760px){
+  .practice-grid .with-image .thumbnail .screenshot-frame{min-height:0;height:220px;padding:12px}
+  .intro-profile .profile-photo{width:96px;height:128px}
+  .intro-profile h1{font-size:1.75rem}
+}
+.practice-grid .with-image .project-visual-link{grid-row:1 / span 7}
+.practice-grid .with-image .more-facts{grid-column:2}
+@media(max-width:760px){.practice-grid .with-image .project-visual-link{grid-row:auto}}
