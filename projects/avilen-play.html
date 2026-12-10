@@ -224,16 +224,19 @@ table.cat tbody tr.picked{background:var(--accent-soft);box-shadow:inset 3px 0 0
 .cmp th,.cmp td{padding:7px 5px;font-size:.8125rem}
 .cmp tbody th{white-space:nowrap;width:auto}
 }
+.cases{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px}.cases .lbl{font-size:.8125rem;color:var(--muted);margin-right:2px}.case-btn{font:inherit;font-size:.875rem;line-height:1.5;padding:6px 14px;border-radius:999px;border:1px solid var(--line-strong);background:#fff;cursor:pointer;color:var(--ink);text-align:left}.case-btn:hover{border-color:var(--accent)}.case-btn[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}@media (min-width:761px){.cands.n4{grid-template-columns:repeat(2,1fr)}}
+.apane-db .tbl-scroll{overflow:auto;max-height:max(300px,calc(100vh - 340px));max-height:max(300px,calc(100dvh - 340px))}table.cat thead th{position:sticky;top:0;z-index:1;box-shadow:inset 0 -1px 0 var(--line)}@media (max-width:760px){.apane-db .tbl-scroll{max-height:max(260px,calc(100vh - 420px));max-height:max(260px,calc(100dvh - 420px))}}
 </style>
 <div class="container project-page story-page story-v2 group-practice">
 <a class="back-link" href="avilen.html"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>照明図面レビュー支援</a>
 <header class="project-heading">
-<div class="project-heading-meta"><span>AVILENインターン課題 / 3人チーム</span><span class="state-label">体験（約5分）</span></div>
+<div class="project-heading-meta"><span>AVILENインターン / 3人チーム</span><span class="state-label">体験（約5分）</span></div>
 <h1>同じ図面を、手で調べる場合とツールで調べる場合</h1>
-<p>照明器具の図面を見て、合う製品を探す作業を二通りでやってみます。Aでは図面の画像と数千件の製品一覧を自分で見比べ、Bでは実習で作ったツールが図面を読み、候補を並べ、最後に人が確定します。</p>
+<p>照明器具の図面を見て、合う製品を探す作業を二通りでやってみます。Aでは図面の画像と数千件の製品一覧を自分で見比べ、Bでは実習で作ったツールが図面を読み、候補を並べ、最後に人が確定します。図面は、品番が書かれたものと、品番が書かれていないものの2種類から選べます。</p>
 </header>
 <div class="play">
-<p class="play-intro">図面・品番・メーカー・物件名・数値は、すべてこのページのために作った架空のデータです（「テスト照明A社」「TEST-…」など）。製品一覧の数千件も、規則に沿って作った架空の製品です。ツールの画面構成と判断の流れは、実習の試作にそろえています。A → B の順がおすすめです。</p>
+<p class="play-intro">図面・品番・メーカー・物件名・数値は、すべてこのページのために作った架空のデータです（「テスト照明A社」「TEST-…」など）。製品一覧の数千件も、規則に沿って作った架空の製品です。ツールの画面構成と判断の流れは、実習の試作にそろえています。図面2（品番なし）は、品番がない場合の違いを見るためにこのページ用に作った例です。A → B の順がおすすめです。</p>
+<div class="cases" role="group" aria-label="図面の選択"><span class="lbl">図面</span><button type="button" class="case-btn" data-case="1" aria-pressed="true">図面1　品番が書かれている</button><button type="button" class="case-btn" data-case="2" aria-pressed="false">図面2　品番が書かれていない（別の設計事務所）</button></div>
 <div class="modes" role="group" aria-label="体験の選択">
 <button type="button" class="mode-btn" id="mA" aria-pressed="false"><b>A　手で調べてみる</b><span>図面の画像を目で読み、数千件の製品一覧から合う製品を探して品番で答える</span></button>
 <button type="button" class="mode-btn" id="mB" aria-pressed="false"><b>B　ツールで調べる</b><span>AIが図面を読み、システムが候補を探し、人が比べて確定する</span></button>
@@ -274,8 +277,17 @@ const P=[
  {id:'p12',model:'TC-DL125-40',maker:MC,kind:'ダウンライト',name:'LEDダウンライト φ125（高演色）',cutout:'φ125 mm',cct:'4000 K',lumen:'780 lm',power:'8.2 W',cri:'Ra95',beam:'中角',volt:'AC100〜242 V',psu:'内蔵',dim:'可',supply:'受注生産'}
 ];
 const SPEC=[['cutout','埋込穴'],['cct','色温度'],['lumen','器具光束'],['power','消費電力'],['cri','演色性'],['beam','配光'],['volt','電源電圧'],['psu','電源ユニット'],['dim','調光'],['supply','供給']];
+// drawing 2: another (fictional) design office, specs only, no maker / model number
+const P2=[
+ {id:'q1',model:'TB-DL100-30M',maker:MB,kind:'ダウンライト',name:'LEDダウンライト φ100',cutout:'φ100 mm',cct:'3000 K',lumen:'620 lm',power:'6.0 W',cri:'Ra83',beam:'中角',volt:'AC100〜242 V',psu:'内蔵',dim:'可',supply:'販売中'},
+ {id:'q2',model:'TC-DL100-30',maker:MC,kind:'ダウンライト',name:'LEDダウンライト φ100',cutout:'φ100 mm',cct:'3000 K',lumen:'590 lm',power:'6.2 W',cri:'Ra85',beam:'中角',volt:'AC100〜242 V',psu:'内蔵',dim:'可',supply:'販売中'},
+ {id:'q3',model:'TEST-D100-L30M',maker:MA,kind:'ダウンライト',name:'LEDダウンライト φ100',cutout:'φ100 mm',cct:'3000 K',lumen:'610 lm',power:'5.6 W',cri:'Ra82',beam:'中角',volt:'AC100〜242 V',psu:'内蔵',dim:'不可',supply:'販売中'},
+ {id:'q4',model:'TEST-D100-L30MD',maker:MA,kind:'ダウンライト',name:'LEDダウンライト φ100（調光）',cutout:'φ100 mm',cct:'3000 K',lumen:'600 lm',power:'5.8 W',cri:'Ra82',beam:'中角',volt:'AC100〜242 V',psu:'内蔵',dim:'可',supply:'生産終了品',eol:1,note:'後継品なし'},
+ {id:'q5',model:'TB-DL100-30W',maker:MB,kind:'ダウンライト',name:'LEDダウンライト φ100',cutout:'φ100 mm',cct:'3000 K',lumen:'640 lm',power:'6.0 W',cri:'Ra83',beam:'広角',volt:'AC100〜242 V',psu:'内蔵',dim:'可',supply:'販売中'},
+ {id:'q6',model:'TC-DL100-30S',maker:MC,kind:'ダウンライト',name:'LEDダウンライト φ100',cutout:'φ100 mm',cct:'3000 K',lumen:'600 lm',power:'6.4 W',cri:'Ra85',beam:'中角',volt:'AC100〜200 V',psu:'別置',dim:'可',supply:'販売中'}
+];
 const ST={ok:'読取済',rev:'要確認',none:'未記載',unread:'読取不能',fail:'処理失敗'};
-const F=[
+const F1=[
  {k:'symbol',l:'記号',v:'DL-A',s:'ok'},
  {k:'type',l:'器具の種類',v:'LEDダウンライト',s:'ok'},
  {k:'model',l:'品番',v:'TEST-D125-N40',s:'rev',note:'末尾の1文字がかすれている（0か8）'},
@@ -289,35 +301,68 @@ const F=[
  {k:'dim',l:'調光',v:'—',s:'none',note:'図面に書かれていない'},
  {k:'psu',l:'電源ユニット',v:'—',s:'unread',note:'寸法線と重なって読めない'}
 ];
-const ROWS=[['cutout','埋込穴',1],['cct','色温度',1],['volt','電源電圧',1],['beam','配光',1],['power','消費電力'],['lumen','器具光束'],['cri','演色性'],['dim','調光'],['psu','電源ユニット']];
-const DRAW={cutout:'φ125 mm',cct:'4000 K',volt:'AC100〜242 V',beam:'広角',power:'7.4 W',lumen:'880 lm',cri:'Ra82',dim:null,psu:null};
-const WHY={p1:'図面の品番（末尾を0と読んだ場合）と一致',p2:'上の品番の後継品として登録あり',p8:'仕様（埋込穴・色温度・配光）で検索'};
-const C=['p1','p2','p8'].map(id=>{const p=P.find(x=>x.id===id);return {id,model:p.model,maker:p.maker,why:WHY[id],supply:p.supply,eol:p.eol,v:p};});
-function judge(c,k){const d=DRAW[k];if(d==null)return 'unk';return d===c.v[k]?'same':'diff';}
+const F2=[
+ {k:'symbol',l:'記号',v:'DL-1',s:'ok'},
+ {k:'type',l:'器具の種類',v:'LEDダウンライト',s:'ok'},
+ {k:'model',l:'品番',v:'—',s:'none',note:'図面にメーカー・品番の指定がない（同等品可）'},
+ {k:'cutout',l:'埋込穴',v:'φ100 mm',s:'ok'},
+ {k:'cct',l:'色温度',v:'3000 K',s:'ok'},
+ {k:'volt',l:'電源電圧',v:'AC100〜242 V',s:'ok'},
+ {k:'beam',l:'配光',v:'中角',s:'ok'},
+ {k:'dim',l:'調光',v:'可',s:'ok'},
+ {k:'power',l:'消費電力',v:'6.0 W',s:'ok'},
+ {k:'lumen',l:'器具光束',v:'600 lm',s:'ok',note:'「600lm程度」と記載'},
+ {k:'cri',l:'演色性',v:'—',s:'none',note:'図面に書かれていない'},
+ {k:'psu',l:'電源ユニット',v:'—',s:'none',note:'図面に書かれていない'}
+];
+const CASES={
+ 1:{n:1,sym:'DL-A',sym2:'DL-B',prop:'テスト物件A 3F',dwg:'照明配置図 E-01',office:'',
+  F:F1,ROWS:[['cutout','埋込穴',1],['cct','色温度',1],['volt','電源電圧',1],['beam','配光',1],['power','消費電力'],['lumen','器具光束'],['cri','演色性'],['dim','調光'],['psu','電源ユニット']],
+  DRAW:{cutout:'φ125 mm',cct:'4000 K',volt:'AC100〜242 V',beam:'広角',power:'7.4 W',lumen:'880 lm',cri:'Ra82',dim:null,psu:null},
+  cand:['p1','p2','p8'],WHY:{p1:'図面の品番（末尾を0と読んだ場合）と一致',p2:'上の品番の後継品として登録あり',p8:'仕様（埋込穴・色温度・配光）で検索'},
+  answers:['TEST-D125-N40B'],need:{kind:'ダウンライト',cutout:'φ125 mm',cct:'4000 K',volt:'AC100〜242 V',beam:'広角'}},
+ 2:{n:2,sym:'DL-1',sym2:'DL-2',prop:'テスト物件B 2F',dwg:'照明器具配置図 L-02',office:'テスト設計事務所',
+  F:F2,ROWS:[['cutout','埋込穴',1],['cct','色温度',1],['volt','電源電圧',1],['beam','配光',1],['dim','調光',1],['lumen','器具光束'],['power','消費電力'],['cri','演色性'],['psu','電源ユニット']],
+  DRAW:{cutout:'φ100 mm',cct:'3000 K',volt:'AC100〜242 V',beam:'中角',dim:'可',power:'6.0 W',lumen:'600 lm',cri:null,psu:null},
+  cand:['q1','q2','q3','q4'],WHY:{q1:'必須条件をすべて満たす',q2:'必須条件をすべて満たす',q3:'条件が近い（調光が違う）',q4:'条件が近い（生産終了品）'},
+  answers:['TB-DL100-30M','TC-DL100-30'],need:{kind:'ダウンライト',cutout:'φ100 mm',cct:'3000 K',volt:'AC100〜242 V',beam:'中角',dim:'可'}}
+};
+const NEEDL={kind:'器具の種類',cutout:'埋込穴',cct:'色温度',volt:'電源電圧',beam:'配光',dim:'調光'};
+let CS=CASES[1],F,ROWS,DRAW,C;
+function useCase(n){CS=CASES[n];F=CS.F;ROWS=CS.ROWS;DRAW=CS.DRAW;
+ C=CS.cand.map(id=>{const p=P.concat(P2).find(x=>x.id===id);return {id,model:p.model,maker:p.maker,why:CS.WHY[id],supply:p.supply,eol:p.eol,v:p};});}
+useCase(1);
+const num=s=>parseFloat(String(s).replace(/,/g,''));
+function judge(c,k){const d=DRAW[k];if(d==null)return 'unk';
+ if(CS.n===2&&k==='lumen'){return Math.abs(num(c.v[k])-num(d))/num(d)<=.1?'same':'diff';}
+ if(CS.n===2&&k==='power')return 'ref';
+ return d===c.v[k]?'same':'diff';}
 function reqDiff(c){return ROWS.some(([k,,r])=>r&&judge(c,k)==='diff');}
+function reqDiffNames(c){return ROWS.filter(([k,,r])=>r&&judge(c,k)==='diff').map(([,l])=>l);}
 
 /* ---------- SVG drawings ---------- */
 function planSVG(pulse){
  const dl=[];for(const y of [78,148])for(const x of [70,150,230,305])dl.push([x,y]);
  const db=[[395,90],[485,90],[395,160],[485,160]];
  const sym=(x,y,hl)=>`<g transform="translate(${x} ${y})">${hl&&pulse?'<circle class="pulse" r="15" fill="none" stroke="#3d6fd6" stroke-width="2"/>':''}<circle class="hit" r="9" fill="${hl?'#fff7d6':'#fff'}" stroke="#2b3644" stroke-width="1.4"/><path d="M-6.4-6.4L6.4 6.4M6.4-6.4L-6.4 6.4" stroke="#2b3644" stroke-width="1"/></g>`;
- let g=`<svg class="plan" viewBox="0 0 560 330" role="img" aria-label="テスト物件Aの照明配置図。執務室にDL-Aが8か所、会議室にDL-Bが4か所とSP-1が3か所、廊下にBR-1が2か所ある">`;
+ let g=`<svg class="plan" viewBox="0 0 560 330" role="img" aria-label="${CS.prop.replace(/ .*/,'')}の照明配置図。執務室に${CS.sym}が8か所、会議室に${CS.sym2}が4か所とSP-1が3か所、廊下にBR-1が2か所ある">`;
  g+=`<rect x="20" y="18" width="520" height="242" fill="#fff" stroke="#2b3644" stroke-width="3"/>`;
  g+=`<path d="M345 18V200M20 200H520M520 200V260" stroke="#2b3644" stroke-width="2" fill="none"/><path d="M300 200h-34" stroke="#fff" stroke-width="4"/><path d="M300 200a34 34 0 0 1-34 -34" fill="none" stroke="#8a94a6" stroke-width="1"/><path d="M420 200h-30" stroke="#fff" stroke-width="4"/>`;
  g+=`<text x="34" y="40" font-size="12" fill="#4a5668">執務室</text><text x="358" y="40" font-size="12" fill="#4a5668">会議室</text><text x="34" y="236" font-size="12" fill="#4a5668">廊下</text>`;
- g+=`<g class="sym" id="symDLA" ${pulse?'tabindex="0" role="button" aria-label="DL-A（8か所）の凡例を開く"':''}>`;
+ g+=`<g class="sym" id="symDLA" ${pulse?'tabindex="0" role="button" aria-label="${CS.sym}（8か所）の凡例を開く"':''}>`;
  dl.forEach(([x,y])=>{g+=sym(x,y,1);});
- g+=`<rect x="20" y="40" width="325" height="140" fill="transparent"/><text x="160" y="192" font-size="12" font-weight="600" fill="#7a5b00">DL-A ×8</text></g>`;
+ g+=`<rect x="20" y="40" width="325" height="140" fill="transparent"/><text x="160" y="192" font-size="12" font-weight="600" fill="#7a5b00">${CS.sym} ×8</text></g>`;
  db.forEach(([x,y])=>{g+=sym(x,y,0);});
- g+=`<text x="470" y="190" font-size="11" fill="#4a5668">DL-B ×4</text>`;
+ g+=`<text x="470" y="190" font-size="11" fill="#4a5668">${CS.sym2} ×4</text>`;
  for(const x of [380,440,500])g+=`<path d="M${x} 52l-7 12h14z" fill="#fff" stroke="#2b3644" stroke-width="1.3"/>`;
  g+=`<text x="472" y="76" font-size="11" fill="#4a5668">SP-1</text>`;
  for(const x of [150,430])g+=`<path d="M${x-9} 260a9 9 0 0 1 18 0z" fill="#fff" stroke="#2b3644" stroke-width="1.3"/>`;
  g+=`<text x="164" y="252" font-size="11" fill="#4a5668">BR-1</text>`;
- g+=`<rect x="300" y="270" width="240" height="50" fill="#fff" stroke="#2b3644"/><path d="M300 288H540M410 270v50" stroke="#2b3644" stroke-width=".8"/><text x="306" y="283" font-size="9.5" fill="#2b3644">物件</text><text x="416" y="283" font-size="9.5" fill="#2b3644">テスト物件A 3F</text><text x="306" y="308" font-size="9.5" fill="#2b3644">図面</text><text x="416" y="308" font-size="9.5" fill="#2b3644">照明配置図 E-01</text>`;
+ g+=`<rect x="300" y="270" width="240" height="50" fill="#fff" stroke="#2b3644"/><path d="M300 288H540M410 270v50" stroke="#2b3644" stroke-width=".8"/><text x="306" y="283" font-size="9.5" fill="#2b3644">物件</text><text x="416" y="283" font-size="9.5" fill="#2b3644">${CS.prop}</text><text x="306" y="308" font-size="9.5" fill="#2b3644">図面</text><text x="416" y="308" font-size="9.5" fill="#2b3644">${CS.dwg}</text>${CS.office?`<text x="300" y="266" font-size="9" fill="#4a5668">設計：${CS.office}</text>`:''}`;
  g+=`<text x="20" y="300" font-size="10" fill="#8a94a6">N ↑</text></svg>`;return g;
 }
 function legendSVG(id){
+ if(CS.n===2)return legend2SVG(id);
  return `<svg viewBox="0 0 360 278" role="img" aria-label="凡例 DL-A の切り抜き。LEDダウンライト。品番はTEST-D125-N4のあとの1文字がかすれている。AC100〜242V、7.4W、880lm、4000K、Ra82、埋込穴φ125、配光は広角。電源ユニットの欄は寸法線と重なって読めない。調光の記載はない">
 <defs><filter id="bl${id}"><feGaussianBlur stdDeviation="1.6"/></filter><filter id="bs${id}"><feGaussianBlur stdDeviation=".75"/></filter></defs>
 <rect x="6" y="6" width="348" height="266" fill="#fff" stroke="#2b3644" stroke-width="1.5"/>
@@ -333,6 +378,17 @@ function legendSVG(id){
 <path d="M100 236H300M100 230v12M300 230v12" stroke="#2b3644" stroke-width="1.2"/><text x="186" y="232" font-size="10" fill="#2b3644">1,250</text>
 <text x="20" y="262" font-size="9.5" fill="#8a94a6">テスト物件A 3F / 照明配置図 E-01 凡例（架空の図面）</text>
 </svg>`;}
+function legend2SVG(id){
+ const rows=[['記号','DL-1　LEDダウンライト（同等品可）'],['メーカー','指定なし'],['品番','—'],['埋込寸法','φ100'],['光源','LED　3000K　中角配光'],['電源','AC100〜242V　6.0W'],['調光','可'],['光束','600lm程度']];
+ let g=`<svg viewBox="0 0 360 300" role="img" aria-label="照明器具リスト DL-1 の切り抜き（テスト設計事務所の様式）。LEDダウンライト、同等品可。メーカー・品番は指定なし。埋込寸法φ100、3000K、中角配光、電源AC100〜242V、6.0W、調光可、光束600lm程度。演色性と電源ユニットの記載はない">
+<rect x="4" y="4" width="352" height="292" fill="#fff" stroke="#2b3644" stroke-width="1.5"/>
+<rect x="4" y="4" width="352" height="26" fill="#eef1f5" stroke="#2b3644" stroke-width="1"/>
+<text x="14" y="22" font-size="12.5" font-weight="600" fill="#2b3644">照明器具リスト</text><text x="268" y="22" font-size="10.5" fill="#4a5668">L-02（抜粋）</text>`;
+ rows.forEach(([a,b],i)=>{const y=30+i*30;g+=`<path d="M4 ${y+30}H356" stroke="#2b3644" stroke-width=".8"/><text x="12" y="${y+20}" font-size="12.5" fill="#2b3644">${a}</text><text x="84" y="${y+20}" font-size="13" fill="#2b3644"${i===0?' font-weight="600"':''}>${b}</text>`;});
+ g+=`<path d="M76 30V270" stroke="#2b3644" stroke-width=".8"/>
+<g fill="none" stroke="#2b3644" stroke-width="1.1"><ellipse cx="316" cy="150" rx="26" ry="6"/><path d="M302 147V128h28v19"/><path d="M305 128l3-8h16l3 8"/></g>
+<text x="12" y="287" font-size="10" fill="#8a94a6">※同等品可（設計者の承認による）　テスト物件B 2F（架空の図面）</text></svg>`;
+ return g;}
 function zoomSVG(){return `<svg viewBox="0 0 360 90" role="img" aria-label="品番部分の拡大。末尾の1文字が0にも8にも見える"><defs><filter id="blz"><feGaussianBlur stdDeviation="1.5"/></filter></defs><rect x="1" y="1" width="358" height="88" fill="#fff" stroke="#c9d1dc"/><text x="14" y="58" font-family="IBM Plex Mono,monospace" font-size="28" fill="#2b3644" textLength="228" lengthAdjust="spacingAndGlyphs">TEST-D125-N4</text><g filter="url(#blz)" font-family="IBM Plex Mono,monospace" font-size="28" fill="#2b3644"><text x="242" y="58" textLength="19" lengthAdjust="spacingAndGlyphs" opacity=".55">0</text><text x="242" y="58" textLength="19" lengthAdjust="spacingAndGlyphs" opacity=".45">8</text></g><path d="M238 36l28 17" stroke="#fff" stroke-width="5" opacity=".8"/><text x="310" y="80" font-size="11" fill="#8a94a6">拡大</text></svg>`;}
 function candSVG(c){
  const sep=c.id==='p8',thin=c.id==='p2';
@@ -344,7 +400,7 @@ function candSVG(c){
 function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 const DB=(function(){
  const R=rng(20261209),pick=a=>a[Math.floor(R()*a.length)];
- const out=P.map(p=>Object.assign({},p)),used=new Set(out.map(p=>p.model));
+ const out=P.concat(P2).map(p=>Object.assign({},p)),used=new Set(out.map(p=>p.model));
  const KINDS=[['D','ダウンライト',.55],['B','ブラケット',.12],['S','スポット',.13],['L','ベースライト',.12],['P','ペンダント',.08]];
  const CCT=[2700,3000,3500,4000,4000,5000,6500],CL={2700:'L',3000:'L',3500:'W',4000:'N',5000:'D',6500:'D'};
  const SIZES=[75,100,100,125,125,125,150,150,175,200],BASE={75:350,100:600,125:850,150:1200,175:1600,200:2100};
@@ -364,10 +420,13 @@ const DB=(function(){
    let beam=isD?pick(['広角','広角','中角','狭角']):k[0]==='S'?pick(['狭角','中角']):'拡散';
    if(isD&&size===125&&cct===4000&&beam==='広角')beam=pick(['中角','狭角']);
    const v=R(),s=R();
-   out.push({id:'g'+out.length,model,maker:mk,kind:k[1],cutout:isD?`φ${size} mm`:'—',cct:cct+' K',lumen:lumen.toLocaleString('en')+' lm',
+   const o={id:'g'+out.length,model,maker:mk,kind:k[1],cutout:isD?`φ${size} mm`:'—',cct:cct+' K',lumen:lumen.toLocaleString('en')+' lm',
     power:(Math.round(lumen/(105+R()*30)*10)/10).toFixed(1)+' W',cri:pick(['Ra80','Ra82','Ra83','Ra85','Ra90','Ra95']),beam,
     volt:v<.7?'AC100〜242 V':v<.9?'AC100〜200 V':'AC200〜242 V',psu:pick(['内蔵','内蔵','別置']),dim:pick(['不可','不可','可']),
-    supply:s<.82?'販売中':s<.94?'生産終了品':'受注生産',eol:s>=.82&&s<.94?1:0});
+    supply:s<.82?'販売中':s<.94?'生産終了品':'受注生産',eol:s>=.82&&s<.94?1:0};
+   // keep drawing 2's answers limited to the two fixed products
+   if(isD&&size===100&&cct===3000&&o.beam==='中角'&&o.volt==='AC100〜242 V'&&o.dim==='可'&&o.supply==='販売中')o.dim='不可';
+   out.push(o);
    n++;
   }
  }
@@ -382,11 +441,11 @@ const nf=n=>n.toLocaleString('en');
 /* =========================================================
    Mode A: look it up by hand (image drawing + long list)
    ========================================================= */
-let SA=null,doneA=null;
+let SA=null,doneA=null;const DONE={1:null,2:null};
 const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
 function aSec(){return SA&&SA.t0?Math.round(((SA.t1||Date.now())-SA.t0)/1000):0;}
 const PAGE=1000,NPAGE=Math.ceil(DB.length/PAGE);
-function pageRows(pg){return DB.slice(pg*PAGE,(pg+1)*PAGE).map(p=>`<tr data-m="${esc(p.model)}"><td>${p.no}</td><td class="mono">${esc(p.model)}</td><td>${p.maker}</td><td>${p.kind}</td><td>${p.cutout}</td><td>${p.cct}</td><td>${p.lumen}</td><td>${p.power}</td><td>${p.beam}</td><td>${p.cri}</td><td>${p.volt}</td><td>${p.supply}</td><td>${p.note?esc(p.note):''}</td></tr>`).join('');}
+function pageRows(pg){return DB.slice(pg*PAGE,(pg+1)*PAGE).map(p=>`<tr data-m="${esc(p.model)}"><td>${p.no}</td><td class="mono">${esc(p.model)}</td><td>${p.maker}</td><td>${p.kind}</td><td>${p.cutout}</td><td>${p.cct}</td><td>${p.lumen}</td><td>${p.power}</td><td>${p.beam}</td><td>${p.cri}</td><td>${p.volt}</td><td>${p.dim}</td><td>${p.supply}</td><td>${p.note?esc(p.note):''}</td></tr>`).join('');}
 function toBitmap(svg,canvas,w,h){
  const img=new Image();img.onload=()=>{const sc=2;canvas.width=w*sc;canvas.height=h*sc;const g=canvas.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,canvas.width,canvas.height);g.drawImage(img,0,0,canvas.width,canvas.height);};
  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" ').replace(/ role="img" aria-label="[^"]*"/,''));
@@ -397,56 +456,52 @@ function aJudge(raw){
  const p=byModel.get(m);
  if(!p)return ['bad',`「${esc(m)}」は製品一覧にありません。品番を確かめてください。`];
  const why=[];
- if(p.kind!=='ダウンライト')why.push(`器具の種類（${p.kind}）`);
- if(p.cutout!==DRAW.cutout)why.push(`埋込穴（${p.cutout}）`);
- if(p.cct!==DRAW.cct)why.push(`色温度（${p.cct}）`);
- if(p.volt!==DRAW.volt)why.push(`電源電圧（${p.volt}）`);
- if(p.beam!==DRAW.beam)why.push(`配光（${p.beam}）`);
+ for(const k in CS.need)if(p[k]!==CS.need[k])why.push(`${NEEDL[k]}（${p[k]}）`);
  if(p.supply!=='販売中')why.push(`供給（${p.supply}）`);
  if(!why.length)return ['good',p];
- const tail=p.id==='p1'?'品番は図面と同じですが、手配できません。備考欄も見てみてください。':'';
+ const tail=CS.n===1&&p.id==='p1'?'品番は図面と同じですが、手配できません。備考欄も見てみてください。':'';
  return ['bad',`不正解です。<b>${esc(p.model)}</b>（No.${p.no}）は、図面と ${why.join('・')} が合いません。${tail}`];
 }
 const A={
  start(){stopTick();SA={t0:0,t1:0,page:0,pages:1,tries:0,taps:0,tab:'draw',ans:'',msg:'',give:false};this.intro();},
  intro(){panel.innerHTML=`<h2>A　手で調べてみる</h2>
-<p>あなたは照明器具の見積りを担当しています。図面の凡例にある器具 <b>DL-A</b> に合う製品を、製品一覧（架空・${nf(DB.length)}件）から探して、品番で答えてください。</p>
-<div class="task">品番だけでなく、<b>器具の種類・埋込穴・色温度・電源電圧・配光</b>が図面と合い、<b>販売中</b>の製品が正解です。品番の似た製品がたくさんあります。</div>
+<p>あなたは照明器具の見積りを担当しています。図面の${CS.n===2?'照明器具リスト':'凡例'}にある器具 <b>${CS.sym}</b> に合う製品を、製品一覧（架空・${nf(DB.length)}件）から探して、品番で答えてください。</p>
+${CS.n===2?'<div class="task">この図面には<b>メーカーも品番も書かれていません</b>（同等品可）。<b>器具の種類・埋込穴・色温度・電源電圧・配光・調光</b>が図面と合い、<b>販売中</b>の製品が正解です。正解は1つとは限りません。</div>':'<div class="task">品番だけでなく、<b>器具の種類・埋込穴・色温度・電源電圧・配光</b>が図面と合い、<b>販売中</b>の製品が正解です。品番の似た製品がたくさんあります。</div>'}
 <ul class="cap" style="margin:8px 0 0;padding-left:1.2em;line-height:1.9"><li>図面は画像です。文字を選んだりコピーしたりはできません。目で読んでください。</li><li>一覧は ${PAGE.toLocaleString('en')}件ずつ ${NPAGE}ページです。検索欄はありませんが、ブラウザのページ内検索（Ctrl+F、スマホはメニューの「ページ内検索」）は使えます。</li><li>一覧の行を押すと、その品番が回答欄に入ります。</li><li>かかった時間と操作の回数を記録します（このページの中だけで、どこにも送信しません）。</li></ul>
 <div class="btns"><button type="button" class="b main" id="aGo">始める</button></div>`;
   $('#aGo').onclick=()=>{SA.t0=Date.now();this.r();ticker=setInterval(()=>{const c=$('#aClock');if(c)c.textContent=fmt(aSec());},1000);};},
  r(){
   panel.innerHTML=`<h2>A　手で調べてみる</h2>
 <div class="awrap2" data-tab="${SA.tab}">
-<div class="apane-draw"><div class="sticky-draw"><div class="fig"><canvas id="cvLeg" class="bm"></canvas><p class="cap">凡例 DL-A（図面の一部・画像）</p></div><div class="fig" style="margin-top:8px"><canvas id="cvPlan" class="bm"></canvas><p class="cap">テスト物件A 照明配置図（画像）</p></div></div></div>
+<div class="apane-draw"><div class="sticky-draw"><div class="fig"><canvas id="cvLeg" class="bm"></canvas><p class="cap">${CS.n===2?'照明器具リスト':'凡例'} ${CS.sym}（図面の一部・画像）</p></div><div class="fig" style="margin-top:8px"><canvas id="cvPlan" class="bm"></canvas><p class="cap">${CS.prop.replace(/ .*/,'')} 照明配置図（画像）</p></div></div></div>
 <div class="apane-db"><div class="db"><div class="db-top"><p class="ttl">製品一覧（架空・${nf(DB.length)}件）　No.${nf(SA.page*PAGE+1)}〜${nf(Math.min(DB.length,(SA.page+1)*PAGE))} を表示中</p>
 <div class="kinds">${Array.from({length:NPAGE},(_,i)=>`<button type="button" data-pg="${i}" aria-pressed="${SA.page===i}">No.${nf(i*PAGE+1)}〜${nf(Math.min(DB.length,(i+1)*PAGE))}</button>`).join('')}</div></div>
-<div class="tbl-scroll"><table class="cat"><thead><tr><th>No.</th><th>品番</th><th>メーカー</th><th>種類</th><th>埋込穴</th><th>色温度</th><th>器具光束</th><th>消費電力</th><th>配光</th><th>演色性</th><th>電源電圧</th><th>供給</th><th>備考</th></tr></thead><tbody id="catBody">${pageRows(SA.page)}</tbody></table></div>
+<div class="tbl-scroll"><table class="cat"><thead><tr><th>No.</th><th>品番</th><th>メーカー</th><th>種類</th><th>埋込穴</th><th>色温度</th><th>器具光束</th><th>消費電力</th><th>配光</th><th>演色性</th><th>電源電圧</th><th>調光</th><th>供給</th><th>備考</th></tr></thead><tbody id="catBody">${pageRows(SA.page)}</tbody></table></div>
 <div class="kinds" style="padding:8px 10px">${Array.from({length:NPAGE},(_,i)=>`<button type="button" data-pg="${i}" aria-pressed="${SA.page===i}">No.${nf(i*PAGE+1)}〜</button>`).join('')}</div></div></div></div>
 <div class="abar"><div class="atabs" role="tablist"><button type="button" role="tab" data-t="draw" aria-selected="${SA.tab==='draw'}">図面を見る</button><button type="button" role="tab" data-t="db" aria-selected="${SA.tab==='db'}">製品一覧を見る</button></div>
 <div class="abar-row"><input id="aAns" type="text" placeholder="見つけた品番" value="${esc(SA.ans)}" aria-label="見つけた品番" autocomplete="off" autocapitalize="characters" spellcheck="false"><button type="button" class="b main" id="aSubmit">回答する</button></div>
 <div class="abar-row2"><span class="clock">経過 <b id="aClock">${fmt(aSec())}</b></span><span id="aMsg" class="amsg${SA.msg?' ng':''}">${SA.msg}</span><button type="button" class="linkish" id="aGive">わからないので、答えを見る</button></div></div>`;
-  toBitmap(legendSVG('a'),$('#cvLeg'),360,278);toBitmap(planSVG(false),$('#cvPlan'),560,330);
+  toBitmap(legendSVG('a'),$('#cvLeg'),360,CS.n===2?300:278);toBitmap(planSVG(false),$('#cvPlan'),560,330);
   panel.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{if(SA.tab!==b.dataset.t){SA.tab=b.dataset.t;SA.taps++;$('.awrap2').dataset.tab=SA.tab;panel.querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-selected',x.dataset.t===SA.tab));if(SA.tab==='draw'){const y=panel.getBoundingClientRect().top+scrollY-70;scrollTo(0,y);}}});
   panel.querySelectorAll('[data-pg]').forEach(b=>b.onclick=()=>{const pg=+b.dataset.pg;if(pg!==SA.page){SA.page=pg;SA.pages++;SA.taps++;SA.ans=$('#aAns').value;this.r();const t=$('.db');if(t)t.scrollIntoView({block:'start'});}});
   $('#catBody').onclick=e=>{const tr=e.target.closest('tr[data-m]');if(!tr)return;const o=panel.querySelector('tr.picked');if(o)o.classList.remove('picked');tr.classList.add('picked');$('#aAns').value=tr.dataset.m;SA.ans=tr.dataset.m;SA.taps++;};
   const submit=()=>{SA.ans=$('#aAns').value;const [k,v]=aJudge(SA.ans);SA.taps++;if(k==='empty'){$('#aMsg').innerHTML=v;return;}SA.tries++;
    if(k==='good'){SA.t1=Date.now();stopTick();this.result(v);goTop();return;}SA.msg=v;$('#aMsg').innerHTML=v+`（${SA.tries}回目）`;$('#aMsg').className='amsg ng';};
   $('#aSubmit').onclick=submit;$('#aAns').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();submit();}};
-  $('#aGive').onclick=()=>{SA.t1=Date.now();SA.give=true;stopTick();this.result(byModel.get('TEST-D125-N40B'));goTop();};
+  $('#aGive').onclick=()=>{SA.t1=Date.now();SA.give=true;stopTick();this.result(byModel.get(CS.answers[0]));goTop();};
  },
  result(p){
-  doneA={sec:aSec(),tries:SA.tries,pages:SA.pages,taps:SA.taps,model:p.model,ok:!SA.give};
+  doneA=DONE[CS.n]={sec:aSec(),tries:SA.tries,pages:SA.pages,taps:SA.taps,model:p.model,ok:!SA.give};
   panel.innerHTML=`<h2>A　手で調べてみる：結果</h2>
-<div class="verdict ${SA.give?'mid':'good'}">${SA.give?'答えは':'正解です。'}<b style="font-family:'IBM Plex Mono',monospace">${esc(p.model)}</b>（${esc(p.maker)}、一覧の No.${p.no}）${SA.give?'でした。':''}器具の種類・埋込穴・色温度・電源電圧・配光が図面と同じで、販売中の製品です。光束や消費電力の小さな差は、人が許容できるかを判断します。</div>
-<p class="cap" style="margin-top:8px">品番が図面と同じ TEST-D125-N40 は生産終了品、よく似た TEST-D125-N40M は配光が中角、他社の TB-DL125-40W は電源電圧がAC200Vまでで、どれも条件に合いません。</p>
+<div class="verdict ${SA.give?'mid':'good'}">${SA.give?'答えは':'正解です。'}<b style="font-family:'IBM Plex Mono',monospace">${esc(p.model)}</b>（${esc(p.maker)}、一覧の No.${p.no}）${SA.give?'でした。':''}器具の種類・埋込穴・色温度・電源電圧・配光${CS.n===2?'・調光':''}が図面と同じで、販売中の製品です。${CS.n===2?'':'光束や消費電力の小さな差は、人が許容できるかを判断します。'}</div>
+${CS.n===2?`<p class="cap" style="margin-top:8px">条件に合う製品は <b>TB-DL100-30M</b>（テスト照明B社）と <b>TC-DL100-30</b>（テスト電機C社）の2つです。よく似た TEST-D100-L30M は調光ができず、TEST-D100-L30MD は生産終了品、TB-DL100-30W は配光が広角、TC-DL100-30S は電源電圧がAC200Vまでです。2つのうちどちらにするかは、価格や納期など図面の外の情報で決めます。</p>`:'<p class="cap" style="margin-top:8px">品番が図面と同じ TEST-D125-N40 は生産終了品、よく似た TEST-D125-N40M は配光が中角、他社の TB-DL125-40W は電源電圧がAC200Vまでで、どれも条件に合いません。</p>'}
 <table class="cmp" style="margin-top:12px"><tbody>
 <tr><th>かかった時間</th><td>${fmt(doneA.sec)}</td></tr>
 <tr><th>回答した回数</th><td>${doneA.tries}回${SA.give?'（途中で答えを表示）':''}</td></tr>
 <tr><th>見た一覧のページ</th><td>${doneA.pages}ページ（1ページ${nf(PAGE)}件）</td></tr>
 <tr><th>操作の回数</th><td>${doneA.taps}回（ページ内検索は数えていません）</td></tr>
 </tbody></table>
-<p>これは器具1種類ぶんです。実際の図面には器具が何種類もあり、そのたびに図面を目で読み、${nf(DB.length)}件の中から品番の似た製品を一つずつ見比べることになります。図面の<b>品番の末尾がかすれていたこと</b>にも気づけたでしょうか。</p>
+<p>これは器具1種類ぶんです。実際の図面には器具が何種類もあり、${CS.n===2?`そのたびに図面を目で読み、品番の手がかりがないまま、${nf(DB.length)}件の中から仕様の合う製品を一つずつ見比べることになります。ページ内検索で「φ100」や「中角」を探しても、当てはまる行がたくさん出てきたはずです。`:`そのたびに図面を目で読み、${nf(DB.length)}件の中から品番の似た製品を一つずつ見比べることになります。図面の<b>品番の末尾がかすれていたこと</b>にも気づけたでしょうか。`}</p>
 <div class="btns"><button type="button" class="b main" id="toB">B　同じ図面をツールで調べる</button><button type="button" class="b" id="aRe">Aをやり直す</button></div>`;
   $('#toB').onclick=()=>{setMode('B');B.start();goTop();};$('#aRe').onclick=()=>{this.start();};
  }
@@ -456,7 +511,7 @@ const A={
    Mode B: the tool (AI reads → system searches → human confirms)
    ========================================================= */
 let S;
-function resetB(){S={t0:Date.now(),t1:0,ops:0,step:0,max:0,opened:false,read:0,reading:false,val:0,fixed:false,searched:false,searching:false,view:'p1',sel:null,chk1:false,chk2:false,qty:8,conf:null,exp:{a:true,b:true},csv:false};}
+function resetB(){S={t0:Date.now(),t1:0,ops:0,step:0,max:0,opened:false,read:0,reading:false,val:0,fixed:false,searched:false,searching:false,view:C[0].id,sel:null,chk1:false,chk2:false,qty:8,conf:null,exp:{a:true,b:true},csv:false};}
 const STEPS=[{t:'図面を読む',who:'AI'},{t:'データを検証',who:'システム'},{t:'候補を探す',who:'システム'},{t:'比べて確定',who:'人'},{t:'出力する',who:'人'}];
 function canNext(){return [S.read>=F.length,S.fixed,S.searched,!!S.conf,true][S.step];}
 function setB(html){
@@ -475,12 +530,12 @@ function ftable(){return `<table class="ftable"><thead><tr><th>項目</th><th>�
 function s1(){
  setB(`<span class="own me">私の担当（チームのStep 3）</span>
 <h3 style="font-size:1.125rem;margin-top:4px"><span class="who ai">AI</span>図面から、器具の仕様を読み取る</h3>
-<p>${doneA?'Aと同じ図面です。':''}${S.opened?'凡例の切り抜きを、<b>AIで読み取って</b>ください。':'<b>図面の DL-A（黄色の8か所）を押して</b>、凡例の切り抜きを開いてください。'}</p>
-<div class="cols"><div class="fig">${planSVG(!S.opened)}<p class="cap">テスト物件A 照明配置図（架空）</p>${S.opened?'':'<div class="btns" style="margin-top:6px"><button type="button" class="b" id="openLeg">DL-A の凡例を開く</button></div>'}</div>
-<div>${S.opened?`<div class="fig">${legendSVG('b1')}<p class="cap">凡例の切り抜き。この画像がAIへの入力になります。</p></div>
+<p>${doneA?'Aと同じ図面です。':''}${S.opened?`${CS.n===2?'照明器具リスト':'凡例'}の切り抜きを、<b>AIで読み取って</b>ください。`:`<b>図面の ${CS.sym}（黄色の8か所）を押して</b>、${CS.n===2?'照明器具リスト':'凡例'}の切り抜きを開いてください。`}</p>
+<div class="cols"><div class="fig">${planSVG(!S.opened)}<p class="cap">${CS.prop.replace(/ .*/,'')} 照明配置図（架空）</p>${S.opened?'':`<div class="btns" style="margin-top:6px"><button type="button" class="b" id="openLeg">${CS.sym} の${CS.n===2?'照明器具リスト':'凡例'}を開く</button></div>`}</div>
+<div>${S.opened?`<div class="fig">${legendSVG('b1')}<p class="cap">${CS.n===2?'照明器具リスト':'凡例'}の切り抜き。この画像がAIへの入力になります。</p></div>
 <div class="btns"><button type="button" class="b main" id="read" ${S.read||S.reading?'disabled':''}>${S.read>=F.length?'読み取り済み':S.reading?'読み取り中…':'AIで読み取る'}</button></div>`:'<p class="cap" style="margin-top:0">凡例の切り抜きが、ここに表示されます。</p>'}</div></div>
 ${S.read?`<h3>読み取り結果</h3>${ftable()}`:''}
-${S.read>=F.length?`<div class="callout">分からない値を、推測で埋めません。かすれた品番は<span class="st rev">要確認</span>、書かれていない調光は<span class="st none">未記載</span>、線と重なった電源ユニットは<span class="st unread">読取不能</span>として残します。AIが答えを返せなかったときの<span class="st fail">処理失敗</span>も、読めなかった場合とは分けて記録します。</div>`:''}`);
+${S.read>=F.length?(CS.n===2?`<div class="callout">この図面には品番がありません。品番の欄は推測で埋めず<span class="st none">未記載</span>として残し、次の工程は<b>仕様だけで</b>製品を探します。「600lm程度」のような幅のある書き方も、元の表記をメモとして残します。</div>`:`<div class="callout">分からない値を、推測で埋めません。かすれた品番は<span class="st rev">要確認</span>、書かれていない調光は<span class="st none">未記載</span>、線と重なった電源ユニットは<span class="st unread">読取不能</span>として残します。AIが答えを返せなかったときの<span class="st fail">処理失敗</span>も、読めなかった場合とは分けて記録します。</div>`):''}`);
  const open=()=>{S.opened=true;s1();};
  const sym=$('#symDLA');if(sym&&!S.opened){sym.onclick=open;sym.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}};}
  const ob=$('#openLeg');if(ob)ob.onclick=open;
@@ -492,8 +547,10 @@ ${S.read>=F.length?`<div class="callout">分からない値を、推測で埋め
 const STEN={ok:'read',rev:'needs_review',none:'not_stated',unread:'unreadable',fail:'failed'};
 const JV={symbol:'"DL-A"',type:'"LEDダウンライト"',model:'"TEST-D125-N40"',cutout:'125',cct:'4000',volt:'"AC100-242V"',beam:'"wide"',power:'"7.4W"',lumen:'880',cri:'82',dim:'null',psu:'null'};
 const JK={symbol:'symbol',type:'fixture_type',model:'model_no',cutout:'cutout_mm',cct:'cct_k',volt:'voltage',beam:'beam',power:'power_w',lumen:'lumen_lm',cri:'cri_ra',dim:'dimming',psu:'power_unit'};
-function jsonView(){const L=['{','  "source": {"drawing": "E-01", "page": 1, "crop": "DL-A.png"},','  "items": {'];
- F.forEach((f,i)=>{let v=JV[f.k];let cls='';if(f.k==='power'){if(S.fixed){v='7.4';cls='new';}else if(S.val)cls='bad';}
+const JV2={symbol:'"DL-1"',type:'"LEDダウンライト"',model:'null',cutout:'100',cct:'3000',volt:'"AC100-242V"',beam:'"medium"',dim:'true',power:'"6.0W"',lumen:'600',cri:'null',psu:'null'};
+function jsonView(){const L=['{',`  "source": {"drawing": "${CS.n===2?'L-02':'E-01'}", "page": 1, "crop": "${CS.sym}.png"},`,'  "items": {'];
+ const J=CS.n===2?JV2:JV;
+ F.forEach((f,i)=>{let v=J[f.k];let cls='';if(f.k==='power'){if(S.fixed){v=CS.n===2?'6.0':'7.4';cls='new';}else if(S.val)cls='bad';}
   if(f.s!=='ok'&&S.val)cls='wv';
   L.push(`<div class="${cls}">    "${JK[f.k]}": {"value": ${esc(v)}, "status": "${STEN[f.s]}"}${i<F.length-1?',':''}</div>`);});
  L.push('  }','}');return '<pre class="code" aria-label="後工程へ渡すJSON">'+L.map(l=>l.startsWith('<div')?l:`<div>${esc(l)}</div>`).join('')+'</pre>';}
@@ -501,8 +558,8 @@ function s2(){
  const r1=S.val?`<div class="result">
 <div class="res ok"><span class="mk">✓</span><span>必要な項目が、すべてそろっている（${F.length}項目）</span></div>
 <div class="res ok"><span class="mk">✓</span><span>status が、決めた5種類（読取済・要確認・未記載・読取不能・処理失敗）のどれか</span></div>
-${S.fixed?'<div class="res ok"><span class="mk">✓</span><span>数値の項目が、すべて単位なしの数値になっている</span></div>':'<div class="res ng"><span class="mk">✗</span><span><code>power_w</code> が数値ではない（<code>"7.4W"</code>）。このままでは照合の工程が値を比べられない</span></div>'}
-<div class="res info"><span class="mk">!</span><span>要確認・未記載・読取不能の3項目は、確定した値として渡さず、状態をつけたまま人の確認へ引き継ぐ</span></div></div>`:'';
+${S.fixed?'<div class="res ok"><span class="mk">✓</span><span>数値の項目が、すべて単位なしの数値になっている</span></div>':`<div class="res ng"><span class="mk">✗</span><span><code>power_w</code> が数値ではない（<code>${CS.n===2?'"6.0W"':'"7.4W"'}</code>）。このままでは照合の工程が値を比べられない</span></div>`}
+<div class="res info"><span class="mk">!</span><span>${CS.n===2?'未記載の3項目（品番・演色性・電源ユニット）は、確定した値として渡さず、状態をつけたまま引き継ぐ':'要確認・未記載・読取不能の3項目は、確定した値として渡さず、状態をつけたまま人の確認へ引き継ぐ'}</span></div></div>`:'';
  setB(`<span class="own me">私の担当（チームのStep 3）</span>
 <h3 style="font-size:1.125rem;margin-top:4px"><span class="who sys">システム</span>後工程へ渡すデータを検証する</h3>
 <p>読み取った結果は、次の製品照合の工程が受け取れる形のJSONにそろえて渡します。項目がそろっているか、値の形式が正しいかを、渡す前に検証します。</p>
@@ -515,29 +572,40 @@ ${S.fixed?`<p style="margin-top:14px">照合の工程へ渡せる形になりま
 }
 
 /* 3. search */
-const LOG=[
+const LOG1=[
  '品番で検索：TEST-D125-N40　→ 1件（<span class="ng">生産終了品</span>）',
  '品番で検索：TEST-D125-N48（末尾を8と読んだ場合）→ 0件',
  '後継品の登録を確認：TEST-D125-N40 → TEST-D125-N40B',
  `仕様で検索：ダウンライト・埋込穴φ125・4000K・広角 → ${DB.filter(p=>p.kind==='ダウンライト'&&p.cutout===DRAW.cutout&&p.cct===DRAW.cct&&p.beam===DRAW.beam).length}件（うち他社品1件：TB-DL125-40W）`,
  `候補：3件（データベース${nf(DB.length)}件から。<span class="ok">まだ、どれも採用していません</span>）`
 ];
-function candCards(interactive){return `<div class="cands">${C.map(c=>`<${interactive?'button type="button"':'div'} class="cand${interactive?'':' static'}" data-c="${c.id}" ${interactive?`aria-pressed="${S.view===c.id}"`:''}>${S.sel===c.id?'<span class="picked">選択中</span>':''}<b>${esc(c.model)}</b><span class="mk2">${esc(c.maker)}</span>${esc(c.why)}<br><span class="tagx${c.eol?' eol':''}">${c.supply}</span></${interactive?'button':'div'}>`).join('')}</div>`;}
+function LOG2(){
+ const d=DRAW,spec=DB.filter(p=>p.kind==='ダウンライト'&&p.cutout===d.cutout&&p.cct===d.cct&&p.beam===d.beam);
+ const req=spec.filter(p=>p.volt===d.volt&&p.dim==='可');
+ const mk=new Set(spec.map(p=>p.maker)).size;
+ return ['品番で検索：図面に品番がないため、行わない',
+  `仕様で検索：ダウンライト・埋込穴φ100・3000K・中角 → ${spec.length}件（${mk}社）`,
+  `必須条件（電源電圧・調光）で絞り込み → ${req.length}件`,
+  `供給を確認：販売中 ${req.filter(p=>p.supply==='販売中').length}件、生産終了品 ${req.filter(p=>p.supply==='生産終了品').length}件、受注生産 ${req.filter(p=>p.supply==='受注生産').length}件`,
+  `候補：条件をすべて満たす2件と、条件が近い2件（データベース${nf(DB.length)}件から。<span class="ok">まだ、どれも採用していません</span>）`];
+}
+const LOG=()=>CS.n===2?LOG2():LOG1;
+function candCards(interactive){return `<div class="cands${C.length>3?' n4':''}">${C.map(c=>`<${interactive?'button type="button"':'div'} class="cand${interactive?'':' static'}" data-c="${c.id}" ${interactive?`aria-pressed="${S.view===c.id}"`:''}>${S.sel===c.id?'<span class="picked">選択中</span>':''}<b>${esc(c.model)}</b><span class="mk2">${esc(c.maker)}</span>${esc(c.why)}<br><span class="tagx${c.eol?' eol':''}">${c.supply}</span></${interactive?'button':'div'}>`).join('')}</div>`;}
 function s3(){
  setB(`<span class="own">チームの別工程</span>
 <h3 style="font-size:1.125rem;margin-top:4px"><span class="who sys">システム</span>製品データベースから、候補を探す</h3>
-<p>読み取った品番と仕様をもとに、${doneA?'Aであなたが目で探したのと同じ':''}製品データベースを調べて候補を並べます。品番が要確認なので、読み方が二通りある場合や、後継品・他社品も探します。</p>
+<p>${CS.n===2?`品番がないので、読み取った<b>仕様だけで</b>${doneA?'、Aであなたが目で探したのと同じ':''}製品データベースを調べます。メーカーの指定もないため、3社すべての製品が対象です。必須条件をすべて満たすものに加えて、1項目だけ違う製品も比較用に並べます。`:`読み取った品番と仕様をもとに、${doneA?'Aであなたが目で探したのと同じ':''}製品データベースを調べて候補を並べます。品番が要確認なので、読み方が二通りある場合や、後継品・他社品も探します。`}</p>
 <div class="btns">${S.searched||S.searching?'':'<button type="button" class="b main" id="srch">候補を探す</button>'}</div>
-${S.searching||S.searched?`<div class="log" id="slog">${LOG.map(l=>`<div class="${S.searched?'in':''}">${l}</div>`).join('')}</div>`:''}
-${S.searched?`${candCards(false)}<div class="callout">システムは候補を並べるだけで、採用は決めません。図面の品番と同じ製品が生産終了していたり、品番が似ていても必要な条件を満たさなかったりするためです。</div>`:''}`);
+${S.searching||S.searched?`<div class="log" id="slog">${LOG().map(l=>`<div class="${S.searched?'in':''}">${l}</div>`).join('')}</div>`:''}
+${S.searched?`${candCards(false)}<div class="callout">${CS.n===2?'システムは候補を並べるだけで、採用は決めません。条件をすべて満たす製品が2社にあり、どちらにするかは図面の外の事情（価格・納期・施主の指定など）で決まるためです。':'システムは候補を並べるだけで、採用は決めません。図面の品番と同じ製品が生産終了していたり、品番が似ていても必要な条件を満たさなかったりするためです。'}</div>`:''}`);
  const b=$('#srch');if(b)b.onclick=()=>{S.searching=true;s3();const ds=panel.querySelectorAll('#slog div');
   ds.forEach((d,i)=>later(()=>d.classList.add('in'),150+i*450));later(()=>{S.searching=false;S.searched=true;s3();},150+ds.length*450+300);};
 }
 
 /* 4. compare & confirm */
-function specTable(c){let n={same:0,diff:0,unk:0};const rows=ROWS.map(([k,l,r])=>{const j=judge(c,k);n[j]++;
+function specTable(c){let n={same:0,diff:0,unk:0,ref:0};const rows=ROWS.map(([k,l,r])=>{const j=judge(c,k);n[j]++;
  const f=F.find(x=>x.k===k);
- return `<tr class="${j}"><td>${l}${r?'<span class="req">必須条件</span>':''}</td><td>${DRAW[k]==null?`<span class="st ${f.s}">${ST[f.s]}</span>`:esc(DRAW[k])}</td><td>${esc(c.v[k])}</td><td class="j">${{same:'一致',diff:'差異',unk:'不明'}[j]}</td></tr>`;}).join('');
+ return `<tr class="${j}"><td>${l}${r?'<span class="req">必須条件</span>':''}</td><td>${DRAW[k]==null?`<span class="st ${f.s}">${ST[f.s]}</span>`:esc(CS.n===2&&k==='lumen'?'600 lm程度':DRAW[k])}</td><td>${esc(c.v[k])}</td><td class="j">${{same:'一致',diff:'差異',unk:'不明',ref:'参考'}[j]}</td></tr>`;}).join('');
  return `<div class="counts"><span class="d">差異 ${n.diff}</span><span class="m">一致 ${n.same}</span><span class="u">不明 ${n.unk}</span></div>
 <table class="ftable spec"><thead><tr><th>項目</th><th>図面</th><th>候補</th><th>照合</th></tr></thead><tbody>${rows}<tr><td>供給</td><td>—</td><td>${c.supply}</td><td class="j">${c.eol?'<span style="color:#a4452c">要注意</span>':'—'}</td></tr></tbody></table>`;}
 function s4(){
@@ -550,16 +618,16 @@ function s4(){
 <h3 style="font-size:1.125rem;margin-top:4px"><span class="who hum">人</span>候補を比べて、手で確定する</h3>
 <p>候補を押すと、原図・候補の姿図・仕様の比較が切り替わります。${doneA?'Aでは一覧と図面を自分で見比べた項目が、ここでは最初から並んでいます。':''}比べたうえで1つを選び、必要な確認を済ませると確定できます。</p>
 ${candCards(true)}
-<div class="cmp-wrap"><div><div class="cmp-figs"><div class="fig">${legendSVG('b4')}<p class="cap">原図（凡例）</p></div><div class="fig">${candSVG(c)}<p class="cap">候補の姿図</p></div></div>
-<details class="zoom"><summary class="cap" style="cursor:pointer">品番の部分を拡大する（要確認）</summary><div class="fig" style="margin-top:6px">${zoomSVG()}</div><p class="cap">末尾は0にも8にも見えます。8で読んだ品番はデータベースにありませんでした。</p></details></div>
+<div class="cmp-wrap"><div><div class="cmp-figs"><div class="fig">${legendSVG('b4')}<p class="cap">原図（${CS.n===2?'照明器具リスト':'凡例'}）</p></div><div class="fig">${candSVG(c)}<p class="cap">候補の姿図</p></div></div>
+${CS.n===2?'':`<details class="zoom"><summary class="cap" style="cursor:pointer">品番の部分を拡大する（要確認）</summary><div class="fig" style="margin-top:6px">${zoomSVG()}</div><p class="cap">末尾は0にも8にも見えます。8で読んだ品番はデータベースにありませんでした。</p></details>`}</div>
 <div><h3 style="margin-top:0">仕様の比較：${esc(c.model)}</h3>${specTable(c)}
 ${conf?'':`<div class="btns" style="margin-top:8px"><button type="button" class="b" id="pick" ${S.sel===c.id?'disabled':''}>${S.sel===c.id?'この候補を選択中':'この候補を選ぶ（下書き）'}</button></div>`}</div></div>
 <div class="confirm"><p class="state">状態：${state}</p>
 <div class="flow3"><span class="${!sel&&!conf?'on':''}">未選択</span><i>→</i><span class="${sel&&!conf?'on':''}">下書き</span><i>→</i><span class="${conf?'on':''}">確認済み</span></div>
-${sel&&!conf&&sel.eol?'<p class="warn">生産終了品です。品番は図面と一致しますが、手配できるかを別に確かめる必要があります。</p>':''}
-${blocked&&!conf?'<p class="warn stop">必須条件（電源電圧）に差異があるため、確定できません。図面はAC242Vまでの対応を求めています。</p>':''}
+${sel&&!conf&&sel.eol?`<p class="warn">生産終了品です。${CS.n===2?'':'品番は図面と一致しますが、'}手配できるかを別に確かめる必要があります。</p>`:''}
+${blocked&&!conf?`<p class="warn stop">必須条件（${reqDiffNames(sel).join('・')}）に差異があるため、確定できません。${CS.n===1?'図面はAC242Vまでの対応を求めています。':'図面の指定は'+ROWS.filter(([k,,r])=>r&&judge(sel,k)==='diff').map(([k,l])=>l+'「'+DRAW[k]+'」').join('・')+'です。'}</p>`:''}
 ${conf?'':`<div class="qty"><label for="qty" style="margin:0">数量</label><input id="qty" type="number" min="1" max="99" value="${S.qty}" inputmode="numeric"><span class="cap">図面の記号を数えた参考値は8</span></div>
-<label><input type="checkbox" id="chk1" ${S.chk1?'checked':''} ${sel?'':'disabled'}>品番の要確認と、必須条件（埋込穴・色温度・電源電圧・配光）を原図で確かめた</label>
+<label><input type="checkbox" id="chk1" ${S.chk1?'checked':''} ${sel?'':'disabled'}>${CS.n===2?'必須条件（埋込穴・色温度・電源電圧・配光・調光）を原図で確かめ、この製品にする理由を決めた':'品番の要確認と、必須条件（埋込穴・色温度・電源電圧・配光）を原図で確かめた'}</label>
 <label><input type="checkbox" id="chk2" ${S.chk2?'checked':''} ${sel?'':'disabled'}>数量を確かめた</label>
 <div class="btns"><button type="button" class="b main" id="conf" ${ready?'':'disabled'}>品番・数量を確定</button>${sel?'<button type="button" class="b" id="unpick">選択をやめる</button>':''}</div>
 ${!ready&&sel&&!blocked?'<p class="cap" style="margin:6px 0 0">二つの確認にチェックを入れると、確定できます。</p>':''}`}
@@ -576,8 +644,8 @@ ${conf?`<div class="callout">確定しました。画面を開いた・候補を
 
 /* 5. export + A/B comparison */
 function rows5(){const conf=C.find(x=>x.id===S.conf);return [
- {id:'a',sym:'DL-A',area:'執務室',model:conf?conf.model:'—',qty:S.qty,st:'ok'},
- {id:'b',sym:'DL-B',area:'会議室',model:'TEST-D100-N30',qty:4,st:'ok'},
+ {id:'a',sym:CS.sym,area:'執務室',model:conf?conf.model:'—',qty:S.qty,st:'ok'},
+ {id:'b',sym:CS.sym2,area:'会議室',model:CS.n===2?'TEST-D125-N30':'TEST-D100-N30',qty:4,st:'ok'},
  {id:'c',sym:'BR-1',area:'廊下',model:'TB-BR20-30',qty:2,st:'draft'},
  {id:'d',sym:'SP-1',area:'会議室',model:'—',qty:3,st:'hold'}];}
 function csvText(){const r=rows5().filter(x=>x.st==='ok'&&S.exp[x.id]);return ['記号,場所,品番,数量',...r.map(x=>[x.sym,x.area,x.model,x.qty].join(','))].join('\n');}
@@ -587,9 +655,9 @@ function abTable(){const a=doneA,bs=Math.round(((S.t1||Date.now())-S.t0)/1000),b
 <tr><th>かかった時間</th><td>${a?fmt(a.sec)+(a.ok?'':'（途中で答えを表示）'):'—'}</td><td class="hl">${fmt(bs)}（確定まで）</td></tr>
 <tr><th>操作の回数</th><td>${a?`${a.taps}回・回答${a.tries}回・一覧${a.pages}ページ（ページ内検索は数えていません）`:'—'}</td><td class="hl">${S.ops}回</td></tr>
 <tr><th>図面を読む</th><td>画像を目で読む（文字はコピーできない）</td><td class="hl">AIが${F.length}項目を読み、分からない値に印をつける</td></tr>
-<tr><th>製品を探す</th><td>${nf(DB.length)}件の一覧を、目とページ内検索で探す</td><td class="hl">品番・読み違い・後継品・仕様の4通りで検索し、候補3件を表示</td></tr>
-<tr><th>仕様を比べる</th><td>一覧の数値と図面を、行ごとに自分で見比べる</td><td class="hl">3候補×${ROWS.length}項目の一致・差異・不明を表示</td></tr>
-<tr><th>見落としやすい点</th><td>生産終了、配光や電源電圧の違い、かすれた品番に、自分で気づく必要がある</td><td class="hl">生産終了品・必須条件の差異・要確認の品番を、画面で知らせる</td></tr>
+<tr><th>製品を探す</th><td>${nf(DB.length)}件の一覧を、目とページ内検索で探す</td><td class="hl">${CS.n===2?'品番がないので仕様で検索し、必須条件で絞って候補4件（条件を満たす2件＋近い2件）を表示':'品番・読み違い・後継品・仕様の4通りで検索し、候補3件を表示'}</td></tr>
+<tr><th>仕様を比べる</th><td>一覧の数値と図面を、行ごとに自分で見比べる</td><td class="hl">${C.length}候補×${ROWS.length}項目の一致・差異・不明を表示</td></tr>
+<tr><th>見落としやすい点</th><td>${CS.n===2?'品番の手がかりがなく、条件に合う製品が複数あることに自分で気づく必要がある':'生産終了、配光や電源電圧の違い、かすれた品番に、自分で気づく必要がある'}</td><td class="hl">${CS.n===2?'条件を満たす製品をすべて並べ、調光の違い・生産終了品を画面で知らせる':'生産終了品・必須条件の差異・要確認の品番を、画面で知らせる'}</td></tr>
 <tr><th>選んだ製品</th><td>${a?esc(a.model):'—'}</td><td>${esc(bm)}</td></tr>
 <tr><th>決めるのは</th><td>あなた</td><td>あなた（ツールは決めない）</td></tr>
 </tbody></table>
@@ -621,8 +689,12 @@ ${abTable()}
  const ta=$('#toA');if(ta)ta.onclick=()=>{setMode('A');A.start();goTop();};
 }
 
-panel.innerHTML=`<p style="margin:0">上のAかBを選んでください。初めての方は <b>A　手で調べてみる</b> から始めると、Bでツールが何を代わりにしているかが分かりやすくなります。</p><div class="btns"><button type="button" class="b main" id="startA">A　手で調べてみる</button></div>`;
-$('#startA').onclick=()=>{setMode('A');A.start();goTop();};
+function home(){panel.innerHTML=`<p style="margin:0">${CS.n===2?'図面2は、メーカーも品番も書かれていない図面です。仕様だけを手がかりに探します。':'図面1は、凡例に品番が書かれている図面です（末尾が1文字かすれています）。'}上のAかBを選んでください。初めての方は <b>A　手で調べてみる</b> から始めると、Bでツールが何を代わりにしているかが分かりやすくなります。</p><div class="btns"><button type="button" class="b main" id="startA">A　手で調べてみる</button></div>`;
+ $('#startA').onclick=()=>{setMode('A');A.start();goTop();};}
+function setCase(n){clearT();stopTick();useCase(n);doneA=DONE[n];document.querySelectorAll('.case-btn').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.case===String(n))));setMode('');home();
+ if(history.replaceState)history.replaceState(null,'',n===2?'#drawing2':location.pathname+location.search);}
+document.querySelectorAll('.case-btn').forEach(b=>b.onclick=()=>{if(String(CS.n)!==b.dataset.case)setCase(+b.dataset.case);});
+if(location.hash==='#drawing2')setCase(2);else home();
 })();
 </script>
 <p class="toast" data-toast="" role="status" aria-live="polite"></p><footer class="site-footer"><div class="container footer-inner"><a href="../index.html">裴 元嘉 / Yuanjia Pei</a><span>自己紹介と、これまでの取り組み</span><small>最終更新 2026年12月</small></div></footer>
