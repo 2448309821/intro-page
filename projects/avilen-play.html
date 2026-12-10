@@ -1,0 +1,630 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="照明図面から合う製品を探す作業を、手作業とツールの二通りで試せるページです（AVILENインターン課題）。ツールではAIが図面を読み、システムが候補を探し、人が比べて確定します。データはすべて架空です。"><meta name="theme-color" content="#496681"><title>体験：同じ図面を、手で調べる場合とツールで調べる場合 | 裴 元嘉</title>
+<meta property="og:type" content="article"><meta property="og:title" content="体験：同じ図面を、手で調べる場合とツールで調べる場合 | 裴 元嘉"><meta property="og:description" content="照明図面から合う製品を探す作業を、手作業とツールの二通りで試せるページです（AVILENインターン課題）。ツールではAIが図面を読み、システムが候補を探し、人が比べて確定します。データはすべて架空です。"><meta property="og:url" content="https://2448309821.github.io/intro-page/projects/avilen-play.html"><meta property="og:image" content="https://2448309821.github.io/intro-page/assets/profile-photo.jpeg"><meta property="og:locale" content="ja_JP"><meta name="twitter:card" content="summary">
+<script>try{var f=localStorage.getItem("font-size");if(f==="l"||f==="xl")document.documentElement.dataset.font=f}catch(e){}</script><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23496681'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Arial' font-size='24' font-weight='700' fill='white'%3EYP%3C/text%3E%3C/svg%3E"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap"><link rel="stylesheet" href="../style.01e42b67ec86.css"></head>
+<body class="page-project"><a class="skip" href="#main">本文へ</a>
+<header class="site-header"><a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true">YP</span><span>裴 元嘉<small>Yuanjia Pei</small></span></a><nav aria-label="メインナビゲーション"><a href="../index.html#research">研究</a><a href="../index.html#development">制作・経験</a><a href="../index.html#profile">スキル・経歴</a><a href="../index.html#contact">連絡先</a></nav><div class="header-tools"><button class="icon-button" data-font-size="" title="文字サイズ：標準" aria-label="文字サイズを変更（現在：標準）"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-a-large-small" aria-hidden="true" focusable="false"><path d="M21 14h-5"></path><path d="M16 16v-3.5a2.5 2.5 0 0 1 5 0V16"></path><path d="M4.5 13h6"></path><path d="m3 16 4.5-9 4.5 9"></path></svg></button><button class="icon-button" data-print="" title="PDF / 印刷" aria-label="PDF / 印刷"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-printer" aria-hidden="true" focusable="false"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"></path><rect x="6" y="14" width="12" height="8" rx="1"></rect></svg></button><button class="icon-button" data-share="" title="このページのリンクをコピー" aria-label="このページのリンクをコピー"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-link-2" aria-hidden="true" focusable="false"><path d="M9 17H7A5 5 0 0 1 7 7h2"></path><path d="M15 7h2a5 5 0 1 1 0 10h-2"></path><line x1="8" x2="16" y1="12" y2="12"></line></svg></button><button class="icon-button mobile-menu" data-menu="" title="メニュー" aria-label="メニュー" aria-expanded="false"><span data-icon-closed=""><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu" aria-hidden="true" focusable="false"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></span><span data-icon-open="" hidden=""><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true" focusable="false"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></span></button></div></header>
+
+<main id="main">
+<style>
+.play{max-width:960px}
+.play p{line-height:1.9}
+.play-intro{margin:8px 0 18px}
+.panel{border:1px solid var(--line);border-radius:8px;padding:20px 22px;background:#fff}
+.panel h2{font-size:1.25rem;margin:0 0 8px;line-height:1.6}
+.panel h3{font-size:1rem;margin:16px 0 8px;font-weight:500}
+.play button.b{font:inherit;font-size:.9375rem;padding:9px 16px;border-radius:6px;border:1px solid var(--line-strong);background:#fff;color:var(--ink);cursor:pointer;line-height:1.5}
+.play button.b:hover{background:var(--soft)}
+.play button.b.main{background:var(--accent);border-color:var(--accent);color:#fff}
+.play button.b.main:hover{background:var(--accent-deep)}
+.play button.b:disabled{opacity:.45;cursor:default}
+.play button.b.main:disabled:hover{background:var(--accent)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.steps{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.steps button{font:inherit;width:100%;text-align:left;border:1px solid var(--line);border-radius:6px;background:#fff;padding:8px 10px;font-size:.8125rem;line-height:1.5;color:var(--muted);cursor:pointer}
+.steps button b{display:block;font-size:.75rem;font-weight:500}
+.steps button:disabled{cursor:default;opacity:.55}
+.steps button.done{border-color:var(--mint);color:var(--ink)}
+.steps button.done b{color:var(--mint)}
+.steps button.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-deep);box-shadow:inset 0 0 0 1px var(--accent)}
+.who{display:inline-block;font-size:.75rem;padding:2px 9px;border-radius:999px;margin-right:6px;vertical-align:3px;font-weight:500;white-space:nowrap}
+.who.ai{background:#f3ecfb;color:#6a3fa0}
+.who.sys{background:var(--accent-soft);color:var(--accent-deep)}
+.who.hum{background:var(--mint-soft);color:#1f6b47}
+.own{display:inline-block;font-size:.75rem;color:var(--muted);border:1px solid var(--line-strong);border-radius:3px;padding:1px 7px;margin:0 0 6px}
+.own.me{border-color:var(--accent);color:var(--accent-deep)}
+.cols{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:start}
+.fig{border:1px solid var(--line);border-radius:6px;background:#fbfcfd;padding:8px}
+.fig svg{display:block;width:100%;height:auto}
+.fig .cap{margin:4px 2px 0}
+.cap{font-size:.8125rem;color:var(--muted);line-height:1.7}
+.plan .sym{cursor:pointer}
+.plan .sym:focus{outline:none}
+.plan .sym:focus-visible circle.hit{stroke:var(--accent);stroke-width:3}
+.plan .pulse{animation:pulse 1.6s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{0%{opacity:.85;transform:scale(.6)}100%{opacity:0;transform:scale(1.6)}}
+.ftable{width:100%;border-collapse:collapse;font-size:.875rem}
+.ftable th,.ftable td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top;line-height:1.6}
+.ftable th{font-weight:500;color:var(--muted);background:var(--soft);font-size:.8125rem}
+.ftable td.v{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.8125rem}
+.ftable tr.pending td{opacity:.25}
+.ftable tr.in td{animation:fade .35s ease-out}
+@keyframes fade{from{opacity:0;transform:translateY(3px)}}
+.ftable .note{display:block;font-size:.75rem;color:var(--muted);font-family:inherit}
+.st{display:inline-block;font-size:.75rem;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.st.ok{background:var(--mint-soft);color:#1f6b47}
+.st.rev{background:#fff4dc;color:#8a5a00}
+.st.none{background:#eef1f5;color:#4a5668}
+.st.unread{background:#fbf0ec;color:#a4452c}
+.st.fail{background:#3a2a2a;color:#fff}
+.legend5{display:flex;flex-wrap:wrap;gap:6px 10px;margin:8px 0 0;font-size:.8125rem;color:var(--muted)}
+.code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.78rem;line-height:1.7;background:#0f1b2a;color:#dbe4f0;border-radius:6px;padding:10px 0;overflow-x:auto;margin:0}
+.code div{white-space:pre;padding:0 14px}
+.code .bad{background:rgba(201,122,99,.3);color:#ffd9cd}
+.code .wv{color:#ffd88a}
+.code .new{animation:flash 1.4s ease-out}
+@keyframes flash{from{background:rgba(143,214,174,.75)}}
+.result{display:grid;gap:6px;margin:10px 0 0}
+.res{display:flex;gap:10px;align-items:baseline;border-radius:6px;padding:8px 12px;font-size:.9rem;line-height:1.7}
+.res.ok{background:var(--mint-soft)}
+.res.ng{background:#fbf0ec}
+.res.info{background:#fff8e6}
+.res .mk{flex:none;font-weight:600;width:1.2em;text-align:center}
+.res.ok .mk{color:var(--mint)}
+.res.ng .mk{color:#a4452c}
+.res.info .mk{color:#8a5a00}
+.callout{border-left:3px solid var(--accent);background:var(--accent-soft);padding:10px 12px;border-radius:0 6px 6px 0;font-size:.9rem;line-height:1.8;margin:12px 0 0}
+.log{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.8rem;line-height:1.8;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin:10px 0;overflow-wrap:anywhere}
+.log div{opacity:0;transform:translateY(4px);transition:opacity .35s,transform .35s}
+.log div.in{opacity:1;transform:none}
+.log .ok{color:var(--mint)}.log .ng{color:#a4452c}
+.cands{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.cand{font:inherit;text-align:left;border:1px solid var(--line-strong);border-radius:6px;background:#fff;padding:10px 12px;font-size:.8125rem;line-height:1.6;color:var(--ink);cursor:pointer;position:relative}
+.cand b{display:block;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.875rem;font-weight:500}
+.cand .mk2{display:block;color:var(--muted)}
+.cand .tagx{display:inline-block;font-size:.6875rem;border-radius:3px;padding:0 6px;margin-top:4px;background:#eef1f5;color:#4a5668}
+.cand .tagx.eol{background:#fbf0ec;color:#a4452c}
+.cand[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--accent-soft)}
+.cand .picked{position:absolute;right:8px;top:8px;font-size:.6875rem;background:var(--ink);color:#fff;border-radius:3px;padding:0 6px}
+.cand.static{cursor:default}
+.cmp-figs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cmp-wrap{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;margin-top:8px}
+.counts{display:flex;gap:12px;font-size:.8125rem;margin:0 0 6px}
+.counts .d{color:#a4452c}.counts .m{color:var(--mint)}.counts .u{color:var(--muted)}
+.spec td.j{white-space:nowrap;font-size:.8125rem}
+.spec tr.diff td{background:#fdf3ef}
+.spec tr.diff td.j{color:#a4452c;font-weight:500}
+.spec tr.same td.j{color:var(--mint)}
+.spec tr.unk td.j{color:var(--muted)}
+.spec .req{display:block;font-size:.6875rem;color:#a4452c}
+.confirm{border:1px solid var(--line-strong);border-radius:8px;padding:12px 14px;margin-top:14px;background:#fbfcfd}
+.confirm .state{font-size:.875rem;margin:0 0 8px}
+.confirm .state b{font-weight:500}
+.confirm label{display:flex;gap:8px;align-items:flex-start;font-size:.875rem;line-height:1.7;margin:6px 0;cursor:pointer}
+.confirm input[type=checkbox]{margin-top:5px;width:16px;height:16px;flex:none}
+.confirm .qty{display:flex;align-items:center;gap:8px;font-size:.875rem;margin:6px 0}
+.confirm .qty{flex-wrap:wrap}.confirm .qty label{white-space:nowrap;flex:none}
+.confirm .qty input{font:inherit;width:5em;padding:5px 8px;border:1px solid var(--line-strong);border-radius:4px}
+.warn{font-size:.8125rem;line-height:1.7;color:#8a5a00;background:#fff8e6;border-radius:4px;padding:6px 10px;margin:6px 0}
+.warn.stop{color:#a4452c;background:#fbf0ec}
+.flow3{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.8125rem;margin:8px 0}
+.flow3 span{border:1px solid var(--line-strong);border-radius:999px;padding:2px 10px;color:var(--muted)}
+.flow3 span.on{border-color:var(--mint);background:var(--mint-soft);color:#1f6b47;font-weight:500}
+.flow3 i{font-style:normal;color:var(--muted)}
+.xtable{width:100%;border-collapse:collapse;font-size:.875rem;margin:8px 0}
+.xtable th,.xtable td{border-bottom:1px solid var(--line);padding:8px;text-align:left;line-height:1.6;vertical-align:middle}
+.xtable th{background:var(--soft);font-weight:500;color:var(--muted);font-size:.8125rem}
+.xtable td.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.8125rem;overflow-wrap:anywhere}
+.xtable tr.off td{color:var(--muted)}
+.xtable input{width:16px;height:16px}
+.zoom{margin:8px 0 0}
+.summary{border-top:1px solid var(--line);margin-top:22px;padding-top:6px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.nums div{border:1px solid var(--line);border-radius:6px;padding:10px 12px;font-size:.8125rem;line-height:1.6;color:var(--muted)}
+.nums b{display:block;font-size:1.25rem;color:var(--ink);font-weight:500}
+.play a.b{display:inline-block;text-decoration:none;font-size:.9375rem;padding:9px 16px;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:#fff;line-height:1.5}
+.nav-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.nav-row .prog{font-size:.8125rem;color:var(--muted);margin-left:auto}
+@media (max-width:760px){
+.steps{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.steps button{padding:7px 2px;font-size:.6875rem;text-align:center}
+.steps button span{display:none}
+.steps button b{font-size:.6875rem;white-space:nowrap;letter-spacing:-.02em}
+.cols,.cmp-wrap{grid-template-columns:1fr}
+.cands{grid-template-columns:1fr}
+.nums{grid-template-columns:1fr}
+.panel{padding:16px 13px}
+.ftable th,.ftable td{padding:6px 5px}
+.xtable th,.xtable td{padding:7px 5px}
+.xtable .area{display:none}
+}
+@media (prefers-reduced-motion:reduce){.plan .pulse{animation:none;opacity:.5}.log div{transition:none}.ftable tr.in td,.code .new{animation:none}}
+.play.wideA{max-width:none}
+.awrap2{display:grid;grid-template-columns:270px minmax(0,1fr);gap:14px}
+.sticky-draw{position:sticky;top:84px}
+canvas.bm{display:block;width:100%;height:auto;-webkit-user-select:none;user-select:none}
+#cvLeg{aspect-ratio:360/278}#cvPlan{aspect-ratio:560/330}
+.tbl-scroll{overflow-x:auto;max-width:100%}
+.apane-db,.apane-draw{min-width:0}
+table.cat{border-collapse:collapse;font-size:.75rem;width:100%}
+table.cat th,table.cat td{padding:4px 5px;border-bottom:1px solid var(--line);white-space:nowrap;text-align:left;line-height:1.45}
+table.cat th{background:#eef2f6;font-weight:500;color:var(--muted)}
+table.cat td.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+table.cat tbody tr:nth-child(even){background:#fafbfc}
+table.cat tbody tr{cursor:pointer}
+table.cat tbody tr:hover{background:#f1f5fb}
+table.cat tbody tr.picked{background:var(--accent-soft);box-shadow:inset 3px 0 0 var(--accent)}
+.abar{position:sticky;bottom:0;z-index:5;background:#fff;border-top:1px solid var(--line-strong);box-shadow:0 -4px 12px rgba(15,27,42,.08);margin:14px -22px -20px;padding:10px 22px;border-radius:0 0 8px 8px}
+.abar-row{display:flex;gap:8px;align-items:center}
+.abar-row input{flex:1;min-width:0;font:inherit;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.875rem;padding:8px 10px;border:1px solid var(--line-strong);border-radius:6px}
+.abar .clock{font-size:.8125rem;color:var(--muted);white-space:nowrap}
+.abar .clock b{font-family:"IBM Plex Mono",ui-monospace,monospace;color:var(--ink);font-weight:500}
+.abar-row2{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin-top:6px;font-size:.8125rem;line-height:1.6}
+.abar-row2 .amsg{flex:1 1 200px}
+.abar-row2 .linkish{margin-left:auto}
+.abar .atabs{margin:0 0 8px}
+.amsg{color:var(--muted)}.amsg.ng{color:#a4452c}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 18px}
+.mode-btn{font:inherit;text-align:left;border:1px solid var(--line-strong);border-radius:8px;background:#fff;padding:14px 16px;cursor:pointer;color:var(--ink);line-height:1.7}
+.mode-btn b{display:block;font-size:1.0625rem;font-weight:500;margin-bottom:2px}
+.mode-btn span{font-size:.875rem;color:var(--muted)}
+.mode-btn[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
+.mode-btn:hover{border-color:var(--accent)}
+.meter{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:.8125rem;color:var(--muted);background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:7px 12px;margin:10px 0}
+.meter .nw{white-space:nowrap}
+.meter b{color:var(--ink);font-weight:500;font-family:"IBM Plex Mono",ui-monospace,monospace}
+.task{border-left:3px solid var(--mint);background:var(--mint-soft);padding:10px 12px;border-radius:0 6px 6px 0;font-size:.9rem;line-height:1.8;margin:10px 0}
+.awrap{display:grid;grid-template-columns:1fr 1.1fr;gap:16px;align-items:start}
+.atabs{display:none;gap:6px;margin:0 0 8px}
+.atabs button{flex:1;font:inherit;font-size:.875rem;padding:8px;border-radius:6px;border:1px solid var(--line-strong);background:#fff;color:var(--ink);cursor:pointer}
+.atabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.db{border:1px solid var(--line-strong);border-radius:6px;overflow:hidden;background:#fff}
+.db-top{background:#eef2f6;border-bottom:1px solid var(--line);padding:8px 10px}
+.db-top .ttl{font-size:.75rem;color:var(--muted);margin:0 0 6px}
+.db-search{display:flex;gap:6px}
+.db-search input{flex:1;min-width:0;font:inherit;font-size:.875rem;padding:6px 9px;border:1px solid var(--line-strong);border-radius:4px}
+.db-search button{font:inherit;font-size:.8125rem;padding:6px 12px;border:1px solid var(--line-strong);border-radius:4px;background:#fff;cursor:pointer}
+.kinds{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 0}
+.kinds button{font:inherit;font-size:.75rem;padding:2px 9px;border-radius:999px;border:1px solid var(--line-strong);background:#fff;cursor:pointer;color:var(--ink)}
+.kinds button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.db-list{list-style:none;margin:0;padding:0;max-height:420px;overflow:auto}
+.db-list li{border-bottom:1px solid var(--line)}
+.db-list button{font:inherit;width:100%;text-align:left;background:#fff;border:0;padding:8px 10px;cursor:pointer;display:flex;gap:10px;justify-content:space-between;align-items:baseline;font-size:.8125rem;line-height:1.5;color:var(--ink)}
+.db-list button:hover{background:var(--soft)}
+.db-list .m{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.8125rem}
+.db-list .n{color:var(--muted);text-align:right}
+.db-list button.seen .m::after{content:" ・閲覧済";font-family:inherit;font-size:.6875rem;color:var(--muted)}
+.db-empty{padding:14px 10px;font-size:.8125rem;color:var(--muted)}
+.db-detail{padding:10px 12px}
+.db-detail h4{margin:4px 0 2px;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:1rem;font-weight:500}
+.db-detail .mk3{font-size:.8125rem;color:var(--muted);margin:0 0 6px}
+.dspec{width:100%;border-collapse:collapse;font-size:.8125rem}
+.dspec th,.dspec td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;line-height:1.6}
+.dspec th{width:40%;font-weight:400;color:var(--muted)}
+.linkish{font:inherit;font-size:.8125rem;background:none;border:0;color:var(--accent-deep);cursor:pointer;padding:0;text-decoration:underline}
+.verdict{border-radius:8px;padding:12px 14px;margin:12px 0 0;font-size:.9375rem;line-height:1.8}
+.verdict.good{background:var(--mint-soft)}
+.verdict.bad{background:#fbf0ec}
+.verdict.mid{background:#fff8e6}
+.cmp{width:100%;border-collapse:collapse;font-size:.875rem;margin:8px 0}
+.cmp th,.cmp td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top;line-height:1.7}
+.cmp thead th{background:var(--soft);font-weight:500;color:var(--muted)}
+.cmp tbody th{font-weight:500;color:var(--muted);width:20%}
+.cmp td.hl{background:var(--accent-soft)}
+@media (max-width:760px){
+.modes{grid-template-columns:1fr}
+.awrap{grid-template-columns:1fr}
+.atabs{display:flex}
+.awrap[data-tab="draw"] .apane-db,.awrap[data-tab="db"] .apane-draw{display:none}
+.awrap2{grid-template-columns:minmax(0,1fr)}
+.awrap2[data-tab="draw"] .apane-db,.awrap2[data-tab="db"] .apane-draw{display:none}
+.sticky-draw{position:static}
+.abar{margin:12px -13px -16px;padding:8px 13px}
+.abar .atabs button{padding:6px;font-size:.8125rem}.abar-row .b{padding:8px 12px}.abar-row2{font-size:.75rem;margin-top:4px}.abar-row2 .linkish{font-size:.75rem}
+.db-list{max-height:none}
+.cmp th,.cmp td{padding:7px 5px;font-size:.8125rem}
+.cmp tbody th{white-space:nowrap;width:auto}
+}
+</style>
+<div class="container project-page story-page story-v2 group-practice">
+<a class="back-link" href="avilen.html"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>照明図面レビュー支援</a>
+<header class="project-heading">
+<div class="project-heading-meta"><span>AVILENインターン課題 / 3人チーム</span><span class="state-label">体験（約5分）</span></div>
+<h1>同じ図面を、手で調べる場合とツールで調べる場合</h1>
+<p>照明器具の図面を見て、合う製品を探す作業を二通りでやってみます。Aでは図面の画像と数千件の製品一覧を自分で見比べ、Bでは実習で作ったツールが図面を読み、候補を並べ、最後に人が確定します。</p>
+</header>
+<div class="play">
+<p class="play-intro">図面・品番・メーカー・物件名・数値は、すべてこのページのために作った架空のデータです（「テスト照明A社」「TEST-…」など）。製品一覧の数千件も、規則に沿って作った架空の製品です。ツールの画面構成と判断の流れは、実習の試作にそろえています。A → B の順がおすすめです。</p>
+<div class="modes" role="group" aria-label="体験の選択">
+<button type="button" class="mode-btn" id="mA" aria-pressed="false"><b>A　手で調べてみる</b><span>図面の画像を目で読み、数千件の製品一覧から合う製品を探して品番で答える</span></button>
+<button type="button" class="mode-btn" id="mB" aria-pressed="false"><b>B　ツールで調べる</b><span>AIが図面を読み、システムが候補を探し、人が比べて確定する</span></button>
+</div>
+<section class="panel" id="panel" aria-live="polite" tabindex="-1"></section>
+<noscript><p>この体験ページはJavaScriptを使います。内容は<a href="avilen.html">作品のページ</a>でも読めます。</p></noscript>
+</div>
+</div>
+</main>
+<script>
+(function(){
+const $=s=>document.querySelector(s);const panel=$('#panel');
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const T=[];function later(f,ms){T.push(setTimeout(f,RM?0:ms));}
+function clearT(){while(T.length)clearTimeout(T.pop());}
+let ticker=null;function stopTick(){clearInterval(ticker);ticker=null;}
+let mode='';function setMode(m){mode=m;$('#mA').setAttribute('aria-pressed',m==='A');$('#mB').setAttribute('aria-pressed',m==='B');$('.play').classList.toggle('wideA',m==='A');}
+panel.addEventListener('click',e=>{if(mode==='B'&&S&&e.target.closest('button,input[type=checkbox],#symDLA'))S.ops++;});
+function goTop(){const y=panel.getBoundingClientRect().top;if(y<0||y>innerHeight*.45)panel.scrollIntoView({block:'start',behavior:RM?'auto':'smooth'});}
+$('#mA').onclick=()=>{clearT();setMode('A');A.start();goTop();};
+$('#mB').onclick=()=>{clearT();stopTick();setMode('B');B.start();goTop();};
+
+/* ---------- fictional data ---------- */
+const MA='テスト照明A社',MB='テスト照明B社',MC='テスト電機C社';
+const P=[
+ {id:'p1',model:'TEST-D125-N40',maker:MA,kind:'ダウンライト',name:'LEDダウンライト φ125',cutout:'φ125 mm',cct:'4000 K',lumen:'880 lm',power:'7.4 W',cri:'Ra82',beam:'広角',volt:'AC100〜242 V',psu:'内蔵',dim:'不可',supply:'生産終了品',eol:1,note:'後継品：TEST-D125-N40B'},
+ {id:'p2',model:'TEST-D125-N40B',maker:MA,kind:'ダウンライト',name:'LEDダウンライト φ125',cutout:'φ125 mm',cct:'4000 K',lumen:'950 lm',power:'7.0 W',cri:'Ra83',beam:'広角',volt:'AC100〜242 V',psu:'内蔵',dim:'不可',supply:'販売中'},
+ {id:'p3',model:'TEST-D125-N40M',maker:MA,kind:'ダウンライト',name:'LEDダウンライト φ125',cutout:'φ125 mm',cct:'4000 K',lumen:'880 lm',power:'7.4 W',cri:'Ra82',beam:'中角',volt:'AC100〜242 V',psu:'内蔵',dim:'不可',supply:'販売中'},
+ {id:'p4',model:'TEST-D125-N30',maker:MA,kind:'ダウンライト',name:'LEDダウンライト φ125',cutout:'φ125 mm',cct:'3000 K',lumen:'840 lm',power:'7.4 W',cri:'Ra82',beam:'広角',volt:'AC100〜242 V',psu:'内蔵',dim:'不可',supply:'販売中'},
+ {id:'p5',model:'TEST-D100-N40',maker:MA,kind:'ダウンライト',name:'LEDダウンライト φ100',cutout:'φ100 mm',cct:'4000 K',lumen:'620 lm',power:'5.5 W',cri:'Ra82',beam:'広角',volt:'AC100〜242 V',psu:'内蔵',dim:'不可',supply:'販売中'},
+ {id:'p6',model:'TEST-D100-N30',maker:MA,kind:'ダウンライト',name:'LEDダウンライト φ100',cutout:'φ100 mm',cct:'3000 K',lumen:'600 lm',power:'5.5 W',cri:'Ra82',beam:'広角',volt:'AC100〜242 V',psu:'内蔵',dim:'不可',supply:'販売中'},
+ {id:'p7',model:'TEST-D150-N40',maker:MA,kind:'ダウンライト',name:'LEDダウンライト φ150',cutout:'φ150 mm',cct:'4000 K',lumen:'1,250 lm',power:'9.8 W',cri:'Ra82',beam:'広角',volt:'AC100〜242 V',psu:'内蔵',dim:'不可',supply:'販売中'},
+ {id:'p8',model:'TB-DL125-40W',maker:MB,kind:'ダウンライト',name:'LEDダウンライト φ125',cutout:'φ125 mm',cct:'4000 K',lumen:'870 lm',power:'7.6 W',cri:'Ra80',beam:'広角',volt:'AC100〜200 V',psu:'別置',dim:'可',supply:'販売中'},
+ {id:'p9',model:'TB-DL125-30W',maker:MB,kind:'ダウンライト',name:'LEDダウンライト φ125',cutout:'φ125 mm',cct:'3000 K',lumen:'830 lm',power:'7.6 W',cri:'Ra80',beam:'広角',volt:'AC100〜200 V',psu:'別置',dim:'可',supply:'販売中'},
+ {id:'p10',model:'TB-BR20-30',maker:MB,kind:'ブラケット',name:'LEDブラケット',cutout:'—',cct:'3000 K',lumen:'420 lm',power:'5.0 W',cri:'Ra80',beam:'—',volt:'AC100〜242 V',psu:'内蔵',dim:'不可',supply:'販売中'},
+ {id:'p11',model:'TC-SP10-40',maker:MC,kind:'スポット',name:'LEDスポットライト',cutout:'—',cct:'4000 K',lumen:'700 lm',power:'8.0 W',cri:'Ra90',beam:'狭角',volt:'AC100〜242 V',psu:'内蔵',dim:'可',supply:'販売中'},
+ {id:'p12',model:'TC-DL125-40',maker:MC,kind:'ダウンライト',name:'LEDダウンライト φ125（高演色）',cutout:'φ125 mm',cct:'4000 K',lumen:'780 lm',power:'8.2 W',cri:'Ra95',beam:'中角',volt:'AC100〜242 V',psu:'内蔵',dim:'可',supply:'受注生産'}
+];
+const SPEC=[['cutout','埋込穴'],['cct','色温度'],['lumen','器具光束'],['power','消費電力'],['cri','演色性'],['beam','配光'],['volt','電源電圧'],['psu','電源ユニット'],['dim','調光'],['supply','供給']];
+const ST={ok:'読取済',rev:'要確認',none:'未記載',unread:'読取不能',fail:'処理失敗'};
+const F=[
+ {k:'symbol',l:'記号',v:'DL-A',s:'ok'},
+ {k:'type',l:'器具の種類',v:'LEDダウンライト',s:'ok'},
+ {k:'model',l:'品番',v:'TEST-D125-N40',s:'rev',note:'末尾の1文字がかすれている（0か8）'},
+ {k:'cutout',l:'埋込穴',v:'φ125 mm',s:'ok'},
+ {k:'cct',l:'色温度',v:'4000 K',s:'ok'},
+ {k:'volt',l:'電源電圧',v:'AC100〜242 V',s:'ok'},
+ {k:'beam',l:'配光',v:'広角',s:'ok'},
+ {k:'power',l:'消費電力',v:'7.4 W',s:'ok'},
+ {k:'lumen',l:'器具光束',v:'880 lm',s:'ok'},
+ {k:'cri',l:'演色性',v:'Ra82',s:'ok'},
+ {k:'dim',l:'調光',v:'—',s:'none',note:'図面に書かれていない'},
+ {k:'psu',l:'電源ユニット',v:'—',s:'unread',note:'寸法線と重なって読めない'}
+];
+const ROWS=[['cutout','埋込穴',1],['cct','色温度',1],['volt','電源電圧',1],['beam','配光',1],['power','消費電力'],['lumen','器具光束'],['cri','演色性'],['dim','調光'],['psu','電源ユニット']];
+const DRAW={cutout:'φ125 mm',cct:'4000 K',volt:'AC100〜242 V',beam:'広角',power:'7.4 W',lumen:'880 lm',cri:'Ra82',dim:null,psu:null};
+const WHY={p1:'図面の品番（末尾を0と読んだ場合）と一致',p2:'上の品番の後継品として登録あり',p8:'仕様（埋込穴・色温度・配光）で検索'};
+const C=['p1','p2','p8'].map(id=>{const p=P.find(x=>x.id===id);return {id,model:p.model,maker:p.maker,why:WHY[id],supply:p.supply,eol:p.eol,v:p};});
+function judge(c,k){const d=DRAW[k];if(d==null)return 'unk';return d===c.v[k]?'same':'diff';}
+function reqDiff(c){return ROWS.some(([k,,r])=>r&&judge(c,k)==='diff');}
+
+/* ---------- SVG drawings ---------- */
+function planSVG(pulse){
+ const dl=[];for(const y of [78,148])for(const x of [70,150,230,305])dl.push([x,y]);
+ const db=[[395,90],[485,90],[395,160],[485,160]];
+ const sym=(x,y,hl)=>`<g transform="translate(${x} ${y})">${hl&&pulse?'<circle class="pulse" r="15" fill="none" stroke="#3d6fd6" stroke-width="2"/>':''}<circle class="hit" r="9" fill="${hl?'#fff7d6':'#fff'}" stroke="#2b3644" stroke-width="1.4"/><path d="M-6.4-6.4L6.4 6.4M6.4-6.4L-6.4 6.4" stroke="#2b3644" stroke-width="1"/></g>`;
+ let g=`<svg class="plan" viewBox="0 0 560 330" role="img" aria-label="テスト物件Aの照明配置図。執務室にDL-Aが8か所、会議室にDL-Bが4か所とSP-1が3か所、廊下にBR-1が2か所ある">`;
+ g+=`<rect x="20" y="18" width="520" height="242" fill="#fff" stroke="#2b3644" stroke-width="3"/>`;
+ g+=`<path d="M345 18V200M20 200H520M520 200V260" stroke="#2b3644" stroke-width="2" fill="none"/><path d="M300 200h-34" stroke="#fff" stroke-width="4"/><path d="M300 200a34 34 0 0 1-34 -34" fill="none" stroke="#8a94a6" stroke-width="1"/><path d="M420 200h-30" stroke="#fff" stroke-width="4"/>`;
+ g+=`<text x="34" y="40" font-size="12" fill="#4a5668">執務室</text><text x="358" y="40" font-size="12" fill="#4a5668">会議室</text><text x="34" y="236" font-size="12" fill="#4a5668">廊下</text>`;
+ g+=`<g class="sym" id="symDLA" ${pulse?'tabindex="0" role="button" aria-label="DL-A（8か所）の凡例を開く"':''}>`;
+ dl.forEach(([x,y])=>{g+=sym(x,y,1);});
+ g+=`<rect x="20" y="40" width="325" height="140" fill="transparent"/><text x="160" y="192" font-size="12" font-weight="600" fill="#7a5b00">DL-A ×8</text></g>`;
+ db.forEach(([x,y])=>{g+=sym(x,y,0);});
+ g+=`<text x="470" y="190" font-size="11" fill="#4a5668">DL-B ×4</text>`;
+ for(const x of [380,440,500])g+=`<path d="M${x} 52l-7 12h14z" fill="#fff" stroke="#2b3644" stroke-width="1.3"/>`;
+ g+=`<text x="472" y="76" font-size="11" fill="#4a5668">SP-1</text>`;
+ for(const x of [150,430])g+=`<path d="M${x-9} 260a9 9 0 0 1 18 0z" fill="#fff" stroke="#2b3644" stroke-width="1.3"/>`;
+ g+=`<text x="164" y="252" font-size="11" fill="#4a5668">BR-1</text>`;
+ g+=`<rect x="300" y="270" width="240" height="50" fill="#fff" stroke="#2b3644"/><path d="M300 288H540M410 270v50" stroke="#2b3644" stroke-width=".8"/><text x="306" y="283" font-size="9.5" fill="#2b3644">物件</text><text x="416" y="283" font-size="9.5" fill="#2b3644">テスト物件A 3F</text><text x="306" y="308" font-size="9.5" fill="#2b3644">図面</text><text x="416" y="308" font-size="9.5" fill="#2b3644">照明配置図 E-01</text>`;
+ g+=`<text x="20" y="300" font-size="10" fill="#8a94a6">N ↑</text></svg>`;return g;
+}
+function legendSVG(id){
+ return `<svg viewBox="0 0 360 278" role="img" aria-label="凡例 DL-A の切り抜き。LEDダウンライト。品番はTEST-D125-N4のあとの1文字がかすれている。AC100〜242V、7.4W、880lm、4000K、Ra82、埋込穴φ125、配光は広角。電源ユニットの欄は寸法線と重なって読めない。調光の記載はない">
+<defs><filter id="bl${id}"><feGaussianBlur stdDeviation="1.6"/></filter><filter id="bs${id}"><feGaussianBlur stdDeviation=".75"/></filter></defs>
+<rect x="6" y="6" width="348" height="266" fill="#fff" stroke="#2b3644" stroke-width="1.5"/>
+<path d="M6 34H354M70 6v28" stroke="#2b3644"/>
+<text x="20" y="25" font-size="13" font-weight="600" fill="#2b3644">DL-A</text><text x="82" y="25" font-size="12" fill="#2b3644">LEDダウンライト　φ125</text>
+<g fill="none" stroke="#2b3644" stroke-width="1.3"><ellipse cx="110" cy="108" rx="62" ry="15"/><ellipse cx="110" cy="104" rx="44" ry="9"/><path d="M78 100V66h64v34"/><path d="M84 66l6-14h40l6 14"/><rect x="160" y="58" width="58" height="22" rx="2"/><path d="M142 74h18"/></g>
+<g font-family="IBM Plex Mono,monospace" font-size="11.5" fill="#2b3644">
+<text x="20" y="152">品番</text><text x="58" y="152" textLength="96" lengthAdjust="spacingAndGlyphs">TEST-D125-N4</text><g filter="url(#bs${id})"><text x="154" y="152" textLength="8" lengthAdjust="spacingAndGlyphs" opacity=".55">0</text><text x="154" y="152" textLength="8" lengthAdjust="spacingAndGlyphs" opacity=".45">8</text></g><path d="M152 144l11 6" stroke="#fff" stroke-width="2" opacity=".8"/>
+<text x="20" y="174">AC100〜242V  7.4W  880lm</text>
+<text x="20" y="196">4000K  Ra82  埋込穴φ125</text>
+<text x="20" y="218">配光  広角</text>
+<text x="20" y="242">電源ユニット</text><text x="122" y="242" filter="url(#bl${id})">内蔵型</text></g>
+<path d="M100 236H300M100 230v12M300 230v12" stroke="#2b3644" stroke-width="1.2"/><text x="186" y="232" font-size="10" fill="#2b3644">1,250</text>
+<text x="20" y="262" font-size="9.5" fill="#8a94a6">テスト物件A 3F / 照明配置図 E-01 凡例（架空の図面）</text>
+</svg>`;}
+function zoomSVG(){return `<svg viewBox="0 0 360 90" role="img" aria-label="品番部分の拡大。末尾の1文字が0にも8にも見える"><defs><filter id="blz"><feGaussianBlur stdDeviation="1.5"/></filter></defs><rect x="1" y="1" width="358" height="88" fill="#fff" stroke="#c9d1dc"/><text x="14" y="58" font-family="IBM Plex Mono,monospace" font-size="28" fill="#2b3644" textLength="228" lengthAdjust="spacingAndGlyphs">TEST-D125-N4</text><g filter="url(#blz)" font-family="IBM Plex Mono,monospace" font-size="28" fill="#2b3644"><text x="242" y="58" textLength="19" lengthAdjust="spacingAndGlyphs" opacity=".55">0</text><text x="242" y="58" textLength="19" lengthAdjust="spacingAndGlyphs" opacity=".45">8</text></g><path d="M238 36l28 17" stroke="#fff" stroke-width="5" opacity=".8"/><text x="310" y="80" font-size="11" fill="#8a94a6">拡大</text></svg>`;}
+function candSVG(c){
+ const sep=c.id==='p8',thin=c.id==='p2';
+ return `<svg viewBox="0 0 260 150" role="img" aria-label="${esc(c.model)} の姿図（架空の図）"><rect x="1" y="1" width="258" height="148" fill="#fff" stroke="#c9d1dc"/>
+<g fill="none" stroke="#2b3644" stroke-width="1.3"><ellipse cx="95" cy="98" rx="${thin?52:58}" ry="13"/><ellipse cx="95" cy="95" rx="40" ry="8"/><path d="M66 92V${thin?60:56}h58v36"/>${sep?'<path d="M124 70c30 0 40 10 60 10"/><rect x="184" y="68" width="50" height="24" rx="2"/>':'<rect x="128" y="54" width="44" height="18" rx="2"/><path d="M124 64h4"/>'}</g>
+<text x="12" y="20" font-size="11" fill="#4a5668">${esc(c.maker)}</text><text x="12" y="138" font-family="IBM Plex Mono,monospace" font-size="11" fill="#2b3644">${esc(c.model)}</text></svg>`;}
+
+/* ---------- generated catalogue (fictional, deterministic) ---------- */
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+const DB=(function(){
+ const R=rng(20261209),pick=a=>a[Math.floor(R()*a.length)];
+ const out=P.map(p=>Object.assign({},p)),used=new Set(out.map(p=>p.model));
+ const KINDS=[['D','ダウンライト',.55],['B','ブラケット',.12],['S','スポット',.13],['L','ベースライト',.12],['P','ペンダント',.08]];
+ const CCT=[2700,3000,3500,4000,4000,5000,6500],CL={2700:'L',3000:'L',3500:'W',4000:'N',5000:'D',6500:'D'};
+ const SIZES=[75,100,100,125,125,125,150,150,175,200],BASE={75:350,100:600,125:850,150:1200,175:1600,200:2100};
+ const SUF=['','','A','B','C','H','K','M','R','S','W','2','B2','MH','RS','N','T'];
+ const BSUF=['W','M','N','S','WH','MW','NS','WS'];
+ const MK=[['TEST-',MA,1500],['TB-',MB,900],['TC-',MC,600]];
+ for(const [pre,mk,count] of MK){
+  let n=out.filter(p=>p.maker===mk).length,guard=0;
+  while(n<count&&guard++<100000){
+   let r=R(),k=KINDS[0];for(const kk of KINDS){if(r<kk[2]){k=kk;break;}r-=kk[2];}
+   const cct=pick(CCT),c2=String(cct/100|0),isD=k[0]==='D',size=pick(SIZES);
+   let model;
+   if(isD){model=pre==='TB-'?`TB-DL${size}-${c2}${pick(BSUF)}`:pre==='TC-'?`TC-DL${size}-${c2}${pick(SUF)}`:`TEST-D${size}-${CL[cct]}${c2}${pick(SUF)}`;}
+   else{const w=pick([10,15,20,25,30,40]);model=pre==='TEST-'?`TEST-${k[0]}${w}-${CL[cct]}${c2}${pick(SUF)}`:`${pre}${k[0]}${k[0]}${w}-${c2}${pick(pre==='TB-'?BSUF:SUF)}`;}
+   if(used.has(model))continue;used.add(model);
+   const lumen=Math.round((isD?BASE[size]:300+R()*3700)*(0.85+R()*.3)/10)*10;
+   let beam=isD?pick(['広角','広角','中角','狭角']):k[0]==='S'?pick(['狭角','中角']):'拡散';
+   if(isD&&size===125&&cct===4000&&beam==='広角')beam=pick(['中角','狭角']);
+   const v=R(),s=R();
+   out.push({id:'g'+out.length,model,maker:mk,kind:k[1],cutout:isD?`φ${size} mm`:'—',cct:cct+' K',lumen:lumen.toLocaleString('en')+' lm',
+    power:(Math.round(lumen/(105+R()*30)*10)/10).toFixed(1)+' W',cri:pick(['Ra80','Ra82','Ra83','Ra85','Ra90','Ra95']),beam,
+    volt:v<.7?'AC100〜242 V':v<.9?'AC100〜200 V':'AC200〜242 V',psu:pick(['内蔵','内蔵','別置']),dim:pick(['不可','不可','可']),
+    supply:s<.82?'販売中':s<.94?'生産終了品':'受注生産',eol:s>=.82&&s<.94?1:0});
+   n++;
+  }
+ }
+ // catalogue order: grouped by maker, shuffled inside each maker
+ const groups=[MA,MB,MC].map(m=>out.filter(p=>p.maker===m));
+ groups.forEach(g=>{for(let i=g.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[g[i],g[j]]=[g[j],g[i]];}});
+ const all=[].concat(...groups);all.forEach((p,i)=>p.no=i+1);return all;
+})();
+const byModel=new Map(DB.map(p=>[p.model,p]));
+const nf=n=>n.toLocaleString('en');
+
+/* =========================================================
+   Mode A: look it up by hand (image drawing + long list)
+   ========================================================= */
+let SA=null,doneA=null;
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+function aSec(){return SA&&SA.t0?Math.round(((SA.t1||Date.now())-SA.t0)/1000):0;}
+const PAGE=1000,NPAGE=Math.ceil(DB.length/PAGE);
+function pageRows(pg){return DB.slice(pg*PAGE,(pg+1)*PAGE).map(p=>`<tr data-m="${esc(p.model)}"><td>${p.no}</td><td class="mono">${esc(p.model)}</td><td>${p.maker}</td><td>${p.kind}</td><td>${p.cutout}</td><td>${p.cct}</td><td>${p.lumen}</td><td>${p.power}</td><td>${p.beam}</td><td>${p.cri}</td><td>${p.volt}</td><td>${p.supply}</td><td>${p.note?esc(p.note):''}</td></tr>`).join('');}
+function toBitmap(svg,canvas,w,h){
+ const img=new Image();img.onload=()=>{const sc=2;canvas.width=w*sc;canvas.height=h*sc;const g=canvas.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,canvas.width,canvas.height);g.drawImage(img,0,0,canvas.width,canvas.height);};
+ img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" ').replace(/ role="img" aria-label="[^"]*"/,''));
+}
+function aJudge(raw){
+ const m=raw.toUpperCase().replace(/[\s　]/g,'').replace(/[‐－ー―]/g,'-');
+ if(!m)return ['empty','品番を入力するか、一覧の行を押して選んでください。'];
+ const p=byModel.get(m);
+ if(!p)return ['bad',`「${esc(m)}」は製品一覧にありません。品番を確かめてください。`];
+ const why=[];
+ if(p.kind!=='ダウンライト')why.push(`器具の種類（${p.kind}）`);
+ if(p.cutout!==DRAW.cutout)why.push(`埋込穴（${p.cutout}）`);
+ if(p.cct!==DRAW.cct)why.push(`色温度（${p.cct}）`);
+ if(p.volt!==DRAW.volt)why.push(`電源電圧（${p.volt}）`);
+ if(p.beam!==DRAW.beam)why.push(`配光（${p.beam}）`);
+ if(p.supply!=='販売中')why.push(`供給（${p.supply}）`);
+ if(!why.length)return ['good',p];
+ const tail=p.id==='p1'?'品番は図面と同じですが、手配できません。備考欄も見てみてください。':'';
+ return ['bad',`不正解です。<b>${esc(p.model)}</b>（No.${p.no}）は、図面と ${why.join('・')} が合いません。${tail}`];
+}
+const A={
+ start(){stopTick();SA={t0:0,t1:0,page:0,pages:1,tries:0,taps:0,tab:'draw',ans:'',msg:'',give:false};this.intro();},
+ intro(){panel.innerHTML=`<h2>A　手で調べてみる</h2>
+<p>あなたは照明器具の見積りを担当しています。図面の凡例にある器具 <b>DL-A</b> に合う製品を、製品一覧（架空・${nf(DB.length)}件）から探して、品番で答えてください。</p>
+<div class="task">品番だけでなく、<b>器具の種類・埋込穴・色温度・電源電圧・配光</b>が図面と合い、<b>販売中</b>の製品が正解です。品番の似た製品がたくさんあります。</div>
+<ul class="cap" style="margin:8px 0 0;padding-left:1.2em;line-height:1.9"><li>図面は画像です。文字を選んだりコピーしたりはできません。目で読んでください。</li><li>一覧は ${PAGE.toLocaleString('en')}件ずつ ${NPAGE}ページです。検索欄はありませんが、ブラウザのページ内検索（Ctrl+F、スマホはメニューの「ページ内検索」）は使えます。</li><li>一覧の行を押すと、その品番が回答欄に入ります。</li><li>かかった時間と操作の回数を記録します（このページの中だけで、どこにも送信しません）。</li></ul>
+<div class="btns"><button type="button" class="b main" id="aGo">始める</button></div>`;
+  $('#aGo').onclick=()=>{SA.t0=Date.now();this.r();ticker=setInterval(()=>{const c=$('#aClock');if(c)c.textContent=fmt(aSec());},1000);};},
+ r(){
+  panel.innerHTML=`<h2>A　手で調べてみる</h2>
+<div class="awrap2" data-tab="${SA.tab}">
+<div class="apane-draw"><div class="sticky-draw"><div class="fig"><canvas id="cvLeg" class="bm"></canvas><p class="cap">凡例 DL-A（図面の一部・画像）</p></div><div class="fig" style="margin-top:8px"><canvas id="cvPlan" class="bm"></canvas><p class="cap">テスト物件A 照明配置図（画像）</p></div></div></div>
+<div class="apane-db"><div class="db"><div class="db-top"><p class="ttl">製品一覧（架空・${nf(DB.length)}件）　No.${nf(SA.page*PAGE+1)}〜${nf(Math.min(DB.length,(SA.page+1)*PAGE))} を表示中</p>
+<div class="kinds">${Array.from({length:NPAGE},(_,i)=>`<button type="button" data-pg="${i}" aria-pressed="${SA.page===i}">No.${nf(i*PAGE+1)}〜${nf(Math.min(DB.length,(i+1)*PAGE))}</button>`).join('')}</div></div>
+<div class="tbl-scroll"><table class="cat"><thead><tr><th>No.</th><th>品番</th><th>メーカー</th><th>種類</th><th>埋込穴</th><th>色温度</th><th>器具光束</th><th>消費電力</th><th>配光</th><th>演色性</th><th>電源電圧</th><th>供給</th><th>備考</th></tr></thead><tbody id="catBody">${pageRows(SA.page)}</tbody></table></div>
+<div class="kinds" style="padding:8px 10px">${Array.from({length:NPAGE},(_,i)=>`<button type="button" data-pg="${i}" aria-pressed="${SA.page===i}">No.${nf(i*PAGE+1)}〜</button>`).join('')}</div></div></div></div>
+<div class="abar"><div class="atabs" role="tablist"><button type="button" role="tab" data-t="draw" aria-selected="${SA.tab==='draw'}">図面を見る</button><button type="button" role="tab" data-t="db" aria-selected="${SA.tab==='db'}">製品一覧を見る</button></div>
+<div class="abar-row"><input id="aAns" type="text" placeholder="見つけた品番" value="${esc(SA.ans)}" aria-label="見つけた品番" autocomplete="off" autocapitalize="characters" spellcheck="false"><button type="button" class="b main" id="aSubmit">回答する</button></div>
+<div class="abar-row2"><span class="clock">経過 <b id="aClock">${fmt(aSec())}</b></span><span id="aMsg" class="amsg${SA.msg?' ng':''}">${SA.msg}</span><button type="button" class="linkish" id="aGive">わからないので、答えを見る</button></div></div>`;
+  toBitmap(legendSVG('a'),$('#cvLeg'),360,278);toBitmap(planSVG(false),$('#cvPlan'),560,330);
+  panel.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{if(SA.tab!==b.dataset.t){SA.tab=b.dataset.t;SA.taps++;$('.awrap2').dataset.tab=SA.tab;panel.querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-selected',x.dataset.t===SA.tab));if(SA.tab==='draw'){const y=panel.getBoundingClientRect().top+scrollY-70;scrollTo(0,y);}}});
+  panel.querySelectorAll('[data-pg]').forEach(b=>b.onclick=()=>{const pg=+b.dataset.pg;if(pg!==SA.page){SA.page=pg;SA.pages++;SA.taps++;SA.ans=$('#aAns').value;this.r();const t=$('.db');if(t)t.scrollIntoView({block:'start'});}});
+  $('#catBody').onclick=e=>{const tr=e.target.closest('tr[data-m]');if(!tr)return;const o=panel.querySelector('tr.picked');if(o)o.classList.remove('picked');tr.classList.add('picked');$('#aAns').value=tr.dataset.m;SA.ans=tr.dataset.m;SA.taps++;};
+  const submit=()=>{SA.ans=$('#aAns').value;const [k,v]=aJudge(SA.ans);SA.taps++;if(k==='empty'){$('#aMsg').innerHTML=v;return;}SA.tries++;
+   if(k==='good'){SA.t1=Date.now();stopTick();this.result(v);goTop();return;}SA.msg=v;$('#aMsg').innerHTML=v+`（${SA.tries}回目）`;$('#aMsg').className='amsg ng';};
+  $('#aSubmit').onclick=submit;$('#aAns').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();submit();}};
+  $('#aGive').onclick=()=>{SA.t1=Date.now();SA.give=true;stopTick();this.result(byModel.get('TEST-D125-N40B'));goTop();};
+ },
+ result(p){
+  doneA={sec:aSec(),tries:SA.tries,pages:SA.pages,taps:SA.taps,model:p.model,ok:!SA.give};
+  panel.innerHTML=`<h2>A　手で調べてみる：結果</h2>
+<div class="verdict ${SA.give?'mid':'good'}">${SA.give?'答えは':'正解です。'}<b style="font-family:'IBM Plex Mono',monospace">${esc(p.model)}</b>（${esc(p.maker)}、一覧の No.${p.no}）${SA.give?'でした。':''}器具の種類・埋込穴・色温度・電源電圧・配光が図面と同じで、販売中の製品です。光束や消費電力の小さな差は、人が許容できるかを判断します。</div>
+<p class="cap" style="margin-top:8px">品番が図面と同じ TEST-D125-N40 は生産終了品、よく似た TEST-D125-N40M は配光が中角、他社の TB-DL125-40W は電源電圧がAC200Vまでで、どれも条件に合いません。</p>
+<table class="cmp" style="margin-top:12px"><tbody>
+<tr><th>かかった時間</th><td>${fmt(doneA.sec)}</td></tr>
+<tr><th>回答した回数</th><td>${doneA.tries}回${SA.give?'（途中で答えを表示）':''}</td></tr>
+<tr><th>見た一覧のページ</th><td>${doneA.pages}ページ（1ページ${nf(PAGE)}件）</td></tr>
+<tr><th>操作の回数</th><td>${doneA.taps}回（ページ内検索は数えていません）</td></tr>
+</tbody></table>
+<p>これは器具1種類ぶんです。実際の図面には器具が何種類もあり、そのたびに図面を目で読み、${nf(DB.length)}件の中から品番の似た製品を一つずつ見比べることになります。図面の<b>品番の末尾がかすれていたこと</b>にも気づけたでしょうか。</p>
+<div class="btns"><button type="button" class="b main" id="toB">B　同じ図面をツールで調べる</button><button type="button" class="b" id="aRe">Aをやり直す</button></div>`;
+  $('#toB').onclick=()=>{setMode('B');B.start();goTop();};$('#aRe').onclick=()=>{this.start();};
+ }
+};
+
+/* =========================================================
+   Mode B: the tool (AI reads → system searches → human confirms)
+   ========================================================= */
+let S;
+function resetB(){S={t0:Date.now(),t1:0,ops:0,step:0,max:0,opened:false,read:0,reading:false,val:0,fixed:false,searched:false,searching:false,view:'p1',sel:null,chk1:false,chk2:false,qty:8,conf:null,exp:{a:true,b:true},csv:false};}
+const STEPS=[{t:'図面を読む',who:'AI'},{t:'データを検証',who:'システム'},{t:'候補を探す',who:'システム'},{t:'比べて確定',who:'人'},{t:'出力する',who:'人'}];
+function canNext(){return [S.read>=F.length,S.fixed,S.searched,!!S.conf,true][S.step];}
+function setB(html){
+ panel.innerHTML=`<h2>B　ツールで調べる</h2><ol class="steps" id="steps" aria-label="手順">${STEPS.map((s,i)=>`<li><button type="button" data-s="${i}" class="${i===S.step?'on':i<S.max?'done':''}" ${i>S.max?'disabled':''} aria-current="${i===S.step?'step':'false'}"><b>${i+1}. ${s.who}</b><span>${s.t}</span></button></li>`).join('')}</ol>`+html+navRow();
+ panel.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>go(+b.dataset.s));
+ const p=$('#prev'),n=$('#next');if(p)p.onclick=()=>go(S.step-1);if(n)n.onclick=()=>{S.max=Math.max(S.max,S.step+1);go(S.step+1);};
+}
+function go(i){clearT();S.step=i;render();goTop();}
+function navRow(){const n=canNext(),last=S.step===STEPS.length-1;
+ return `<div class="nav-row"><button type="button" class="b" id="prev" ${S.step===0?'disabled':''}>← 前へ</button>${last?'':`<button type="button" class="b main" id="next" ${n?'':'disabled'}>次へ：${STEPS[S.step+1].t} →</button>`}<span class="prog">${S.step+1} / ${STEPS.length}</span></div>`;}
+function render(){[s1,s2,s3,s4,s5][S.step]();}
+const B={start(){clearT();resetB();render();}};
+
+/* 1. AI reads */
+function ftable(){return `<table class="ftable"><thead><tr><th>項目</th><th>読み取った値</th><th>状態</th></tr></thead><tbody>${F.map((f,i)=>`<tr class="${i<S.read?'':'pending'}${i===S.read-1&&S.reading?' in':''}"><td>${f.l}</td><td class="v">${i<S.read?esc(f.v):'…'}${i<S.read&&f.note?`<span class="note">${f.note}</span>`:''}</td><td>${i<S.read?`<span class="st ${f.s}">${ST[f.s]}</span>`:''}</td></tr>`).join('')}</tbody></table>`;}
+function s1(){
+ setB(`<span class="own me">私の担当（チームのStep 3）</span>
+<h3 style="font-size:1.125rem;margin-top:4px"><span class="who ai">AI</span>図面から、器具の仕様を読み取る</h3>
+<p>${doneA?'Aと同じ図面です。':''}${S.opened?'凡例の切り抜きを、<b>AIで読み取って</b>ください。':'<b>図面の DL-A（黄色の8か所）を押して</b>、凡例の切り抜きを開いてください。'}</p>
+<div class="cols"><div class="fig">${planSVG(!S.opened)}<p class="cap">テスト物件A 照明配置図（架空）</p>${S.opened?'':'<div class="btns" style="margin-top:6px"><button type="button" class="b" id="openLeg">DL-A の凡例を開く</button></div>'}</div>
+<div>${S.opened?`<div class="fig">${legendSVG('b1')}<p class="cap">凡例の切り抜き。この画像がAIへの入力になります。</p></div>
+<div class="btns"><button type="button" class="b main" id="read" ${S.read||S.reading?'disabled':''}>${S.read>=F.length?'読み取り済み':S.reading?'読み取り中…':'AIで読み取る'}</button></div>`:'<p class="cap" style="margin-top:0">凡例の切り抜きが、ここに表示されます。</p>'}</div></div>
+${S.read?`<h3>読み取り結果</h3>${ftable()}`:''}
+${S.read>=F.length?`<div class="callout">分からない値を、推測で埋めません。かすれた品番は<span class="st rev">要確認</span>、書かれていない調光は<span class="st none">未記載</span>、線と重なった電源ユニットは<span class="st unread">読取不能</span>として残します。AIが答えを返せなかったときの<span class="st fail">処理失敗</span>も、読めなかった場合とは分けて記録します。</div>`:''}`);
+ const open=()=>{S.opened=true;s1();};
+ const sym=$('#symDLA');if(sym&&!S.opened){sym.onclick=open;sym.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}};}
+ const ob=$('#openLeg');if(ob)ob.onclick=open;
+ const rb=$('#read');if(rb&&!rb.disabled)rb.onclick=()=>{S.reading=true;S.read=0;s1();
+  F.forEach((f,i)=>later(()=>{S.read=i+1;if(i===F.length-1)S.reading=false;s1();},250+i*240));};
+}
+
+/* 2. validate JSON */
+const STEN={ok:'read',rev:'needs_review',none:'not_stated',unread:'unreadable',fail:'failed'};
+const JV={symbol:'"DL-A"',type:'"LEDダウンライト"',model:'"TEST-D125-N40"',cutout:'125',cct:'4000',volt:'"AC100-242V"',beam:'"wide"',power:'"7.4W"',lumen:'880',cri:'82',dim:'null',psu:'null'};
+const JK={symbol:'symbol',type:'fixture_type',model:'model_no',cutout:'cutout_mm',cct:'cct_k',volt:'voltage',beam:'beam',power:'power_w',lumen:'lumen_lm',cri:'cri_ra',dim:'dimming',psu:'power_unit'};
+function jsonView(){const L=['{','  "source": {"drawing": "E-01", "page": 1, "crop": "DL-A.png"},','  "items": {'];
+ F.forEach((f,i)=>{let v=JV[f.k];let cls='';if(f.k==='power'){if(S.fixed){v='7.4';cls='new';}else if(S.val)cls='bad';}
+  if(f.s!=='ok'&&S.val)cls='wv';
+  L.push(`<div class="${cls}">    "${JK[f.k]}": {"value": ${esc(v)}, "status": "${STEN[f.s]}"}${i<F.length-1?',':''}</div>`);});
+ L.push('  }','}');return '<pre class="code" aria-label="後工程へ渡すJSON">'+L.map(l=>l.startsWith('<div')?l:`<div>${esc(l)}</div>`).join('')+'</pre>';}
+function s2(){
+ const r1=S.val?`<div class="result">
+<div class="res ok"><span class="mk">✓</span><span>必要な項目が、すべてそろっている（${F.length}項目）</span></div>
+<div class="res ok"><span class="mk">✓</span><span>status が、決めた5種類（読取済・要確認・未記載・読取不能・処理失敗）のどれか</span></div>
+${S.fixed?'<div class="res ok"><span class="mk">✓</span><span>数値の項目が、すべて単位なしの数値になっている</span></div>':'<div class="res ng"><span class="mk">✗</span><span><code>power_w</code> が数値ではない（<code>"7.4W"</code>）。このままでは照合の工程が値を比べられない</span></div>'}
+<div class="res info"><span class="mk">!</span><span>要確認・未記載・読取不能の3項目は、確定した値として渡さず、状態をつけたまま人の確認へ引き継ぐ</span></div></div>`:'';
+ setB(`<span class="own me">私の担当（チームのStep 3）</span>
+<h3 style="font-size:1.125rem;margin-top:4px"><span class="who sys">システム</span>後工程へ渡すデータを検証する</h3>
+<p>読み取った結果は、次の製品照合の工程が受け取れる形のJSONにそろえて渡します。項目がそろっているか、値の形式が正しいかを、渡す前に検証します。</p>
+${jsonView()}
+<div class="btns">${S.val===0?'<button type="button" class="b main" id="val">検証する</button>':S.fixed?'':'<button type="button" class="b main" id="fix">数値に直して、もう一度検証する</button>'}</div>
+${r1}
+${S.fixed?`<p style="margin-top:14px">照合の工程へ渡せる形になりました。</p><div class="callout">ただし、形式が正しいことは、読み取りが正しいことの証拠ではありません。形式の検証とは別に、原図の切り抜きを一緒に渡し、あとで人が原図と見比べられるようにしています。</div>`:''}`);
+ const v=$('#val');if(v)v.onclick=()=>{S.val=1;s2();};
+ const fx=$('#fix');if(fx)fx.onclick=()=>{S.fixed=true;S.val=2;s2();};
+}
+
+/* 3. search */
+const LOG=[
+ '品番で検索：TEST-D125-N40　→ 1件（<span class="ng">生産終了品</span>）',
+ '品番で検索：TEST-D125-N48（末尾を8と読んだ場合）→ 0件',
+ '後継品の登録を確認：TEST-D125-N40 → TEST-D125-N40B',
+ `仕様で検索：ダウンライト・埋込穴φ125・4000K・広角 → ${DB.filter(p=>p.kind==='ダウンライト'&&p.cutout===DRAW.cutout&&p.cct===DRAW.cct&&p.beam===DRAW.beam).length}件（うち他社品1件：TB-DL125-40W）`,
+ `候補：3件（データベース${nf(DB.length)}件から。<span class="ok">まだ、どれも採用していません</span>）`
+];
+function candCards(interactive){return `<div class="cands">${C.map(c=>`<${interactive?'button type="button"':'div'} class="cand${interactive?'':' static'}" data-c="${c.id}" ${interactive?`aria-pressed="${S.view===c.id}"`:''}>${S.sel===c.id?'<span class="picked">選択中</span>':''}<b>${esc(c.model)}</b><span class="mk2">${esc(c.maker)}</span>${esc(c.why)}<br><span class="tagx${c.eol?' eol':''}">${c.supply}</span></${interactive?'button':'div'}>`).join('')}</div>`;}
+function s3(){
+ setB(`<span class="own">チームの別工程</span>
+<h3 style="font-size:1.125rem;margin-top:4px"><span class="who sys">システム</span>製品データベースから、候補を探す</h3>
+<p>読み取った品番と仕様をもとに、${doneA?'Aであなたが目で探したのと同じ':''}製品データベースを調べて候補を並べます。品番が要確認なので、読み方が二通りある場合や、後継品・他社品も探します。</p>
+<div class="btns">${S.searched||S.searching?'':'<button type="button" class="b main" id="srch">候補を探す</button>'}</div>
+${S.searching||S.searched?`<div class="log" id="slog">${LOG.map(l=>`<div class="${S.searched?'in':''}">${l}</div>`).join('')}</div>`:''}
+${S.searched?`${candCards(false)}<div class="callout">システムは候補を並べるだけで、採用は決めません。図面の品番と同じ製品が生産終了していたり、品番が似ていても必要な条件を満たさなかったりするためです。</div>`:''}`);
+ const b=$('#srch');if(b)b.onclick=()=>{S.searching=true;s3();const ds=panel.querySelectorAll('#slog div');
+  ds.forEach((d,i)=>later(()=>d.classList.add('in'),150+i*450));later(()=>{S.searching=false;S.searched=true;s3();},150+ds.length*450+300);};
+}
+
+/* 4. compare & confirm */
+function specTable(c){let n={same:0,diff:0,unk:0};const rows=ROWS.map(([k,l,r])=>{const j=judge(c,k);n[j]++;
+ const f=F.find(x=>x.k===k);
+ return `<tr class="${j}"><td>${l}${r?'<span class="req">必須条件</span>':''}</td><td>${DRAW[k]==null?`<span class="st ${f.s}">${ST[f.s]}</span>`:esc(DRAW[k])}</td><td>${esc(c.v[k])}</td><td class="j">${{same:'一致',diff:'差異',unk:'不明'}[j]}</td></tr>`;}).join('');
+ return `<div class="counts"><span class="d">差異 ${n.diff}</span><span class="m">一致 ${n.same}</span><span class="u">不明 ${n.unk}</span></div>
+<table class="ftable spec"><thead><tr><th>項目</th><th>図面</th><th>候補</th><th>照合</th></tr></thead><tbody>${rows}<tr><td>供給</td><td>—</td><td>${c.supply}</td><td class="j">${c.eol?'<span style="color:#a4452c">要注意</span>':'—'}</td></tr></tbody></table>`;}
+function s4(){
+ const c=C.find(x=>x.id===S.view),sel=C.find(x=>x.id===S.sel),conf=C.find(x=>x.id===S.conf);
+ const blocked=sel&&reqDiff(sel);
+ const ok=()=>sel&&!blocked&&S.chk1&&S.chk2&&S.qty>0;
+ const ready=ok()&&!conf;
+ const state=conf?`<span class="st ok">確認済み</span>　<b>${esc(conf.model)}</b> × ${S.qty}`:sel?`<span class="st rev">下書き</span>　<b>${esc(sel.model)}</b>（まだ確定していません）`:'<span class="st none">未選択</span>　候補を見ただけでは、選んだことになりません';
+ setB(`<span class="own">個人で追加試作</span>
+<h3 style="font-size:1.125rem;margin-top:4px"><span class="who hum">人</span>候補を比べて、手で確定する</h3>
+<p>候補を押すと、原図・候補の姿図・仕様の比較が切り替わります。${doneA?'Aでは一覧と図面を自分で見比べた項目が、ここでは最初から並んでいます。':''}比べたうえで1つを選び、必要な確認を済ませると確定できます。</p>
+${candCards(true)}
+<div class="cmp-wrap"><div><div class="cmp-figs"><div class="fig">${legendSVG('b4')}<p class="cap">原図（凡例）</p></div><div class="fig">${candSVG(c)}<p class="cap">候補の姿図</p></div></div>
+<details class="zoom"><summary class="cap" style="cursor:pointer">品番の部分を拡大する（要確認）</summary><div class="fig" style="margin-top:6px">${zoomSVG()}</div><p class="cap">末尾は0にも8にも見えます。8で読んだ品番はデータベースにありませんでした。</p></details></div>
+<div><h3 style="margin-top:0">仕様の比較：${esc(c.model)}</h3>${specTable(c)}
+${conf?'':`<div class="btns" style="margin-top:8px"><button type="button" class="b" id="pick" ${S.sel===c.id?'disabled':''}>${S.sel===c.id?'この候補を選択中':'この候補を選ぶ（下書き）'}</button></div>`}</div></div>
+<div class="confirm"><p class="state">状態：${state}</p>
+<div class="flow3"><span class="${!sel&&!conf?'on':''}">未選択</span><i>→</i><span class="${sel&&!conf?'on':''}">下書き</span><i>→</i><span class="${conf?'on':''}">確認済み</span></div>
+${sel&&!conf&&sel.eol?'<p class="warn">生産終了品です。品番は図面と一致しますが、手配できるかを別に確かめる必要があります。</p>':''}
+${blocked&&!conf?'<p class="warn stop">必須条件（電源電圧）に差異があるため、確定できません。図面はAC242Vまでの対応を求めています。</p>':''}
+${conf?'':`<div class="qty"><label for="qty" style="margin:0">数量</label><input id="qty" type="number" min="1" max="99" value="${S.qty}" inputmode="numeric"><span class="cap">図面の記号を数えた参考値は8</span></div>
+<label><input type="checkbox" id="chk1" ${S.chk1?'checked':''} ${sel?'':'disabled'}>品番の要確認と、必須条件（埋込穴・色温度・電源電圧・配光）を原図で確かめた</label>
+<label><input type="checkbox" id="chk2" ${S.chk2?'checked':''} ${sel?'':'disabled'}>数量を確かめた</label>
+<div class="btns"><button type="button" class="b main" id="conf" ${ready?'':'disabled'}>品番・数量を確定</button>${sel?'<button type="button" class="b" id="unpick">選択をやめる</button>':''}</div>
+${!ready&&sel&&!blocked?'<p class="cap" style="margin:6px 0 0">二つの確認にチェックを入れると、確定できます。</p>':''}`}
+${conf?`<div class="callout">確定しました。画面を開いた・候補を見た・下書きに選んだだけでは確定にならず、人が確認を済ませて初めて「確認済み」になります。${conf.eol?'（生産終了品のため、手配できるかは別に確かめます）':''}</div><div class="btns"><button type="button" class="b" id="redo">確定をやり直す</button></div>`:''}
+</div>`);
+ panel.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{S.view=b.dataset.c;s4();});
+ const pk=$('#pick');if(pk)pk.onclick=()=>{S.sel=S.view;S.chk1=false;S.chk2=false;s4();};
+ const up=$('#unpick');if(up)up.onclick=()=>{S.sel=null;S.chk1=S.chk2=false;s4();};
+ const q=$('#qty');if(q)q.oninput=()=>{const v=parseInt(q.value,10);S.qty=isNaN(v)?0:Math.max(0,Math.min(99,v));const cb=$('#conf');if(cb)cb.disabled=!ok();};
+ const a=$('#chk1'),b2=$('#chk2');if(a)a.onchange=()=>{S.chk1=a.checked;s4();};if(b2)b2.onchange=()=>{S.chk2=b2.checked;s4();};
+ const cf=$('#conf');if(cf)cf.onclick=()=>{S.conf=S.sel;if(!S.t1)S.t1=Date.now();S.csv=false;s4();};
+ const rd=$('#redo');if(rd)rd.onclick=()=>{S.conf=null;S.t1=0;S.chk1=S.chk2=false;S.csv=false;S.max=Math.min(S.max,3);s4();};
+}
+
+/* 5. export + A/B comparison */
+function rows5(){const conf=C.find(x=>x.id===S.conf);return [
+ {id:'a',sym:'DL-A',area:'執務室',model:conf?conf.model:'—',qty:S.qty,st:'ok'},
+ {id:'b',sym:'DL-B',area:'会議室',model:'TEST-D100-N30',qty:4,st:'ok'},
+ {id:'c',sym:'BR-1',area:'廊下',model:'TB-BR20-30',qty:2,st:'draft'},
+ {id:'d',sym:'SP-1',area:'会議室',model:'—',qty:3,st:'hold'}];}
+function csvText(){const r=rows5().filter(x=>x.st==='ok'&&S.exp[x.id]);return ['記号,場所,品番,数量',...r.map(x=>[x.sym,x.area,x.model,x.qty].join(','))].join('\n');}
+function abTable(){const a=doneA,bs=Math.round(((S.t1||Date.now())-S.t0)/1000),bm=(C.find(x=>x.id===S.conf)||{}).model||'—';
+ return `<h3 style="margin-top:22px">AとBを比べると</h3>
+<table class="cmp"><thead><tr><th></th><th>A　手で調べる</th><th>B　ツールで調べる</th></tr></thead><tbody>
+<tr><th>かかった時間</th><td>${a?fmt(a.sec)+(a.ok?'':'（途中で答えを表示）'):'—'}</td><td class="hl">${fmt(bs)}（確定まで）</td></tr>
+<tr><th>操作の回数</th><td>${a?`${a.taps}回・回答${a.tries}回・一覧${a.pages}ページ（ページ内検索は数えていません）`:'—'}</td><td class="hl">${S.ops}回</td></tr>
+<tr><th>図面を読む</th><td>画像を目で読む（文字はコピーできない）</td><td class="hl">AIが${F.length}項目を読み、分からない値に印をつける</td></tr>
+<tr><th>製品を探す</th><td>${nf(DB.length)}件の一覧を、目とページ内検索で探す</td><td class="hl">品番・読み違い・後継品・仕様の4通りで検索し、候補3件を表示</td></tr>
+<tr><th>仕様を比べる</th><td>一覧の数値と図面を、行ごとに自分で見比べる</td><td class="hl">3候補×${ROWS.length}項目の一致・差異・不明を表示</td></tr>
+<tr><th>見落としやすい点</th><td>生産終了、配光や電源電圧の違い、かすれた品番に、自分で気づく必要がある</td><td class="hl">生産終了品・必須条件の差異・要確認の品番を、画面で知らせる</td></tr>
+<tr><th>選んだ製品</th><td>${a?esc(a.model):'—'}</td><td>${esc(bm)}</td></tr>
+<tr><th>決めるのは</th><td>あなた</td><td>あなた（ツールは決めない）</td></tr>
+</tbody></table>
+<p class="cap">時間と回数は、このページでのあなたの記録です。Bの時間には、説明を読む時間も含まれます。どちらも器具1種類ぶんで、実際の図面には器具が何種類もあります。</p>
+${a?'':'<div class="btns"><button type="button" class="b" id="toA">A　手で調べてみる</button></div>'}`;}
+function s5(){
+ const R=rows5(),SL={ok:['ok','確認済み'],draft:['rev','下書き'],hold:['none','保留']};const n=R.filter(x=>x.st==='ok'&&S.exp[x.id]).length;
+ setB(`<span class="own">個人で追加試作</span>
+<h3 style="font-size:1.125rem;margin-top:4px"><span class="who hum">人</span>確認した品番と数量を出力する</h3>
+<p>確認済みの品番と数量だけを、見積り用のCSVにまとめます。下書きや保留の器具は、出力の対象になりません。（DL-B などの行は、この体験のために用意した架空の確認結果です）</p>
+<table class="xtable"><thead><tr><th>出力</th><th>記号</th><th class="area">場所</th><th>品番</th><th>数量</th><th>状態</th></tr></thead><tbody>
+${R.map(x=>`<tr class="${x.st==='ok'?'':'off'}"><td>${x.st==='ok'?`<input type="checkbox" data-x="${x.id}" ${S.exp[x.id]?'checked':''} aria-label="${x.sym}を出力する">`:'—'}</td><td>${x.sym}</td><td class="area">${x.area}</td><td class="mono">${esc(x.model)}</td><td>${x.qty}</td><td><span class="st ${SL[x.st][0]}">${SL[x.st][1]}</span></td></tr>`).join('')}
+</tbody></table>
+<p class="cap">品番と数量の受け渡し用です。器具が現場の条件に合うかの承認や、見積書の発行とは別に扱います。</p>
+<div class="btns"><button type="button" class="b main" id="mk" ${n?'':'disabled'}>CSVを作る（${n}件）</button></div>
+${S.csv?`<pre class="code" aria-label="作成したCSV" style="margin-top:10px">${csvText().split('\n').map(l=>`<div>${esc(l)}</div>`).join('')}</pre><div class="btns"><button type="button" class="b" id="dl">CSVをダウンロード</button></div><p class="cap">ダウンロードはこのブラウザの中で作るファイルで、どこにも送信しません。</p>`:''}
+${abTable()}
+<div class="summary">
+<h3>この流れの中で、私が担当したところ</h3>
+<p>チームでは、手順1と2にあたるStep 3（図面の画像から品番や仕様を読み取り、後工程へ渡すJSONを検証する工程）を担当しました。手順3の製品照合はチームの別工程です。手順4と5の、候補を比べて確定する画面と出力は、チームの課題とは別に個人で試作しました。</p>
+<div class="nums"><div><b>約20件</b>自分の試作で、最初から最後まで通して測った件数</div><div><b>95%以上</b>自分が図面で確かめた答えと、AIの読み取り結果が一致</div><div><b>約半分</b>同じ作業を手作業と試作で行ったときの作業時間</div></div>
+<p class="cap">いずれも自分で行った小規模な評価です。このページの記録とは別のものです。</p>
+<div class="btns"><button type="button" class="b" id="again">Bを最初からやり直す</button><a class="b" href="avilen.html">作品のページへ戻る</a></div>
+</div>`);
+ panel.querySelectorAll('[data-x]').forEach(cb=>cb.onchange=()=>{S.exp[cb.dataset.x]=cb.checked;S.csv=false;s5();});
+ const mk=$('#mk');if(mk)mk.onclick=()=>{S.csv=true;s5();};
+ const dl=$('#dl');if(dl)dl.onclick=()=>{const blob=new Blob(['﻿'+csvText()+'\n'],{type:'text/csv'});const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download='mitsumori-test.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);};
+ const ag=$('#again');if(ag)ag.onclick=()=>{B.start();goTop();};
+ const ta=$('#toA');if(ta)ta.onclick=()=>{setMode('A');A.start();goTop();};
+}
+
+panel.innerHTML=`<p style="margin:0">上のAかBを選んでください。初めての方は <b>A　手で調べてみる</b> から始めると、Bでツールが何を代わりにしているかが分かりやすくなります。</p><div class="btns"><button type="button" class="b main" id="startA">A　手で調べてみる</button></div>`;
+$('#startA').onclick=()=>{setMode('A');A.start();goTop();};
+})();
+</script>
+<p class="toast" data-toast="" role="status" aria-live="polite"></p><footer class="site-footer"><div class="container footer-inner"><a href="../index.html">裴 元嘉 / Yuanjia Pei</a><span>自己紹介と、これまでの取り組み</span><small>最終更新 2026年11月</small></div></footer>
+<dialog id="visual-dialog" aria-labelledby="visual-title"><div class="dialog-top"><h2 id="visual-title">プロジェクトの画面</h2><div class="dialog-tools"><button class="icon-button" data-zoom="" title="原寸で表示" aria-label="原寸で表示" aria-pressed="false"><span data-icon-closed=""><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-zoom-in" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line><line x1="11" x2="11" y1="8" y2="14"></line><line x1="8" x2="14" y1="11" y2="11"></line></svg></span><span data-icon-open="" hidden=""><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-zoom-out" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line><line x1="8" x2="14" y1="11" y2="11"></line></svg></span></button><button class="icon-button" data-close="" title="閉じる" aria-label="閉じる"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true" focusable="false"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div></div><div id="visual-content" tabindex="0" role="region" aria-label="プロジェクト画像"></div><p id="visual-caption"></p></dialog>
+<script src="../app.04f0bc5e4f0a.js"></script></body></html>

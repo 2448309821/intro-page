@@ -1,0 +1,25 @@
+html,body{margin:0;background:#fff;color:#0f1b2a;font:15px/1.7 "IBM Plex Sans JP","Hiragino Sans","Yu Gothic",sans-serif}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+#flash{position:fixed;inset:0;pointer-events:none;background:#fff;opacity:1}
+#loading{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);color:#5a6475;font-size:14px;letter-spacing:.1em;pointer-events:none}
+#track{position:relative}
+#bar{position:fixed;left:0;right:0;top:0;height:3px;background:rgba(15,27,42,.08);pointer-events:none;z-index:3}
+#bar i{position:absolute;left:0;top:0;bottom:0;background:#1d3fae}
+#bar b{position:absolute;top:0;bottom:0;width:2px;background:rgba(255,255,255,.9)}
+.top{position:fixed;top:12px;right:12px;display:flex;gap:8px;z-index:4}
+.top a,.top button{font:inherit;font-size:13px;padding:6px 12px;border-radius:999px;border:0;background:rgba(255,255,255,.86);
+  color:#0f1b2a;text-decoration:none;cursor:pointer;box-shadow:0 1px 4px rgba(15,27,42,.15);backdrop-filter:blur(6px)}
+.top a:hover,.top button:hover{background:#fff}
+.top a:focus-visible,.top button:focus-visible{outline:2px solid #1d3fae;outline-offset:2px}
+#hint{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);padding:6px 16px;border-radius:999px;pointer-events:none;
+  background:rgba(15,27,42,.72);color:#fff;font-size:13px;letter-spacing:.08em;transition:opacity .4s}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+dialog{max-width:40em;width:calc(100% - 32px);max-height:85vh;border:0;border-radius:14px;padding:24px 28px;box-shadow:0 20px 60px rgba(15,27,42,.3)}
+dialog::backdrop{background:rgba(15,27,42,.45)}
+dialog h2{font-size:17px;margin:1.4em 0 .3em}
+dialog p{margin:.2em 0}
+dialog a{color:#1d3fae}
+#close-text{position:sticky;top:0;float:right;font:inherit;font-size:13px;padding:4px 12px;border-radius:999px;border:1px solid #c9cdd2;background:#fff;cursor:pointer}
+.fallback{display:none;max-width:36em;margin:30vh auto;padding:0 20px}
+.no-webgl .fallback{display:block}
+.no-webgl #c,.no-webgl #track,.no-webgl #hint,.no-webgl #flash,.no-webgl #loading{display:none}

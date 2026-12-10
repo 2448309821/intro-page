@@ -1,56 +1,36 @@
 <!doctype html>
-<html lang="ja">
+<html lang="ja" data-root="../">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>裴 元嘉のスーツケース</title>
-<meta name="description" content="2017年に日本へ来てからのことを、スーツケースのステッカーでたどる3Dページ。">
-<link rel="icon" href="data:,">
+<title>裴 元嘉｜2017年からの道のり</title>
+<meta name="description" content="スクロールで、黒竜江省から日本の大学院までの道のりと研究・制作物をたどる3Dページ。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23496681'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Arial' font-size='24' font-weight='700' fill='white'%3EYP%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;700&amp;display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@500;700&amp;family=IBM+Plex+Mono:wght@500&amp;family=Klee+One:wght@600&amp;display=swap">
+<link rel="stylesheet" href="app/story/story.css">
+<script src="vendor/gsap/gsap.min.js"></script>
+<script src="vendor/gsap/ScrollTrigger.min.js"></script>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 </head>
 <body>
-<a class="switch" href="../index.html?view=page">通常の紹介ページ</a>
-<canvas id="scene" aria-hidden="true"></canvas>
-<main>
-  <section class="stop" data-side="left">
-    <div class="copy">
-      <h1>裴 元嘉</h1>
-      <p class="lead">2017年に日本へ来てからのことを、<br>スーツケースに貼りました。</p>
-      <p class="hint">下へスクロールすると、ステッカーを一枚ずつ見られます。</p>
-    </div>
-  </section>
-  <section class="stop" data-side="left">
-    <div class="copy">
-      <h2>2017年、黒竜江省から日本へ</h2>
-      <p>日本語はゼロから学び始めました。2024年に日本語能力試験N1に合格しています。</p>
-    </div>
-  </section>
-  <section class="stop" data-side="right">
-    <div class="copy">
-      <h2>188件のはずが、<br>1,487件</h2>
-      <p>ソフトウェアの部品表（SBOM）に誤りがあると、脆弱性の件数はここまで変わります。学部の研究でPythonの703プロジェクトを調べ、2026年の電子情報通信学会総合大会で発表しました。</p>
-      <p class="links"><a href="../projects/sbom.html">研究の詳しい内容</a></p>
-    </div>
-  </section>
-  <section class="stop" data-side="left">
-    <div class="copy">
-      <h2>日本語を学んだ教室のために</h2>
-      <p>先生方の予定を集めて担当表を作る「教室シフト」を作りました。毎月手作業で決めていた担当が自動で決まり、今も教室で使われています。</p>
-      <p class="links"><a href="../projects/wawon.html">教室シフトの紹介</a><a href="https://2448309821.github.io/classroom-rotation-scheduler/">デモを動かす</a></p>
-    </div>
-  </section>
-  <section class="stop" data-side="left">
-    <div class="copy">
-      <h2>続きは紹介ページで</h2>
-      <p>研究と制作物を、まとめて読めます。</p>
-      <p class="links"><a class="button" href="../index.html?view=page">紹介ページを開く</a></p>
-    </div>
-  </section>
-</main>
-<script type="module" src="main.js"></script>
+<canvas id="c" aria-hidden="true"></canvas>
+<div id="flash" aria-hidden="true"></div>
+<div id="loading" aria-hidden="true">読み込み中…</div>
+<div id="bar" aria-hidden="true"><i></i></div>
+<nav class="top">
+  <a href="../index.html?view=page">通常の紹介ページ</a>
+  <button type="button" id="open-text">テキストで読む</button>
+</nav>
+<div id="hint" aria-hidden="true">スクロール ↓</div>
+<div id="track"></div>
+<main id="text-sr" class="sr"></main>
+<dialog id="text-dialog" aria-label="テキスト版">
+  <button type="button" id="close-text">閉じる</button>
+  <div id="text-dialog-body"></div>
+</dialog>
+<div class="fallback"><p>このブラウザでは3D表示ができません。上の「テキストで読む」から同じ内容を読めます。</p></div>
+<script type="module" src="app/story/engine.js"></script>
 </body>
 </html>
