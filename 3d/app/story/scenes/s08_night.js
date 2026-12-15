@@ -4,17 +4,17 @@ import { skyArt } from './transition-art.js';
 
 const meta = {
   "id": "night",
-  "title": "研究室と自分のための道具",
+  "title": "研究室から家族の店へ",
   "screens": 2.4,
   "text": [
     "LabSchedule　研究室のアンケート9件・回答161件",
-    "VisionAuto2　画面操作の自動化",
-    "CharaTab / CharaDesk　新規タブ拡張とデスクトップアプリ"
+    "飲食店のシフト　同じ曜日か、日数の公平さか",
+    "個人開発　VisionAuto2・CharaTab・CharaDesk"
   ],
   "links": [
     {
-      "label": "制作物を見る",
-      "href": "index.html?view=page#development"
+      "label": "店長とスタッフの画面を試す",
+      "href": "projects/shift.html"
     }
   ],
   "flashOut": "#ffd7a8", xOut: .07
