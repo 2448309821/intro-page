@@ -2,7 +2,7 @@ import { FONT, seg, once } from '../util.js';
 const text = ['搭乗者　裴 元嘉', '出発　2028年4月', '行き先：未定（ご連絡をお待ちしています）'];
 const W = 1800, H = 780;
 export default {
-  id: 'departure', title: '次の出発', screens: 2.2, xIn: .07, text,
+  id: 'departure', title: '次の出発', screens: 2.2, stops: [[.90, Infinity]], xIn: .07, text,
   links: [{ label: '紹介ページを開く', href: 'index.html?view=page' }, { label: '連絡先', href: 'index.html?view=page#contact' }],
   surfaces: { pass: { w: W, h: H, mode: 'ink' } },
   buttons: [0, 1].map(i => ({ link: i, surf: 'pass', alt: i === 1, px: [70 + i * 638, 594, 615, 124], on: t => seg(t, .72, .78) })),

@@ -1,5 +1,5 @@
-// Scroll-scrubbed film: each scene is an Unreal-rendered clip (one per screen shape); the page seeks it frame by
-// frame as the reader scrolls. Text is drawn by the page on the scene's surfaces (screens, board, sign, notes, tag)
+// A film the reader can watch or scroll: each scene is an Unreal-rendered clip (one per screen shape). Left alone it plays by
+// itself and rests wherever there is something to read (`stops` of the scene); scrolling takes over at any moment. Text is drawn by the page on the scene's surfaces (screens, board, sign, notes, tag)
 // using the camera and surface corners stored for every frame, so it stays crisp and readable by screen readers.
 // Buttons are real <a> elements mapped onto the surface with a perspective transform.
 import * as THREE from './three.module.min.js';
@@ -7,8 +7,7 @@ import SCENES from './scenes/index.js';
 import { href, seg, easeInOut, clamp01 } from './util.js';
 
 const $ = s => document.querySelector(s);
-let canvas = $('#c'); const flash = $('#flash'), hint = $('#hint'), bar = $('#bar i'), loading = $('#loading'), layer = $('#links');
-const FPS = 30;
+let canvas = $('#c'); const flash = $('#flash'), bar = $('#bar i'), loading = $('#loading'), layer = $('#links');
 
 // ---------- text version ----------
 const textHtml = SCENES.map(s => `<section><h2>${s.title}</h2>${(s.text || []).map(p => `<p>${p}</p>`).join('')}
@@ -65,11 +64,12 @@ function surfMaterial(tex, mode, gain = 1) {
     uniforms: { map: { value: tex }, a: { value: 1 }, gain: { value: gain } }, vertexShader: VS,
     fragmentShader: `uniform sampler2D map; uniform float a, gain; varying vec2 vUv;
       void main(){ vec4 c = texture2D(map, vUv);
-      ${mode === 'ink' ? 'gl_FragColor = vec4(mix(vec3(1.), c.rgb * gain, c.a * a), 1.);' : 'gl_FragColor = vec4(c.rgb * gain, c.a * a);'}
+      ${mode === 'ink' ? 'gl_FragColor = vec4(mix(vec3(1.), c.rgb * gain, c.a * a), 1.);' : mode === 'glass' ? 'gl_FragColor = vec4(c.rgb * gain * a, a * .7 * dot(c.rgb, vec3(.3, .59, .11)));' : 'gl_FragColor = vec4(c.rgb * gain, c.a * a);'}
       #include <colorspace_fragment>
       }`,
     transparent: true, depthTest: false, depthWrite: false, side: THREE.DoubleSide
   });
+  if (mode === 'glass') { m.blending = THREE.CustomBlending; m.blendSrc = THREE.OneFactor; m.blendDst = THREE.OneMinusSrcAlphaFactor; }      // light of a display added to the reflections the film shows in its dark glass
   if (mode === 'ink') { m.blending = THREE.CustomBlending; m.blendSrc = THREE.DstColorFactor; m.blendDst = THREE.ZeroFactor; }
   return m;
 }
@@ -133,29 +133,67 @@ async function ensure(i) {
       a.style.width = ew + 'px'; a.style.height = eh + 'px'; a.style.fontSize = Math.round(Math.min(eh * .42, ew / a.textContent.length * 1.1)) + 'px'; a.docked = false;
       a.hidden = true; layer.append(a); return { b, a };
     });
-    Object.assign(s, { state: 'ready', data, video, tex, film, filmScene, scene, surfaces, links, ctx, want: -1, shown: 0, busy: false, n: data.t.length });
+    Object.assign(s, { state: 'ready', data, video, tex, film, filmScene, scene, surfaces, links, ctx, want: -1, shown: 0, busy: false, playing: false, n: data.t.length, fps: data.fps || 30, still: stillness(data) });
     video.onerror = () => { if ((m.retry = (m.retry || 0) + 1) < 4) unload(i); };   // the decoder died: load the clip again
     video.onseeked = () => { s.busy = false; s.shown = s.req; tex.needsUpdate = true; };
+    if (video.requestVideoFrameCallback) (function next() { video.requestVideoFrameCallback((_, m) => {   // which frame is on show while the clip plays
+      if (slots[i] !== s) return; s.shown = Math.min(s.n - 1, Math.round(m.mediaTime * s.fps)); s.moved = performance.now(); next(); }); })();
     if (!inTime) fonts.then(() => { if (slots[i] !== s || s.state !== 'ready') return; s.ctx = m.create ? m.create() : {}; for (const o of Object.values(s.surfaces)) o.key = null; });
     seek(s, 0);
-  } catch (e) { console.error('scene', m.id, e); s.state = 'failed'; }
+      m.tries = 0;
+  } catch (e) {                                              // a busy graphics card or a dropped connection: try again before giving up
+    m.tries = (m.tries || 0) + 1; console.warn('scene', m.id, 'try', m.tries, e);
+    s.state = 'waiting'; setTimeout(() => { if (slots[i] === s) s.state = m.tries < 4 ? 'idle' : 'failed'; }, 700 * m.tries);
+  }
 }
 function unload(i) {
-  const s = slots[i]; if (s.state !== 'ready') { if (s.state !== 'loading') s.state = 'idle'; return; }
+  const s = slots[i]; if (s.state !== 'ready') { if (s.state === 'failed') { s.state = 'idle'; SCENES[i].tries = 0; } return; }
   s.video.onerror = s.video.onseeked = null; URL.revokeObjectURL(s.video.src); s.video.removeAttribute('src'); s.video.load(); s.tex.dispose(); s.film.geometry.dispose(); s.film.material.dispose();
   for (const v of Object.values(s.surfaces)) { v.tex.dispose(); v.mesh.geometry.dispose(); v.mesh.material.dispose(); }
   s.links.forEach(l => l.a.remove()); slots[i] = { state: 'idle' };
 }
-// t -> frame: the clip's frames are spaced by how much the picture changes; data.t holds each frame's t.
-function frameOf(s, t) {
+// t -> frame (with fraction): the clip's frames are spaced by how much the picture changes; data.t holds each frame's t.
+function frameAt(s, t) {
   const T = s.data.t; let lo = 0, hi = T.length - 1;
   while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (T[mid] <= t) lo = mid; else hi = mid; }
-  return t - T[lo] < T[hi] - t ? lo : hi;
+  return lo + clamp01((t - T[lo]) / (T[hi] - T[lo] || 1));
+}
+const perFrame = (s, f) => { const T = s.data.t, k = Math.round(f), a = Math.max(0, k - 3), b = Math.min(T.length - 1, k + 3); return Math.max((T[b] - T[a]) / (b - a), 1e-5); };
+// How still each frame is, 0 (the camera travels) .. 1 (it rests): only there may the story slow down for the texts to appear.
+function stillness(d) {
+  const n = d.t.length, u = (d.fps || 30) / 30, m = d.cam.map((c, i) => {
+    const b = d.cam[Math.min(n - 1, i + 1)], a = i < n - 1 ? c : d.cam[i - 1], e = i < n - 1 ? b : c, dir = q => { const v = [q[3] - q[0], q[4] - q[1], q[5] - q[2]], l = Math.hypot(...v); return [v.map(x => x / l), l]; };
+    const [da, la] = dir(a), [db] = dir(e); return (Math.hypot(...da.map((x, j) => x - db[j])) + Math.hypot(a[0] - e[0], a[1] - e[1], a[2] - e[2]) / Math.min(la, 6)) / Math.tan(c[6] * Math.PI / 360) * 540 * u;   // pixels of a 1080 picture per 1/30 s
+  });
+  const r = Math.round(4 * u); return m.map((_, i) => { let s = 0, k = 0; for (let j = Math.max(0, i - r); j <= Math.min(n - 1, i + r); j++) { s += m[j]; k++; } return clamp01((3.5 - s / k) / 2.5); });
 }
 function seek(s, f) {
   s.want = f;
   if (s.busy && performance.now() - s.since < 1500 || !s.busy && f === s.shown && s.req === f) return;
-  s.busy = true; s.since = performance.now(); s.req = f; s.video.currentTime = (f + .5) / FPS;
+  s.busy = true; s.since = performance.now(); s.req = f; s.video.currentTime = (f + .5) / s.fps;
+}
+function halt(s) { if (s.playing) { s.playing = false; s.video.pause(); } }
+// Brings the clip to frame f, which moves at v frames per second. Forward the clip simply plays, a little faster or slower
+// until it is there, because a seek for every frame looks jerky. Backward and far away it seeks; so do browsers that refuse to play.
+function follow(s, f, v) {
+  const V = s.video, now = performance.now(), last = s.n - 1; f = Math.min(f, last);
+  if (s.busy && now - s.since < 1500) return;
+  if (s.playing && V.ended) { s.playing = false; s.shown = last; }
+  if (s.playing && !V.requestVideoFrameCallback) { const k = Math.min(last, Math.floor(V.currentTime * s.fps + .01)); if (k !== s.shown) { s.shown = k; s.moved = now; } }
+  const gap = f - s.shown, u = s.fps / 30, speed = Math.min(4, Math.max(.1, (v + gap * 5) / s.fps));
+  if (s.playing) {
+    if (gap < -3 * u || gap > 45 * u) { halt(s); return seek(s, Math.round(f)); }
+    if (gap < .6 && v < 2) return halt(s);
+    if (gap > 2 * u && now - s.moved > 1500) { s.slow = (s.slow || 0) + 1; s.noPlay = now + 1500 * s.slow; halt(s); return seek(s, Math.round(f)); }      // did not get going (busy computer): seek for a while, then try again
+    if (Math.abs(speed - V.playbackRate) > .06 * speed) V.playbackRate = speed;
+    return;
+  }
+  if (gap >= .8 && gap <= 45 * u && !(s.noPlay > now) && s.shown < last - 1) {
+    s.playing = true; s.moved = now; V.playbackRate = speed;
+    V.play().catch(e => { if (e.name !== 'AbortError') { s.noPlay = Infinity; s.playing = false; } }); return;
+  }
+  if (gap > -3 * u && gap < 0 && v >= 0) return;               // stopped a moment late: leave it, a step back would show
+  if (Math.abs(gap) >= .5) seek(s, Math.round(f));
 }
 
 // ---------- camera from the stored frame (z up, metres) ----------
@@ -165,7 +203,7 @@ function cover(s) {
   return sa > va ? [1, sa / va] : [va / sa, 1];          // uv scale of the film quad (x, y)
 }
 function place(s, f) {
-  const [px, py, pz, lx, ly, lz, fov, roll] = s.data.cam[f], [kx, ky] = cover(s);
+  const [px, py, pz, lx, ly, lz, fov, roll] = s.data.cam[f], [cx, cy] = cover(s), kx = cx * auto.zoom, ky = cy * auto.zoom;
   camera.position.set(px, py, pz); camera.up.set(0, 0, 1); camera.lookAt(lx, ly, lz);
   if (roll) camera.rotateZ(THREE.MathUtils.degToRad(-roll));
   camera.aspect = VW / VH;
@@ -231,14 +269,81 @@ function placeLinks(s, f, t, show) {
   }
 }
 
-// ---------- scroll ----------
-gsap.registerPlugin(ScrollTrigger); ScrollTrigger.config({ ignoreMobileResize: true });
-const state = { p: 0 };
-const debugAt = new URLSearchParams(location.search).get('at');
+// ---------- scroll and autoplay ----------
+const state = { p: 0, v: 0 };                              // place in the story 0..1 and its speed per second
+const debugAt = new URLSearchParams(location.search).get('at'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const STOPS = SCENES.flatMap((m, i) => (m.stops || []).map(([t, sec]) => ({ i, t, sec, p: starts[i] + (len(i) - starts[i]) * t })));
+const FINAL = STOPS[STOPS.length - 1], TPS = .12;          // TPS: most of a scene's t that may pass per second, so texts appear at reading pace
+const auto = { on: false, rest: null, held: 0, wait: 0, ramp: 0, boost: 1, zoom: 1, y: 0 };
+let room = 1; const measure = () => { room = Math.max(1, document.documentElement.scrollHeight - innerHeight); }; measure();
 if (debugAt) {
   const [sc, tt] = debugAt.split(':'), i = isNaN(+sc) ? SCENES.findIndex(m => m.id === sc) : +sc;
   state.p = starts[i] + (len(i) - starts[i]) * (+tt || 0); document.documentElement.classList.add('debug-at');
-} else gsap.to(state, { p: 1, ease: 'none', scrollTrigger: { trigger: '#track', start: 'top top', end: 'bottom bottom', scrub: 1.4 } });
+}
+function play() {
+  if (state.p >= FINAL.p - 1e-4) { state.p = 0; }
+  auto.on = true; auto.rest = null; auto.ramp = 0; auto.boost = 1; state.v = 0; controls();
+}
+function pause() { if (!auto.on) return; auto.on = false; auto.rest = null; state.v = 0; controls(); }
+function go() { auto.passed = auto.rest; auto.rest = null; auto.ramp = 0; auto.boost = 1; controls(); }
+// A tap: at a rest, go on now; on the way, hurry to the next rest.
+function tap() { if (!auto.on || auto.rest?.sec === Infinity) return; if (auto.rest) go(); else auto.boost = 2.5; }
+const busyReading = () => $('#text-dialog').open || layer.querySelector('.fbtn:hover, .fbtn:focus-visible');
+function autoStep(dt) {
+  if (auto.rest) {
+    if (auto.rest.sec === Infinity || busyReading()) return;
+    auto.held += dt; if (auto.held >= auto.rest.sec) go(); return;
+  }
+  const [i, t] = locate(state.p), s = slots[i], span = len(i) - starts[i], nx = slots[i + 1];
+  if ($('#text-dialog').open) return;
+  if (s.state === 'failed') { state.p += .3 * span * dt; return; }
+  if (s.state !== 'ready' || t > .85 && nx && nx.state !== 'ready' && nx.state !== 'failed') { state.v = 0; return; }
+  const f = frameAt(s, t), per = perFrame(s, f), stop = STOPS.find(q => q !== auto.passed && q.p > state.p - 1e-9);
+  auto.ramp = Math.min(1, auto.ramp + dt / .7);
+  auto.wait = f - s.shown > 8 * s.fps / 30 ? auto.wait + dt : 0; if (auto.wait > 2) { auto.wait = 0; halt(s); s.busy = false; seek(s, Math.round(f)); }   // stuck: fetch the picture directly
+  const lag = clamp01(1 - (f - s.shown - 5 * s.fps / 30) / (s.fps / 3));           // a slow computer: let the clip catch up
+  const soft = stop && stop.i === i ? Math.min(1, .15 + Math.max(0, frameAt(s, stop.t) - f) / (s.fps * .37)) : 1;
+  const free = s.fps * per, quiet = s.still[Math.round(f)] ?? 0, base = free > TPS ? free + (TPS - free) * quiet : free;
+  const rate = base * auto.boost * (.15 + .85 * easeInOut(auto.ramp)) * soft * lag;
+  state.v = rate * span; const p = state.p + state.v * dt;
+  if (stop && p >= stop.p) { state.p = stop.p; state.v = 0; auto.rest = stop; auto.held = 0; controls(); } else state.p = Math.min(1, p);
+}
+function scrollStep(dt) {                                    // follows the scroll position like a damped spring: no jerk from wheel notches
+  const goal = Math.min(1, Math.max(0, scrollY / room)), w = 2 / .32, x = w * dt, e = 1 / (1 + x + .48 * x * x + .235 * x * x * x), d = state.p - goal, k = (state.v + w * d) * dt;
+  state.v = (state.v - w * k) * e; state.p = goal + (d + k) * e; if (Math.abs(state.p - goal) < 1e-6) { state.p = goal; state.v = 0; }
+}
+let clock = 0;
+function advance() {
+  const now = performance.now(), dt = Math.min(.1, (now - clock) / 1000); clock = now; if (debugAt) return;
+  if (auto.on) {
+    autoStep(dt); const y = Math.round(state.p * room); if (y !== auto.y || Math.abs(scrollY - y) > 1) { auto.y = y; scrollTo(0, y); }
+  } else scrollStep(dt);
+  // while it rests the picture drifts closer by a hair, so it does not look frozen
+  const z = auto.on && auto.rest && !calm ? 1 + .016 * (1 - Math.exp(-auto.held / 2.5)) : 1; if (auto.rest?.sec === Infinity) auto.held += dt;
+  auto.zoom += (z - auto.zoom) * (auto.on && auto.rest ? 1 : 1 - Math.exp(-dt / .5)); if (Math.abs(auto.zoom - 1) < 1e-4) auto.zoom = 1;
+  const ring = auto.on && auto.rest && auto.rest.sec !== Infinity ? auto.held / auto.rest.sec : 0; $('#ring').style.strokeDashoffset = (100 * (1 - ring)).toFixed(1);
+}
+// controls: one round button (pause / play / again) and, at a rest, "next"
+const playBtn = $('#play'), cue = $('#cue'), touch = matchMedia('(hover: none)').matches;
+const ICON = { pause: 'M8 6h3v12H8zM13 6h3v12h-3z', play: 'M9 6l9 6-9 6z', again: 'M12 6a6 6 0 1 0 6 6h-2a4 4 0 1 1-4-4v3l5-4-5-4z' };
+function controls() {
+  const end = state.p >= FINAL.p - 1e-4, mode = auto.on && !end ? 'pause' : end ? 'again' : 'play';
+  $('#icon').setAttribute('d', ICON[mode]); $('#ctl').dataset.mode = mode;
+  $('#play-label').textContent = { pause: '', play: '自動再生', again: 'もう一度見る' }[mode]; playBtn.setAttribute('aria-label', { pause: '一時停止', play: '自動再生', again: 'もう一度見る' }[mode]);
+  const next = auto.on && auto.rest && !end; cue.hidden = !next; if (next) cue.textContent = auto.rest.intro ? '自動で進みます' : touch ? 'タップで次へ' : 'クリックで次へ';
+}
+playBtn.onclick = e => { if ($('#ctl').dataset.mode === 'pause') pause(); else play(); if (e.detail) playBtn.blur(); };       // after a mouse click the space bar means "next" again
+cue.onclick = tap;
+addEventListener('click', e => { if (!e.target.closest('a, button, dialog')) tap(); });
+addEventListener('wheel', e => { if (e.deltaY && !$('#text-dialog').open) pause(); }, { passive: true });
+let ty = null; addEventListener('touchstart', e => { ty = e.touches[0].clientY; }, { passive: true });
+addEventListener('touchmove', e => { if (ty !== null && Math.abs(e.touches[0].clientY - ty) > 8 && !$('#text-dialog').open) pause(); }, { passive: true });
+addEventListener('scroll', () => { if (auto.on && Math.abs(scrollY - auto.y) > 80) pause(); }, { passive: true });      // scroll bar, assistive tools
+addEventListener('keydown', e => {
+  if ($('#text-dialog').open || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End'].includes(e.key)) pause();
+  else if ((e.key === ' ' || e.key === 'ArrowRight' || e.key === 'Enter') && auto.on && !e.target.closest('a, button')) { e.preventDefault(); tap(); }
+});
 
 function seam(p, i, t) {
   const m = SCENES[i], segLen = j => len(j) - starts[j]; let a = -1;
@@ -256,31 +361,33 @@ function fit() {
   renderer.setPixelRatio(pr); renderer.setSize(w, h, false);
   const sh = shape(); if (sh !== SHAPE) { SHAPE = sh; slots.forEach((_, j) => unload(j)); }
 }
-function resize() { fit(); }
+function resize() { fit(); measure(); }
 addEventListener('resize', resize); resize();
 
 // Draws scene j at its t with weight w; returns true once its seeked frame matches the wanted one.
-function show(j, t, w, first) {
-  const s = slots[j]; s.idx = j;
-  seek(s, frameOf(s, t));
-  const f = s.shown; place(s, f);
+function show(j, t, w, first, v = 0) {
+  const s = slots[j]; s.idx = j; s.seen = drawn;
+  const fw = frameAt(s, t); follow(s, fw, v / perFrame(s, fw));
+  const f = s.shown, T = s.data.t, tt = Math.min(T[Math.min(s.n - 1, f + 2)], Math.max(T[Math.max(0, f - 2)], t)); place(s, f);   // texts run on the exact time, the camera on the frame shown
   s.film.material.uniforms.a.value = first ? 1 : w;
   renderer.render(s.filmScene, camera);
-  drawSurfaces(s, f, s.data.t[f], w);
+  drawSurfaces(s, f, tt, w);
   renderer.render(s.scene, camera);
-  placeLinks(s, f, s.data.t[f], w > .5);
+  placeLinks(s, f, tt, w > .5);
 }
-let ready = 0;
-if (debugAt) window.__film = { slots, camera, SCENES };
+let ready = 0, drawn = 0;
+if (location.search) window.__film = { slots, camera, SCENES, state, auto, STOPS };
 function tick() {
   if (plain) return;
-  const p = state.p, [i, t] = locate(p);
+  drawn++; advance();
+  const p = state.p, [i, t] = locate(p), v = state.v / (len(i) - starts[i]);
   if (lostAt) {
     flash.style.background = `#fff center/cover url(media/${SCENES[i].film}_${SHAPE}.jpg)`; flash.style.opacity = 1; loading.hidden = false; loading.textContent = '読み込み中…';
     slots.forEach(s => s.links?.forEach(l => l.a.hidden = true)); return recover();
   }
   fit();
-  for (let j = i - 1; j <= i + 2; j++) if (j >= 0 && j < SCENES.length) ensure(j);
+  const there = j => !slots[j] || slots[j].state === 'ready' || slots[j].state === 'failed';   // one film after the other: the one on show gets the whole line
+  ensure(i); if (there(i)) { ensure(i + 1); if (there(i + 1)) { ensure(i + 2); ensure(i - 1); } }
   slots.forEach((s, j) => { if (Math.abs(j - i) > 2) unload(j); });
   slots.forEach((s, j) => { if (s.state === 'ready' && Math.abs(j - i) > 1) s.links.forEach(l => l.a.hidden = true); });
   const m = SCENES[i], s = slots[i], [fi, fo] = m.fade || [.06, .06];
@@ -294,19 +401,23 @@ function tick() {
   if (sm && slots[sm[0]].state === 'ready' && slots[sm[1]].state === 'ready') {
     const [ia, ib, w] = sm;
     slots.forEach((q, j) => { if (q.state === 'ready' && j !== ia && j !== ib) q.links.forEach(l => l.a.hidden = true); });
-    show(ia, ia === i ? t : 1, 1 - w, true); show(ib, ib === i ? t : 0, w, false);
+    show(ia, ia === i ? t : 1, 1 - w, true, ia === i ? v : 0); show(ib, ib === i ? t : 0, w, false, ib === i ? v : 0);
     a = 0; loading.hidden = true; ready++;
   } else if (s.state === 'ready') {
     slots.forEach((q, j) => { if (q.state === 'ready' && j !== i) q.links.forEach(l => l.a.hidden = true); });
-    show(i, t, 1, true); loading.hidden = true; ready++;
+    show(i, t, 1, true, v); loading.hidden = true; ready++;
   } else {
     a = 1; col = t < .5 && s.state !== 'failed' ? `${inColor} center/cover url(media/${m.film}_${SHAPE}.jpg)` : inColor; loading.hidden = false;
     loading.textContent = s.state === 'failed' ? 'この場面を読み込めませんでした（テキスト版をご覧ください）' : needTap ? '画面をタップすると始まります' : '読み込み中…';
   }
+  slots.forEach(q => { if (q.state === 'ready' && q.seen !== drawn) halt(q); });
+  if (ready === 1 && !debugAt) {                             // the first picture is there: begin, unless the reader has already scrolled (the owner wants this for everybody; the wheel or the button stops it)
+    if (scrollY < 5) { play(); auto.rest = { i: 0, t: 0, p: 0, sec: 2.2, intro: true }; auto.held = 0; } controls();
+  }
   if (ready === 30) document.documentElement.dataset.ready = '1';
   if (shownTitle !== i) { shownTitle = i; document.title = `${m.title}｜裴 元嘉`; }
   flash.style.background = col; flash.style.opacity = a.toFixed(3);
-  hint.style.opacity = p < .01 ? 1 : 0; bar.style.width = (p * 100).toFixed(2) + '%';
+  bar.style.width = (p * 100).toFixed(2) + '%';
 }
 (function loop() { requestAnimationFrame(loop); tick(); })();
 if (debugAt) setInterval(() => { if (document.hidden || !document.hasFocus()) tick(); }, 200);   // screenshots of a background tab

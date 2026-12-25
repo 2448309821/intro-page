@@ -4,16 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>裴 元嘉｜2017年からの道のり</title>
-<meta name="description" content="スクロールで、黒竜江省から日本の大学院までの道のりと研究・制作物をたどるページ。">
+<meta name="description" content="黒竜江省から日本の大学院までの道のりと、研究・制作物を紹介する3Dのページ。自動で再生され、スクロールでも進められます。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23496681'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Arial' font-size='24' font-weight='700' fill='white'%3EYP%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@500;600;700&amp;family=IBM+Plex+Mono:wght@500&amp;family=Klee+One:wght@600&amp;display=swap">
 <link rel="stylesheet" href="story.css">
-<script src="vendor/gsap/gsap.min.js"></script>
-<script src="vendor/gsap/ScrollTrigger.min.js"></script>
 <style>
 @media(max-width:380px){.top{gap:4px;right:6px}.top a,.top button{padding:7px 8px}}
+#ctl{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);display:flex;align-items:center;gap:2px;height:48px;padding:0 4px;border-radius:999px;background:rgba(15,27,42,.78);color:#fff;z-index:4;box-shadow:0 2px 10px rgba(15,27,42,.28)}
+@media(min-aspect-ratio:4/5){#ctl{left:20px;transform:none}}      /* wide screens: out of the way of the buttons in the middle */
+#ctl button{font:inherit;font-size:14px;color:#fff;background:none;border:0;padding:0;height:48px;display:flex;align-items:center;cursor:pointer;white-space:nowrap;border-radius:999px}
+#cue{padding:0 16px 0 8px!important}#cue[hidden]{display:none!important}
+#play-label:not(:empty){padding:0 14px 0 8px}
+#ctl circle{fill:none;stroke:rgba(255,255,255,.28);stroke-width:1.5}#ctl #ring{stroke:#f2c230;stroke-dasharray:100;stroke-dashoffset:100;transform:rotate(-90deg);transform-origin:12px 12px}
+#ctl path{fill:#fff;transform:scale(.8);transform-origin:12px 12px}
+#ctl button:focus-visible{outline:3px solid #f2c230;outline-offset:2px}
 #links{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:2}
 .fbtn{position:absolute;left:0;top:0;transform-origin:0 0;display:flex;align-items:center;justify-content:center;box-sizing:border-box;
   border-radius:999px;background:#1d3fae;color:#fff;font-weight:700;text-decoration:none;white-space:nowrap;letter-spacing:.02em;
@@ -28,7 +34,7 @@
 .no-webgl .fallback .body{max-width:720px;margin:0 auto;padding:8px 24px}
 .no-webgl .fallback h2{font-size:20px;margin:36px 0 8px}
 .no-webgl .fallback p{margin:0 0 6px;line-height:1.8}
-.no-webgl #text-sr,.no-webgl #track,.no-webgl #open-text{display:none}
+.no-webgl #text-sr,.no-webgl #track,.no-webgl #open-text,.no-webgl #ctl{display:none}
 </style>
 </head>
 <body>
@@ -42,7 +48,10 @@
   <a href="../projects/shift.html">シフト体験</a>
   <button type="button" id="open-text">テキストで読む</button>
 </nav>
-<div id="hint" aria-hidden="true">スクロール ↓</div>
+<div id="ctl" data-mode="play">
+  <button type="button" id="play" aria-label="自動再生"><svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><circle cx="12" cy="12" r="10.6" pathLength="100"/><circle id="ring" cx="12" cy="12" r="10.6" pathLength="100"/><path id="icon" d=""/></svg><span id="play-label"></span></button>
+  <button type="button" id="cue" hidden></button>
+</div>
 <div id="track"></div>
 <main id="text-sr" class="sr"></main>
 <dialog id="text-dialog" aria-label="テキスト版">

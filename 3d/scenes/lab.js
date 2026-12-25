@@ -1,7 +1,7 @@
 import { FONT, MONO, seg, once, TAG, tagName } from '../util.js';
 const text = ['✓ パッチの適用', '✓ 報告された入力', '✓ 既存のテスト', '✓ 長い入力の処理時間', '✓ 普段の動作', '本当に完了？', '生成AIが作ったパッチを、仕組みが確かめる研究'];
 export default {
-  id: 'lab', title: '大学院の研究', screens: 2.8, flashOut: '#f4f6f8', xIn: .07, xOut: .07, text,
+  id: 'lab', title: '大学院の研究', screens: 2.8, stops: [[.90, 6.5]], flashOut: '#f4f6f8', xIn: .07, xOut: .07, text,
   links: [{ label: '体験してみる（約5分）', href: 'projects/vex-play.html' }, { label: '研究の詳しい内容', href: 'projects/vex.html' }],
   surfaces: { tag: TAG, monitor: { w: 1600, h: 1029, mode: 'screen' } },
   buttons: [0, 1].map(i => ({ link: i, surf: 'monitor', alt: i === 1, px: [78 + i * 736, 880, 708, 117], on: t => seg(t, .84, .88) * (1 - seg(t, .93, .99)) })),

@@ -1,7 +1,7 @@
 import { FONT, seg, once, TAG, tagName } from '../util.js';
 // Back-lit sign outside the research building; 2026 itself glows over the entrance in the film.
 export default {
-  id: 'grad', title: '大学院へ', screens: 1.8, text: ['2026　東京都市大学大学院 総合理工学研究科 情報専攻'], links: [], flashOut: '#e9dcc4', xIn: .08, xOut: .08,
+  id: 'grad', title: '大学院へ', screens: 1.8, stops: [[.74, 3.4]], text: ['2026　東京都市大学大学院 総合理工学研究科 情報専攻'], links: [], flashOut: '#e9dcc4', xIn: .08, xOut: .08,
   surfaces: { tag: TAG, totem: { w: 1580, h: 1080, mode: 'screen' } },
   draw(name, x, t, o) {
     if (name === 'tag') return tagName(x, o);

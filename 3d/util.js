@@ -31,9 +31,11 @@ export function chalkLayer(W, H, lines) {
     boxes.push({ x0: cx - w / 2, w, top: y - size * 1.05, h: size * 1.35 });
   }
   x.globalCompositeOperation = 'destination-out';
-  const n = W * H / 35;
-  for (let i = 0; i < n; i++) { x.fillStyle = `rgba(0,0,0,${.35 + Math.random() * .65})`; x.fillRect(Math.random() * W, Math.random() * H, 1 + Math.random() * 1.8, 1 + Math.random() * 1.4); }
-  for (let i = 0; i < n / 33; i++) { x.fillStyle = `rgba(0,0,0,${.15 + Math.random() * .35})`; x.fillRect(Math.random() * W, Math.random() * H, 6 + Math.random() * 26, 1); }
+  for (const b of boxes) {                                     // chalk dust, only where the letters are: over the whole board it held the page up for half a second
+    const X = b.x0 - 20, Y = b.top, w = b.w + 40, n = w * b.h / 35;
+    for (let i = 0; i < n; i++) { x.fillStyle = `rgba(0,0,0,${.35 + Math.random() * .65})`; x.fillRect(X + Math.random() * w, Y + Math.random() * b.h, 1 + Math.random() * 1.8, 1 + Math.random() * 1.4); }
+    for (let i = 0; i < n / 33; i++) { x.fillStyle = `rgba(0,0,0,${.15 + Math.random() * .35})`; x.fillRect(X - 26 + Math.random() * (w + 26), Y + Math.random() * b.h, 6 + Math.random() * 26, 1); }
+  }
   return { c, boxes };
 }
 /** Luggage tag card (1024 x 597): the name only, printed. */

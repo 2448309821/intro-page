@@ -1,7 +1,7 @@
 import { FONT, once, TAG, tagName } from '../util.js';
 // The year stands on the stone as solid numerals (part of the film); the page prints the two lines on its plate.
 export default {
-  id: 'campus', title: '大学へ', screens: 1.8, text: ['2022　東京都市大学 情報工学部 情報科学科'], links: [], flashOut: '#f0d79a', xIn: .08, xOut: .08,
+  id: 'campus', title: '大学へ', screens: 1.8, stops: [[.79, 3.2]], text: ['2022　東京都市大学 情報工学部 情報科学科'], links: [], flashOut: '#f0d79a', xIn: .08, xOut: .08,
   surfaces: { tag: TAG, stone: { w: 1808, h: 688, mode: 'ink' } },
   draw(name, x, t, o) {
     if (name === 'tag') return tagName(x, o);

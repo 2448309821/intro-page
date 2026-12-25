@@ -1,7 +1,7 @@
 import { chalkLayer, revealBoxes, seg, TAG, tagName } from '../util.js';
 const W = 2048, H = 683;
 export default {
-  id: 'classroom', title: '地域の日本語教室', screens: 2.6, flashOut: '#fff4f6', xIn: .08, xOut: .06,
+  id: 'classroom', title: '地域の日本語教室', screens: 2.6, stops: [[.775, 3.2]], flashOut: '#fff4f6', xIn: .08, xOut: .06,
   text: ['地域の日本語教室で、あいうえおから', 'N1', '2024年、日本語能力試験に合格'], links: [],
   surfaces: { tag: TAG, board: { w: W, h: H, mode: 'chalk', gain: .92 } },
   create() {

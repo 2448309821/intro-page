@@ -1,7 +1,7 @@
 import { FONT, seg, ease, TAG, tagName } from '../util.js';
 const text = ['LabSchedule　研究室のアンケート9件・回答161件', '飲食店のシフト　同じ曜日か、日数の公平さか', '個人開発　VisionAuto2・CharaTab・CharaDesk'];
 export default {
-  id: 'night', title: '研究室から家族の店へ', screens: 2.4, flashOut: '#ffd7a8', xOut: .07, text,
+  id: 'night', title: '研究室から家族の店へ', screens: 2.4, stops: [[.82, 6.5]], flashOut: '#ffd7a8', xOut: .07, text,
   links: [{ label: '店長とスタッフの画面を試す', href: 'projects/shift.html' }],
   surfaces: { tag: TAG, monitor: { w: 1600, h: 907, mode: 'screen', alpha: t => seg(t, .025, .065) } },
   buttons: [{ link: 0, surf: 'monitor', px: [478, 762, 644, 118], on: t => seg(t, .74, .79) * (1 - seg(t, .87, .94)) }],

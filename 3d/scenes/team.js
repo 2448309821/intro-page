@@ -3,7 +3,7 @@ const text = ['AVILEN インターン（3人）', '約20件で読み取り95%以
 const breaks = [['AVILEN', 'インターン（3人）'], ['約20件で', '読み取り95%以上', '一致'], ['作業時間は', '手作業の約半分', '（小規模な自己評価）'], ['SDPBL：', '意見と優先課題を', 'まとめる役']];
 const note = i => ({ w: 750, h: 750, mode: 'ink' });
 export default {
-  id: 'team', title: 'チームで', screens: 2.4, flashOut: '#000', xIn: .07, text,
+  id: 'team', title: 'チームで', screens: 2.4, stops: [[.82, 6.5]], flashOut: '#000', xIn: .07, text,
   links: [{ label: 'チームでの経験を読む', href: 'index.html?view=page#teamwork' }],
   surfaces: { tag: TAG, note1: note(0), note2: note(1), note3: note(2), note4: note(3), wb: { w: 2200, h: 1200, mode: 'ink' } },
   buttons: [{ link: 0, surf: 'wb', px: [910, 846, 380, 55], on: t => seg(t, .74, .77) * (1 - seg(t, .90, 1)) }],

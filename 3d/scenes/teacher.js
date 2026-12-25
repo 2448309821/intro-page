@@ -27,7 +27,7 @@ function numberLine(x, s, left, baseline, size) {
   }
 }
 export default {
-  id: 'teacher', title: '同じ教室に、今度は講師として', screens: 2.4, flashOut: '#1b2230', xIn: .07, xOut: .07, text,
+  id: 'teacher', title: '同じ教室に、今度は講師として', screens: 2.4, stops: [[.62, 6]], flashOut: '#1b2230', xIn: .07, xOut: .07, text,
   links: [{ label: '教室シフトの紹介', href: 'projects/wawon.html' }, { label: 'デモを動かす', href: 'https://2448309821.github.io/classroom-rotation-scheduler/', newTab: true }],
   surfaces: { tag: TAG, board: { w: 2048, h: 683, mode: 'chalk', gain: .8 }, phone: { w: SW, h: SH, mode: 'screen', gain: .97 } },
   buttons: [0, 1].map(i => ({ link: i, surf: 'phone', alt: i === 0, px: [80, 1100 + i * 120, 590, 100], on: t => seg(t, .40, .45) })),

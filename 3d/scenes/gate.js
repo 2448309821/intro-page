@@ -1,6 +1,6 @@
 import { FONT, once, TAG, tagName } from '../util.js';
 export default {
-  id: 'gate', title: '日本の高校へ', screens: 1.7, text: ['2019　相模原弥栄高等学校'], links: [], flashOut: '#f3efe8', xOut: .08, xIn: .06,
+  id: 'gate', title: '日本の高校へ', screens: 1.7, stops: [[.70, 2.8]], text: ['2019　相模原弥栄高等学校'], links: [], flashOut: '#f3efe8', xOut: .08, xIn: .06,
   surfaces: { tag: TAG, signA: { w: 1480, h: 1080, mode: 'ink' } },
   draw(name, x, t, o) {
     if (name === 'tag') return tagName(x, o);

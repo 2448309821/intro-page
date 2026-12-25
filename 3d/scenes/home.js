@@ -1,7 +1,7 @@
 import { FONT, once, TAG } from '../util.js';
 const text = ['裴 元嘉', '東京都市大学大学院 情報専攻 修士1年', '2028年3月修了見込み'];
 export default {
-  id: 'home', title: '2017年冬、黒竜江省の家', screens: 2.2, text, links: [], flashOut: '#ffffff', xOut: .08,
+  id: 'home', title: '2017年冬、黒竜江省の家', screens: 2.2, stops: [[.70, 4]], text, links: [], flashOut: '#ffffff', xOut: .08,
   surfaces: { tag: TAG, calendar: { w: 680, h: 970, mode: 'ink' } },
   draw(name, x, t, o) {
     if (name === 'calendar') {

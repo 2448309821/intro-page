@@ -1,7 +1,7 @@
 import { FONT, seg, once, TAG, tagName } from '../util.js';
 import { slideHead } from './sbom.js';
 export default {
-  id: 'talk', title: '学会での発表', screens: 2, flashOut: '#101319', xIn: .06, xOut: .07,
+  id: 'talk', title: '学会での発表', screens: 2, stops: [[.80, 3.8]], flashOut: '#101319', xIn: .06, xOut: .07,
   text: ['2026年 電子情報通信学会総合大会で発表'],
   links: [{ label: '研究の詳しい内容', href: 'projects/sbom.html' }],
   surfaces: { tag: TAG, slide: { w: 1600, h: 1035, mode: 'screen' } },
